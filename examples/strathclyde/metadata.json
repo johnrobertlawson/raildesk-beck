@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "title": "Strathclyde rail",
+  "subtitle": "Regional service families  /  9 December 2026",
+  "sources": [
+    [
+      "Regional topology",
+      "https://www.scotrail.co.uk/plan-your-journey/our-routes"
+    ],
+    [
+      "Operating timetables (May / September 2026)",
+      "https://www.scotrail.co.uk/plan-your-journey/timetables"
+    ],
+    [
+      "Ayrshire, Inverclyde and Stranraer: see Sunday Kilmarnock note",
+      "https://www.scotrail.co.uk/media/108626/download"
+    ],
+    [
+      "Edinburgh via Shotts or Carstairs: stopping patterns",
+      "https://www.scotrail.co.uk/media/86909/download"
+    ],
+    [
+      "Subway stations and connections",
+      "https://www.spt.co.uk/travel-with-spt/subway/maps-stations/"
+    ],
+    [
+      "Balgray: opening and project history",
+      "https://scotlandsrailway.com/projects/balgray-station"
+    ],
+    [
+      "December timetable changes",
+      "https://www.scotrail.co.uk/about-scotrail/news/scotrails-december-timetable-improves-connections-across-scotland"
+    ],
+    [
+      "Clyde Metro: emerging findings, City Region Cabinet, 17 Nov 2026, section 3.13",
+      "https://onlineservices.glasgow.gov.uk/councillorsandcommittees/viewSelectedDocument.asp?c=P62AFQDNUT81NTZL0G"
+    ],
+    [
+      "Design reference: February 2000 pocket map",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": [
+    "Scope: principal suburban corridors and local termini, not a timetable. Colours are editorial families; branch-to-branch through running is not implied. Not every regional train, call or variant is shown.",
+    "Balgray is open. From 13 December 2026 the 08:08 Neilston to Glasgow Central is scheduled to call there too; this is a change to one train, not a new branch.",
+    "Broken line beyond Carluke: only selected Glasgow-Edinburgh trains run via Carstairs. Do not confuse this with the separate Edinburgh route via Shotts. Consult the May 2026 Shotts / Carstairs timetable.",
+    "Broken line from Kilmarnock to Troon: the May 2026 coastal timetable specifies no Sunday service from Kilmarnock on this route. Trains can continue along the coast; the broken segment is not a proposed railway.",
+    "From 13 December the 07:45 Edinburgh to Glasgow and 17:45 Glasgow to Edinburgh via Falkirk High are scheduled to call at Lenzie instead of two Alloa services. This changes stopping patterns, not the route geometry.",
+    "Clyde Metro: Paisley Gilmour Street to Glasgow Airport is a connection examined in the Case for Investment. The dotted line represents endpoints only, not a selected alignment, intermediate stops, funding or an opening date.",
+    "HL / LL = high / low level. Linked rings identify separate station groups, not measured walking distances. Shared ticks denote depicted calls by the adjacent route families, not a guarantee of platform assignment.",
+    "Arrows show selected onward destinations. Long-distance trains and short-term disruption are outside scope. Use operator timetables for travel."
+  ]
+}

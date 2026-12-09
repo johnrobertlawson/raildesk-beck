@@ -1,0 +1,41 @@
+NC | North Clyde | #1665ab | open : helensburgh-central > craigendoran > cardross > dalreoch
+NC | North Clyde | #1665ab | open : balloch > alexandria > renton > dalreoch
+NC | North Clyde | #1665ab | open : dalreoch > dumbarton-central > dumbarton-east > bowling > kilpatrick > dalmuir
+NC | North Clyde | #1665ab | open : dalmuir > singer > drumry > drumchapel > westerton > anniesland > hyndland > partick-rail
+AR | Argyle | #078669 | open : dalmuir > singer > drumry > drumchapel > westerton > anniesland > hyndland > partick-rail
+NC | North Clyde | #1665ab | open : dalmuir > clydebank > yoker > garscadden > scotstounhill > jordanhill > hyndland
+AR | Argyle | #078669 | open : dalmuir > clydebank > yoker > garscadden > scotstounhill > jordanhill > hyndland
+NC | North Clyde | #1665ab | open : milngavie > hillfoot > bearsden > westerton
+AR | Argyle | #078669 | open : milngavie > hillfoot > bearsden > westerton
+NC | North Clyde | #1665ab | open : partick-rail > charing-cross > queen-street-low-level > high-street > bellgrove > carntyne > shettleston > garrowhill > easterhouse > blairhill > coatbridge-sunnyside > coatdyke > airdrie > drumgelloch > edinburgh-via-bathgate
+NC | North Clyde | #1665ab | open : bellgrove > duke-street > alexandra-parade > barnhill > springburn
+MA | Maryhill | #71634d | open : anniesland > kelvindale > maryhill > summerston > gilshochill > possilpark-parkhouse > ashfield > queen-street-high-level
+CU | Cumbernauld | #935b84 | open : queen-street-high-level > springburn > robroyston > stepps > gartcosh > greenfaulds > cumbernauld > falkirk-grahamston-and-beyond
+EG | Falkirk & Stirling corridors | #556472 | open : queen-street-high-level > bishopbriggs > lenzie > croy > edinburgh-via-falkirk-high
+EG | Falkirk & Stirling corridors | #556472 | open : croy > stirling-and-the-north
+WH | West Highland | #35797b | open : queen-street-high-level > ~ashfield > ~possilpark-parkhouse > ~gilshochill > ~summerston > ~maryhill > ~westerton > ~drumchapel > ~drumry > ~singer > dalmuir > ~kilpatrick > ~bowling > ~dumbarton-east > dumbarton-central > helensburgh-upper > garelochhead > oban-and-fort-william
+AR | Argyle | #078669 | open : partick-rail > exhibition-centre > anderston > central-low-level > argyle-street > bridgeton > dalmarnock > rutherglen
+AR | Argyle | #078669 | open : rutherglen > cambuslang > newton > blantyre > hamilton-west > hamilton-central > airbles > motherwell
+AR | Argyle | #078669 | open : hamilton-central > chatelherault > merryton > larkhall
+AR | Argyle | #078669 | open : rutherglen > carmyle > mount-vernon > baillieston > bargeddie > kirkwood > whifflet > motherwell
+AR | Argyle | #078669 | open : motherwell > whifflet > coatbridge-central > greenfaulds > cumbernauld
+LA | Lanark & Shotts | #4260a3 | open : central-high-level > cambuslang > uddingston > bellshill > motherwell
+LA | Lanark & Shotts | #4260a3 | open : motherwell > shieldmuir > wishaw > carluke > lanark
+LA | Lanark & Shotts | #4260a3 | limited : carluke > carstairs > edinburgh-via-carstairs
+LA | Lanark & Shotts | #4260a3 | open : bellshill > holytown > carfin > cleland > hartwood > shotts > edinburgh-via-shotts
+SU | Subway | #ee841c | open : partick-subway > kelvinhall > hillhead > kelvinbridge > st-georges-cross > cowcaddens > buchanan-street > st-enoch > bridge-street > west-street > shields-road > kinning-park > cessnock > ibrox > govan > partick-subway
+IC | Inverclyde | #674495 | open : central-high-level > cardonald > hillington-east > hillington-west > paisley-gilmour-street > paisley-st-james > bishopton > langbank > woodhall > port-glasgow > bogston > cartsdyke > greenock-central > greenock-west > fort-matilda > gourock
+AC | Ayrshire Coast | #bf3d62 | open : central-high-level > ~cardonald > ~hillington-east > ~hillington-west > paisley-gilmour-street > johnstone > milliken-park > howwood > lochwinnoch > glengarnock > dalry > kilwinning
+IC | Inverclyde | #674495 | open : port-glasgow > whinhill > drumfrochar > branchton > inverkip > wemyss-bay
+CM | Clyde Metro option | #7c638c | proposal : paisley-gilmour-street > glasgow-airport
+AC | Ayrshire Coast | #bf3d62 | open : kilwinning > stevenston > saltcoats > ardrossan-south-beach > ardrossan-town > ardrossan-harbour
+AC | Ayrshire Coast | #bf3d62 | open : ardrossan-south-beach > west-kilbride > fairlie > largs
+AC | Ayrshire Coast | #bf3d62 | open : kilwinning > irvine > barassie > troon > prestwick-international-airport > prestwick-town > newton-on-ayr > ayr > girvan-and-stranraer
+PC | Paisley Canal | #c83d42 | open : central-high-level > dumbreck > corkerhill > mosspark > crookston > hawkhead > paisley-canal
+EK | East Kilbride | #05869c | open : central-high-level > crossmyloof > pollokshaws-west > thornliebank > giffnock > clarkston > busby > thorntonhall > hairmyres > east-kilbride
+SW | Barrhead & Kilmarnock | #587a20 | open : central-high-level > crossmyloof > pollokshaws-west > kennishead > priesthill-darnley > nitshill > barrhead > dunlop > stewarton > kilmaurs > kilmarnock > dumfries-and-carlisle
+SW | Barrhead & Kilmarnock | #587a20 | limited : kilmarnock > troon
+CA | Cathcart, Newton & Neilston | #994409 | open : central-high-level > pollokshields-east > queens-park > crosshill > mount-florida > cathcart > langside > pollokshaws-east > shawlands > maxwell-park > pollokshields-west > central-high-level
+CA | Cathcart, Newton & Neilston | #994409 | open : mount-florida > kings-park > croftfoot > burnside > kirkhill > newton
+CA | Cathcart, Newton & Neilston | #994409 | open : mount-florida > muirend > williamwood > whitecraigs > patterton > balgray > neilston
+CA | Cathcart, Newton & Neilston | #994409 | open : langside > muirend
