@@ -1,9 +1,249 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raildesk · schematic editor</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="word">Raildesk <span>/</span> <small>Schematic editor</small></div><div class="actions"><button id="save">Save project</button><button class="primary" id="pdf">Export PDF ↗</button></div></header>
-<main><aside><div class="eyebrow">DRAWING OFFICE</div><h1>Network sheet</h1><label for="preset">Project</label><select id="preset"><option value="strathclyde">Strathclyde rail</option><option value="junction">Junction study · fictional</option><option value="blank">New custom network</option></select>
-<nav><button id="maptab" aria-pressed="true">Map</button><button id="datatab">Source text</button><button id="notetab">Notes</button></nav>
-<section id="mapPane"><label for="station">Station or port</label><select id="station"></select><label for="sname">Printed name</label><input id="sname"><div class="pair"><div><label for="kind">Symbol</label><select id="kind"><option value="auto">Service tick</option><option value="ring">Ring</option><option value="arrow">Arrow</option><option value="via">Bend point (hidden)</option></select></div><div><label for="lab">Label side</label><select id="lab"></select></div></div><button id="apply">Apply station edit</button><p class="hint">Drag a station, or an invisible bend point on a curve, to move its track. In route text, bend points are stations with kind <code>via</code> and an empty name. Use the arrow keys on a selected station to nudge it.</p><hr><label class="check"><input type="checkbox" id="proposed" checked> Show official proposals</label><button id="undo">Undo last edit</button><details><summary>Line families</summary><div id="families"></div></details></section>
-<section id="dataPane" hidden><label for="titleText">Map title</label><input id="titleText"><label for="routeText">Route sections</label><p class="hint">One per row: <code>Family | #colour | open : A &gt; B &gt; C</code>. Reuse a station ID to make a branch. Prefix a pass-through with ~.</p><textarea id="routeText" rows="8"></textarea><label for="csvText">Station CSV</label><p class="hint">Optional. Names alone work; x,y override lat,lon. Leave blank for a quick layout.</p><textarea id="csvText" rows="4"></textarea><label for="linkText">Interchange links</label><p class="hint"><code>port-a &gt; port-b | internal</code> or <code>walk</code>. Add more links to build a multi-port complex.</p><textarea id="linkText" rows="3"></textarea><button class="primary" id="build">Apply source text</button><button id="template">Download source files</button></section>
-<section id="notePane" hidden><h2>Sheet notes</h2><div id="notes"></div></section><hr><button id="open">Open project JSON…</button><input id="file" type="file" accept=".json" hidden><p id="status" role="status">Ready.</p></aside>
-<section class="work"><div class="bar"><span id="sheetTitle">Regional sheet</span><div><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit sheet</button><button id="plus" aria-label="Zoom in">+</button><button id="svg">SVG ↓</button></div></div><div class="stage" id="stage"><div id="paper"></div></div><footer><span id="meta"></span><span>VECTOR SHEET &nbsp; / &nbsp; A3</span></footer></section></main>
-<script src="vendor/jspdf.umd.min.js"></script><script src="vendor/svg2pdf.umd.min.js"></script><script src="vendor/jszip.min.js"></script><script src="map.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Raildesk · Beck Schematic Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="word">Raildesk <span>/</span> <small>Beck Schematic Editor</small></div>
+      <span id="dirtyBadge" class="dirty-badge" hidden>Edited</span>
+    </div>
+    <div class="actions">
+      <button id="open" title="Open project JSON (⌘O)">Open…</button>
+      <button id="save" title="Save project JSON (⌘S)">Save JSON</button>
+      <button id="svg" title="Export clean vector SVG">Export SVG</button>
+      <button class="primary" id="pdf" title="Export single-sheet A3 vector PDF (⇧⌘E)">Export A3 PDF ↗</button>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <div class="eyebrow">DRAWING OFFICE</div>
+      <h1>Network sheet</h1>
+
+      <label for="preset">Starter / Preset</label>
+      <select id="preset">
+        <option value="strathclyde">Strathclyde rail (regional)</option>
+        <option value="junction">Exchange junction · Beck study</option>
+        <option value="blank">New custom network</option>
+      </select>
+
+      <nav aria-label="Editor panels">
+        <button id="maptab" aria-pressed="true">Map</button>
+        <button id="buildertab" aria-pressed="false">Builder</button>
+        <button id="datatab" aria-pressed="false">Source</button>
+        <button id="notetab" aria-pressed="false">Notes</button>
+      </nav>
+
+      <!-- 1. MAP & STATION INSPECTOR PANE -->
+      <section id="mapPane">
+        <div class="history-row">
+          <button id="undo" title="Undo (⌘Z)" disabled>↶ Undo</button>
+          <button id="redo" title="Redo (⇧⌘Z)" disabled>↷ Redo</button>
+          <button id="octiSnap" title="Snap freehand or geographic stations toward 0°/45°/90°">⬡ Snap 0/45/90°</button>
+        </div>
+
+        <label for="stationSearch">Find station or port</label>
+        <input id="stationSearch" type="search" placeholder="Filter stations (e.g. Queen, Paisley, Girvan)…">
+        <select id="station" aria-label="Selected station or port"></select>
+
+        <label for="sname">Printed name</label>
+        <input id="sname" placeholder="Blank for unnamed complex port or bend">
+
+        <div class="pair">
+          <div>
+            <label for="kind">Symbol</label>
+            <select id="kind">
+              <option value="auto">Service tick</option>
+              <option value="ring">Interchange ring</option>
+              <option value="arrow">Continuation arrow</option>
+              <option value="via">Bend point (hidden)</option>
+            </select>
+          </div>
+          <div>
+            <label for="lab">Label side</label>
+            <select id="lab"></select>
+          </div>
+        </div>
+
+        <label class="check compact">
+          <input type="checkbox" id="slimited">
+          <span>Limited service cross superscript (<strong>†</strong>)</span>
+        </label>
+
+        <fieldset class="badge-group">
+          <legend>Transport mode badges</legend>
+          <div class="badge-grid">
+            <label class="check compact"><input type="checkbox" value="airport" class="sbadge"> Airport ✈</label>
+            <label class="check compact"><input type="checkbox" value="ferry" class="sbadge"> Ferry ⛴</label>
+            <label class="check compact"><input type="checkbox" value="subway" class="sbadge"> Subway</label>
+            <label class="check compact"><input type="checkbox" value="rail" class="sbadge"> National Rail</label>
+          </div>
+        </fieldset>
+
+        <div class="btn-row">
+          <button class="primary" id="apply">Apply station edit</button>
+          <button class="danger" id="deleteNode" hidden>Remove bend</button>
+        </div>
+
+        <p class="hint">
+          Drag any station or bend handle (hold <kbd>Shift</kbd> to bypass octilinear snap).
+          <strong>Double-click</strong> any track to insert a bend point; press <kbd>Delete</kbd> to remove a selected bend.
+          Drag empty paper to pan; pinch or <kbd>⌘</kbd>+scroll to zoom.
+        </p>
+
+        <hr>
+
+        <div class="toggles">
+          <label class="check compact"><input type="checkbox" id="proposed" checked> Show proposed corridors</label>
+          <label class="check compact"><input type="checkbox" id="waterToggle" checked> Show schematic water / rivers</label>
+          <label class="check compact"><input type="checkbox" id="viasToggle"> Show bend-point handles</label>
+        </div>
+
+        <details open>
+          <summary>Line families <small>(click to solo)</small></summary>
+          <div id="families" class="families-list"></div>
+        </details>
+      </section>
+
+      <!-- 2. VISUAL BUILDER PANE -->
+      <section id="builderPane" hidden>
+        <h2>Line families</h2>
+        <div class="card">
+          <div class="pair">
+            <div>
+              <label for="bLineId">Code</label>
+              <input id="bLineId" placeholder="e.g. NC">
+            </div>
+            <div>
+              <label for="bLineColor">Colour</label>
+              <input id="bLineColor" type="color" value="#1665ab">
+            </div>
+          </div>
+          <label for="bLineName">Printed family name</label>
+          <input id="bLineName" placeholder="e.g. North Clyde">
+          <button id="bSaveLine" class="full-btn">Add / update line family</button>
+        </div>
+
+        <h2>Route sections</h2>
+        <div class="card">
+          <label for="bRouteSelect">Existing route section</label>
+          <select id="bRouteSelect"></select>
+          <div class="pair">
+            <div>
+              <label for="bRouteLine">Line</label>
+              <select id="bRouteLine"></select>
+            </div>
+            <div>
+              <label for="bRouteStatus">Service motif</label>
+              <select id="bRouteStatus">
+                <option value="open">Open (solid)</option>
+                <option value="limited">Limited (piped)</option>
+                <option value="proposal">Proposal (hollow)</option>
+              </select>
+            </div>
+          </div>
+          <label for="bRouteStops">Stops (<code>&gt;</code> separated; prefix <code>~</code> to pass through)</label>
+          <textarea id="bRouteStops" rows="3" placeholder="partick > charing-cross > queen-street-ll"></textarea>
+          <div class="btn-row">
+            <button class="primary" id="bSaveRoute">Save section</button>
+            <button id="bAddRoute">As new</button>
+            <button class="danger" id="bDelRoute">Delete</button>
+          </div>
+        </div>
+
+        <h2>Interchange links</h2>
+        <div class="card">
+          <div id="bLinksList" class="links-list"></div>
+          <div class="pair">
+            <div>
+              <label for="bLinkA">Port A</label>
+              <select id="bLinkA"></select>
+            </div>
+            <div>
+              <label for="bLinkB">Port B</label>
+              <select id="bLinkB"></select>
+            </div>
+          </div>
+          <label for="bLinkKind">Connector style</label>
+          <select id="bLinkKind">
+            <option value="internal">Fused white stadium (internal)</option>
+            <option value="walk">Pecked street walk (out-of-station)</option>
+          </select>
+          <button id="bAddLink" class="full-btn">Add interchange link</button>
+        </div>
+      </section>
+
+      <!-- 3. SOURCE TEXT PANE -->
+      <section id="dataPane" hidden>
+        <label for="titleText">Map title</label>
+        <input id="titleText">
+        <label for="subtitleText">Subtitle</label>
+        <input id="subtitleText">
+
+        <label for="routeText">Route sections</label>
+        <p class="hint"><code>ID | Family | #colour | status : stop-a &gt; ~pass-b &gt; stop-c</code></p>
+        <textarea id="routeText" rows="8"></textarea>
+
+        <label for="csvText">Station CSV</label>
+        <p class="hint">Optional. Columns include <code>limited</code> and <code>badges</code> (<code>airport|ferry</code>).</p>
+        <textarea id="csvText" rows="5"></textarea>
+
+        <label for="linkText">Interchange links</label>
+        <p class="hint"><code>port-a &gt; port-b | internal</code> or <code>walk</code>.</p>
+        <textarea id="linkText" rows="3"></textarea>
+
+        <div class="btn-row">
+          <button class="primary" id="build">Apply source text</button>
+          <button id="template">Download source ZIP</button>
+        </div>
+      </section>
+
+      <!-- 4. NOTES PANE -->
+      <section id="notePane" hidden>
+        <h2>Editorial notes &amp; sources</h2>
+        <p class="hint">Reference notes are stored in the project JSON (omitted from the single-sheet A3 print map).</p>
+        <div id="notes"></div>
+      </section>
+
+      <input id="file" type="file" accept=".json" hidden>
+      <p id="status" role="status">Ready.</p>
+    </aside>
+
+    <section class="work">
+      <div class="bar">
+        <div class="bar-left">
+          <span id="sheetTitle">Regional sheet</span>
+          <span id="soloIndicator" class="solo-pill" hidden></span>
+        </div>
+        <div class="bar-controls">
+          <button id="minus" aria-label="Zoom out" title="Zoom out (⌘−)">−</button>
+          <span id="zoomReadout" class="zoom-readout">100%</span>
+          <button id="plus" aria-label="Zoom in" title="Zoom in (⌘+)">+</button>
+          <button id="fit" title="Fit sheet to window (⌘0)">Fit sheet</button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div id="paper"></div>
+      </div>
+
+      <footer>
+        <span id="meta"></span>
+        <span>BECK OCTILINEAR &nbsp;·&nbsp; SINGLE-SHEET VECTOR A3</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/svg2pdf.umd.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="schema.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

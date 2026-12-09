@@ -1,4 +1,5 @@
-partick-rail > partick-subway | internal
-central-high-level > central-low-level | internal
-queen-street-high-level > queen-street-low-level | internal
-queen-street-low-level > buchanan-street | walk
+central-hl > central-ll | internal
+queen-street-hl > queen-street-ll | internal
+queen-street-ll > buchanan-street | walk
+central-ll > st-enoch | walk
+qeuh > govan | walk

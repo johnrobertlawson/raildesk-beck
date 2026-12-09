@@ -1,53 +1,143 @@
 {
   "version": 1,
-  "title": "Strathclyde rail",
-  "subtitle": "Regional service families  /  9 December 2026",
+  "title": "Strathclyde Rail",
+  "subtitle": "Regional rail, Subway & indicative metro  ·  Beck schematic edition",
+  "water": [
+    {
+      "id": "river-clyde-upper",
+      "name": "River Clyde",
+      "kind": "river",
+      "width": 16,
+      "radius": 40,
+      "points": [
+        [
+          2260,
+          1025
+        ],
+        [
+          2180,
+          945
+        ],
+        [
+          1955,
+          945
+        ],
+        [
+          1860,
+          850
+        ],
+        [
+          1800,
+          910
+        ],
+        [
+          1470,
+          910
+        ],
+        [
+          1150,
+          590
+        ],
+        [
+          830,
+          590
+        ],
+        [
+          775,
+          535
+        ],
+        [
+          560,
+          535
+        ]
+      ],
+      "label": {
+        "text": "River Clyde",
+        "x": 1626,
+        "y": 910,
+        "angle": 0,
+        "size": 12.5
+      }
+    },
+    {
+      "id": "clyde-estuary",
+      "name": "Firth of Clyde",
+      "kind": "river",
+      "width": 36,
+      "radius": 55,
+      "points": [
+        [
+          580,
+          535
+        ],
+        [
+          210,
+          535
+        ],
+        [
+          65,
+          680
+        ],
+        [
+          65,
+          1340
+        ]
+      ],
+      "label": {
+        "text": "Firth of Clyde",
+        "x": 385,
+        "y": 535,
+        "angle": 0,
+        "size": 14
+      }
+    }
+  ],
   "sources": [
     [
       "Regional topology",
       "https://www.scotrail.co.uk/plan-your-journey/our-routes"
     ],
     [
-      "Operating timetables (May / September 2026)",
+      "Operating timetables (2026)",
       "https://www.scotrail.co.uk/plan-your-journey/timetables"
     ],
     [
-      "Ayrshire, Inverclyde and Stranraer: see Sunday Kilmarnock note",
+      "Ayrshire, Inverclyde and Stranraer timetable",
       "https://www.scotrail.co.uk/media/108626/download"
     ],
     [
-      "Edinburgh via Shotts or Carstairs: stopping patterns",
+      "Edinburgh via Shotts or Carstairs stopping patterns",
       "https://www.scotrail.co.uk/media/86909/download"
     ],
     [
-      "Subway stations and connections",
+      "Glasgow Subway stations and connections",
       "https://www.spt.co.uk/travel-with-spt/subway/maps-stations/"
     ],
     [
-      "Balgray: opening and project history",
+      "Balgray station project (Neilston line)",
       "https://scotlandsrailway.com/projects/balgray-station"
     ],
     [
-      "December timetable changes",
+      "December timetable improvements",
       "https://www.scotrail.co.uk/about-scotrail/news/scotrails-december-timetable-improves-connections-across-scotland"
     ],
     [
-      "Clyde Metro: emerging findings, City Region Cabinet, 17 Nov 2026, section 3.13",
+      "Clyde Metro stakeholder engagement (SPT, 2025), Option C schematic",
+      "https://www.spt.co.uk/media/u52hrta3/clydemetro_stakeholderengagement.pdf"
+    ],
+    [
+      "Clyde Metro emerging findings, City Region Cabinet, 17 Nov 2026, section 3.13",
       "https://onlineservices.glasgow.gov.uk/councillorsandcommittees/viewSelectedDocument.asp?c=P62AFQDNUT81NTZL0G"
     ],
     [
-      "Design reference: February 2000 pocket map",
+      "Design touchstone: February 2000 London Underground pocket map",
       "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
     ]
   ],
   "notes": [
-    "Scope: principal suburban corridors and local termini, not a timetable. Colours are editorial families; branch-to-branch through running is not implied. Not every regional train, call or variant is shown.",
-    "Balgray is open. From 13 December 2026 the 08:08 Neilston to Glasgow Central is scheduled to call there too; this is a change to one train, not a new branch.",
-    "Broken line beyond Carluke: only selected Glasgow-Edinburgh trains run via Carstairs. Do not confuse this with the separate Edinburgh route via Shotts. Consult the May 2026 Shotts / Carstairs timetable.",
-    "Broken line from Kilmarnock to Troon: the May 2026 coastal timetable specifies no Sunday service from Kilmarnock on this route. Trains can continue along the coast; the broken segment is not a proposed railway.",
-    "From 13 December the 07:45 Edinburgh to Glasgow and 17:45 Glasgow to Edinburgh via Falkirk High are scheduled to call at Lenzie instead of two Alloa services. This changes stopping patterns, not the route geometry.",
-    "Clyde Metro: Paisley Gilmour Street to Glasgow Airport is a connection examined in the Case for Investment. The dotted line represents endpoints only, not a selected alignment, intermediate stops, funding or an opening date.",
-    "HL / LL = high / low level. Linked rings identify separate station groups, not measured walking distances. Shared ticks denote depicted calls by the adjacent route families, not a guarantee of platform assignment.",
-    "Arrows show selected onward destinations. Long-distance trains and short-term disruption are outside scope. Use operator timetables for travel."
+    "Scope: principal SPT / Strathclyde suburban and regional corridors, interchanges, and ferry/airport gateways, drawn in early-2000s Beck octilinear conventions.",
+    "Service motifs: solid lines denote regular corridors; piped (chequered) lines denote limited or restricted services (Carstairs, Kilmarnock-Troon, and south of Girvan to Stranraer); hollow lines denote SPT Option C indicative Clyde Metro corridors.",
+    "Station dagger (†): denotes restricted or infrequent service calls (West Highland stops north of Helensburgh Upper, Carstairs, Thorntonhall, and Barrhill). Consult live ScotRail timetables before travel.",
+    "Balgray (Neilston branch) and relocated Hairmyres (East Kilbride corridor) reflect 2025-2026 network updates."
   ]
 }

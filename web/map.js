@@ -1,93 +1,1013 @@
-// The same renderer runs locally, in the preview, and in the CLI via Node.
+// 2000s Beck / London Underground schematic SVG renderer.
+// Runs identically in browser, native macOS WebKit app, and Node.js tests.
 'use strict';
-const esc=x=>String(x??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
-const stroke=(a,b,color,width,extra='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}" ${extra}/>`;
-const seg=(p,q)=>{let x=q[0]-p[0],y=q[1]-p[1],d=Math.min(Math.abs(x),Math.abs(y));return [p,[p[0]+Math.sign(x)*d,p[1]+Math.sign(y)*d],q].filter((v,i,a)=>!i||v[0]!==a[i-1][0]||v[1]!==a[i-1][1])};
-function makeMap(P,proposals=true){
- let S=P.stations,L=P.lines,edges=new Map,seen=new Map,calls=new Map,parts=[],marks=[],zones=[],labels=[],places=new Map,stops=Object.values(S),rr=P.routes.filter(r=>proposals||r.status!=='proposal');
- let pos=id=>[+S[id].x,+S[id].y], color=l=>/^#[0-9a-f]{6}$/i.test(L[l]?.color)?L[l].color:'#26455b';
- for(let r of rr){r.stops.forEach(id=>{if(!seen.has(id))seen.set(id,new Set);seen.get(id).add(r.line);if(!r.skip?.includes(id)){if(!calls.has(id))calls.set(id,new Set);calls.get(id).add(r.line)}});
-  for(let i=1;i<r.stops.length;i++){let [a,b]=r.stops.slice(i-1,i+1);if(a===b)continue;
-   if(S[a].x>S[b].x||(S[a].x===S[b].x&&S[a].y>S[b].y))[a,b]=[b,a];let key=JSON.stringify([a,b]);
-   if(!edges.has(key))edges.set(key,{a,b,lines:{}}); edges.get(key).lines[r.line]=r.status||'open';}}
- let active=stops.filter(s=>seen.has(s.id));if(!active.length)throw Error('At least one route is required.');
- let minX=Math.min(...active.map(s=>s.x))-130,maxX=Math.max(...active.map(s=>s.x))+150,minY=Math.min(...active.map(s=>s.y))-45,maxY=Math.max(...active.map(s=>s.y))+55;
- let W=Math.max(840,maxX-minX),H=Math.max(420,maxY-minY),scale=Math.max(.6,Math.min(1,W/2300)),f=15*scale,w=6*scale,R=7.6*scale;
- const txt=(x,y,t,size=f,bold=false,anchor='start',fill='#142f4b')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Helvetica,Arial,sans-serif" font-size="${size}" font-weight="${bold?'bold':'normal'}" fill="${fill}">${esc(t)}</text>`;
- const ring=(x,y)=>`<circle cx="${x}" cy="${y}" r="${R}" fill="white" stroke="#151b22" stroke-width="${2.6*scale}"/>`;
- const poly=(ps,c,width,more='')=>`<polyline points="${ps.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" ${more}/>`;
- let tracks=[],lineRank=l=>{let i=Object.keys(L).indexOf(l);return i<0?1e3:i},gap=w+1.4*scale,stationEdges=new Map;
- for(const e of edges.values()){e.ps=seg(pos(e.a),pos(e.b));e.order=Object.keys(e.lines).sort((x,y)=>lineRank(x)-lineRank(y));for(const id of [e.a,e.b]){if(!stationEdges.has(id))stationEdges.set(id,[]);stationEdges.get(id).push(e)}}
- // Lane order: keep each pair of parallel lines on the same side of each other through every junction, so bundles never twist.
- const unit=(p,q)=>{let x=q[0]-p[0],y=q[1]-p[1],d=Math.hypot(x,y)||1;return [x/d,y/d]};
- const lateral=(e,id)=>{let out=id===e.a?unit(e.ps[0],e.ps[1]):unit(e.ps.at(-1),e.ps.at(-2)),n=unit(e.ps[0],e.ps[1]);n=[-n[1],n[0]];let r=[-out[1],out[0]],sgn=n[0]*r[0]+n[1]*r[1];return l=>(e.order.indexOf(l)-(e.order.length-1)/2)*sgn};
- let done=new Set,queue=[...edges.values()].filter(e=>e.ps.length>1).sort((x,y)=>y.order.length-x.order.length);
- for(const start of queue){if(done.has(start))continue;done.add(start);let q=[start];
-  while(q.length){let e=q.shift();for(const id of [e.a,e.b])for(const f of stationEdges.get(id)){if(done.has(f)||f.ps.length<2)continue;let shared=f.order.filter(l=>e.lines[l]);
-    if(shared.length>1){let le=lateral(e,id),lf=lateral(f,id),vote=0;for(let i=0;i<shared.length;i++)for(let j=i+1;j<shared.length;j++){let A=shared[i],B=shared[j];vote+=Math.sign(-(le(A)-le(B)))*Math.sign(lf(A)-lf(B))}if(vote<0)f.order.reverse()}
-    done.add(f);q.push(f)}}}
- const offsetPts=(e,l)=>{let ps=e.ps,ns=ps.slice(1).map((v,i)=>{let n=unit(ps[i],v);return [-n[1],n[0]]}),off=(e.order.indexOf(l)-(e.order.length-1)/2)*gap;
-  return {off,ns,pts:ps.map((v,i)=>{let n=ns[Math.max(0,i-1)],m=ns[Math.min(i,ns.length-1)],k=1+n[0]*m[0]+n[1]*m[1];return [v[0]+(n[0]+m[0])*off/k,v[1]+(n[1]+m[1])*off/k]})}};
- for(const e of edges.values()){if(e.ps.length<2)continue;
-  for(const l of e.order){let {off,ns,pts}=offsetPts(e,l),status=e.lines[l];pts.slice(1).forEach((p,i)=>tracks.push([pts[i],p]));
-   for(let [id,v,n,dir] of [[e.a,pts[0],ns[0],pts[1]],[e.b,pts.at(-1),ns.at(-1),pts.at(-2)]]){if(!places.has(id))places.set(id,[]);places.get(id).push({l,v,n,off,bundle:e.order.length,dir,status})}}}
- // Each route is one continuous stroke; corners get Beck-style radiused fillets rather than mitred zig-zags.
- const join=(chain,pts)=>{if(!chain.length)return pts.slice();let p=chain.at(-1),q=pts[0];if(Math.hypot(p[0]-q[0],p[1]-q[1])<.3)return chain.concat(pts.slice(1));
-  let d1=unit(chain.at(-2),p),d2=unit(q,pts[1]),cr=d1[0]*d2[1]-d1[1]*d2[0];
-  if(Math.abs(cr)>.05){let t=((q[0]-p[0])*d2[1]-(q[1]-p[1])*d2[0])/cr,x=[p[0]+d1[0]*t,p[1]+d1[1]*t];if(Math.abs(t)<40*scale)return chain.slice(0,-1).concat([x],pts.slice(1))}
-  let j=Math.hypot(q[0]-p[0],q[1]-p[1])/2;return chain.slice(0,-1).concat([[p[0]-d1[0]*j,p[1]-d1[1]*j],[q[0]+d2[0]*j,q[1]+d2[1]*j]],pts.slice(1))};
- const rounded=ps=>{ps=ps.filter((v,i)=>!i||Math.hypot(v[0]-ps[i-1][0],v[1]-ps[i-1][1])>.2);let k=[ps[0]];
-  for(let i=1;i<ps.length-1;i++){let u=unit(k.at(-1),ps[i]),v=unit(ps[i],ps[i+1]);if(Math.abs(u[0]*v[1]-u[1]*v[0])<.01&&u[0]*v[0]+u[1]*v[1]>0)continue;k.push(ps[i])}k.push(ps.at(-1));
-  let d=`M${k[0].map(n=>n.toFixed(1))}`,rad=26*scale;
-  for(let i=1;i<k.length-1;i++){let A=k[i-1],B=k[i],C=k[i+1],r=Math.min(rad,Math.hypot(B[0]-A[0],B[1]-A[1])/2,Math.hypot(C[0]-B[0],C[1]-B[1])/2),u=unit(A,B),v=unit(B,C);
-   d+=` L${(B[0]-u[0]*r).toFixed(1)},${(B[1]-u[1]*r).toFixed(1)} Q${B[0].toFixed(1)},${B[1].toFixed(1)} ${(B[0]+v[0]*r).toFixed(1)},${(B[1]+v[1]*r).toFixed(1)}`}
-  return d+` L${k.at(-1).map(n=>n.toFixed(1))}`};
- const edgeOf=(a,b)=>edges.get(JSON.stringify(S[a].x>S[b].x||(S[a].x===S[b].x&&S[a].y>S[b].y)?[b,a]:[a,b]));
- const rank={limited:0,open:1,proposal:2};
- for(const r of rr.slice().sort((x,y)=>rank[x.status||'open']-rank[y.status||'open'])){let chain=[],c=color(r.line),st=r.status||'open';
-  const flush=()=>{if(chain.length<2){chain=[];return}let d=rounded(chain),o=`fill="none" stroke-linejoin="round" stroke-linecap="${st==='open'?'round':'butt'}"`;
-   if(st==='proposal')parts.push(`<path d="${d}" stroke="${c}" stroke-width="${w}" ${o}/><path d="${d}" stroke="white" stroke-width="${w*.42}" ${o}/>`);
-   else parts.push(`<path d="${d}" stroke="${c}" stroke-width="${w}" ${o}${st==='limited'?` stroke-dasharray="${w*2.7} ${w*1.35}"`:''}/>`);chain=[]};
-  for(let i=1;i<r.stops.length;i++){let a=r.stops[i-1],b=r.stops[i],e=a!==b&&edgeOf(a,b);if(!e||e.ps.length<2){flush();continue}let pts=offsetPts(e,r.line).pts;if(a!==e.a)pts=pts.slice().reverse();chain=join(chain,pts)}
-  flush()}
- for(let [a,b,t] of P.links||[]){if(!seen.has(a)||!seen.has(b))continue;parts.push(stroke(pos(a),pos(b),'#181d24',t==='walk'?2.4*scale:8*scale,t==='walk'?'stroke-dasharray="4 4"':''));if(t!=='walk')parts.push(stroke(pos(a),pos(b),'white',3.6*scale))}
- let deferred=new Map,key=(s)=>s.kind==='ring'?0:s.kind==='arrow'?1:2;
- for(let s of active.sort((a,b)=>key(a)-key(b))){if(s.kind==='via'){marks.push(`<g data-station="${esc(s.id)}" style="cursor:move"><title>Bend point</title><circle cx="${s.x}" cy="${s.y}" r="${Math.max(8,R)}" fill="transparent" stroke="none"/></g>`);continue}let id=s.id,p=pos(id),[x,y]=p,pr=places.get(id)||[],ent=pr.slice().sort((a,b)=>b.bundle-a.bundle),c=calls.get(id)||new Set,linked=(P.links||[]).some(e=>e[0]===id||e[1]===id),k=linked?'ring':s.kind;
-   let g='';if(k==='arrow'&&ent.length){let d=ent[0].dir,ang=Math.atan2(y-d[1],x-d[0])*180/Math.PI;g=`<path d="M -13 -8 L 0 0 L -13 8" transform="translate(${x} ${y}) rotate(${ang}) scale(${scale})" fill="none" stroke="${color(ent[0].l)}" stroke-width="4"/>`}
-   else if(k==='ring'||(k==='auto'&&c.size>1&&ent[0]?.bundle<2))g=ring(x,y);
-   else if(c.size&&ent.length){let ref=ent[0],bundle=ent.filter(e=>e.bundle===ref.bundle&&Math.abs(e.n[0]-ref.n[0])<.001&&Math.abs(e.n[1]-ref.n[1])<.001),byLane=new Map(bundle.map(e=>[e.off,e])),lanes=[...byLane.values()].sort((a,b)=>a.off-b.off);
-    for(let i=0;i<lanes.length;i++){if(!c.has(lanes[i].l))continue;let j=i;while(j+1<lanes.length&&c.has(lanes[j+1].l))j++;
-     let lo=lanes[i].off,hi=lanes[j].off,lv={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0],NE:[1,-1],NW:[-1,-1],SE:[1,1],SW:[-1,1]}[s.label],toward=lv&&lv[0]*ref.n[0]+lv[1]*ref.n[1]<-.01;if(lanes.length===1&&!lv){deferred.set(id,{idx:marks.length,x,y,n:ref.n,off:lo,c:color(lanes[0].l)});g+='@@TICK@@';i=j;continue}if(lanes.length===1&&toward)lo-=w+4*scale;else if(i===0&&j<lanes.length-1)lo-=w+4*scale;else if(j===lanes.length-1)hi+=w+4*scale;
-     else{lo-=w*.35;hi+=w*.35}let n=ref.n;g+=stroke([x+n[0]*lo,y+n[1]*lo],[x+n[0]*hi,y+n[1]*hi],i===j?color(lanes[i].l):'#162f48',3.3*scale);i=j}
-   }
-   marks.push(`<g data-station="${esc(id)}" style="cursor:grab"><title>${esc(s.name||s.id)}</title>${g}<circle cx="${x}" cy="${y}" r="${Math.max(10,R+2)}" fill="transparent" stroke="none"/></g>`);
-   zones.push([x-R-2,y-R-2,x+R+2,y+R+2]);}
- const overlap=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
- function hitsLine(box,p,q){let t0=0,t1=1;for(let i=0;i<2;i++){let d=q[i]-p[i];if(Math.abs(d)<.01){if(p[i]<box[i]||p[i]>box[i+2])return false;continue}let a=(box[i]-p[i])/d,b=(box[i+2]-p[i])/d;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))}return t1>=t0}
- for(let s of active){if(!s.name)continue;let bold=s.kind==='ring'||s.kind==='arrow',sz=s.kind==='arrow'?f*.91:f,len=s.name.length;
-   let rows=[s.name];if(len>=17&&s.name.includes(' ')){let words=s.name.split(' '),i=1;while(i<words.length-1&&words.slice(0,i).join(' ').length<len/2-2)i++;rows=[words.slice(0,i).join(' '),words.slice(i).join(' ')]}
-   let width=Math.max(...rows.map(t=>[...t].reduce((v,c)=>v+(('ilj.,: '.includes(c))?.29:('MWm'.includes(c)?.85:.57)),0)))*sz*(bold?1.07:1),ht=sz*rows.length*1.08,x=s.x,y=s.y;
-   let best=null,choice=s.label||'auto',dirs=['NE','SE','NW','SW','E','W','N','S'];
-   for(let dist of [12,20,30,44].map(x=>x*scale))for(let dir of choice==='auto'?dirs:[choice]){let dx=dir.includes('E')?dist:dir.includes('W')?-dist-width:-width/2,dy=dir.includes('N')?-dist-ht:dir.includes('S')?dist:-ht/2;
-    let b=[x+dx-1.6,y+dy-1.6,x+dx+width+1.6,y+dy+ht+1.6],cost=dist*1.7+dirs.indexOf(dir)*.9;
-    for(let z of zones)cost+=overlap(b,z)*6;for(let [p,q] of tracks)if(hitsLine(b,p,q))cost+=380;
-    if(b[0]<minX||b[1]<minY||b[2]>minX+W||b[3]>minY+H)cost+=5000;
-    if(!best||cost<best.cost)best={cost,b,lx:x+dx,ly:y+dy+sz*.83};}
-   zones.push(best.b);let dt=deferred.get(s.id);if(dt){let cx=(best.b[0]+best.b[2])/2-dt.x,cy=(best.b[1]+best.b[3])/2-dt.y,sg=cx*dt.n[0]+cy*dt.n[1]<0?-1:1,n=dt.n,t=w+4*scale;marks[dt.idx]=marks[dt.idx].replace('@@TICK@@',stroke([dt.x+n[0]*dt.off,dt.y+n[1]*dt.off],[dt.x+n[0]*(dt.off+sg*t),dt.y+n[1]*(dt.off+sg*t)],dt.c,3.3*scale));deferred.delete(s.id)}labels.push(`<g data-station="${esc(s.id)}" style="cursor:grab">${rows.map((t,i)=>txt(best.lx,best.ly+i*sz*1.08,t,sz,bold)).join('')}</g>`);}
- for(const dt of deferred.values()){let n=dt.n,t=w+4*scale;marks[dt.idx]=marks[dt.idx].replace("@@TICK@@",stroke([dt.x+n[0]*dt.off,dt.y+n[1]*dt.off],[dt.x+n[0]*(dt.off+t),dt.y+n[1]*(dt.off+t)],dt.c,3.3*scale))}
- let activeLines=Object.keys(L).filter(l=>rr.some(r=>r.line===l));let columns=Math.min(5,Math.max(2,Math.floor(W/(300*scale)))),legendH=88*scale+Math.ceil(activeLines.length/columns)*34*scale;
- let top=112*scale,fullH=H+top+legendH+50*scale,header=txt(30*scale,50*scale,P.title,43*scale,true)+txt(32*scale,83*scale,P.subtitle||'Schematic network',19*scale);
- let ly=top+H+29*scale,legend=txt(32*scale,ly,'Key to lines',21*scale,true);
- activeLines.forEach((l,i)=>{let x=32*scale+(i%columns)*((W-60*scale)/columns),y=ly+(32+34*Math.floor(i/columns))*scale;let pr=rr.filter(r=>r.line===l).every(r=>r.status==='proposal');legend+=stroke([x,y-4*scale],[x+38*scale,y-4*scale],color(l),w)+(pr?stroke([x,y-4*scale],[x+38*scale,y-4*scale],'white',w*.42):'')+txt(x+50*scale,y,L[l].name,17*scale)});
- let symbolNames=['Shared stop','Interchange','Internal transfer','Street walk','Restricted service','Proposed (indicative)','Continues off sheet'],symCols=W/scale>1800?7:4,rows=Math.ceil(symbolNames.length/symCols),foot='';fullH+=rows*34*scale;
- symbolNames.forEach((v,i)=>{let x=32*scale+(i%symCols)*(W-60*scale)/symCols,y=fullH-(rows-Math.floor(i/symCols))*32*scale-22*scale;
-  let g='';if(i===0){g=stroke([0,-3],[32,-3],'#237cab',4)+stroke([0,3],[32,3],'#24866a',4)+stroke([16,-4],[16,10],'#142f4b',2.4)}
-  if(i===1)g='<circle cx="16" r="6" fill="white" stroke="#151b22" stroke-width="2.4"/>';
-  if(i===2||i===3){g=stroke([4,0],[28,0],'#151b22',i===2?6:2,i===3?'stroke-dasharray="3 3"':'')+(i===2?stroke([4,0],[28,0],'white',2):'')+[4,28].map(cx=>`<circle cx="${cx}" r="5" fill="white" stroke="#151b22" stroke-width="2"/>`).join('')}
-  if(i===4)g=stroke([0,0],[33,0],'#17678a',4,'stroke-dasharray="8 4"');if(i===5)g=stroke([0,0],[33,0],'#7b5aa6',5)+stroke([0,0],[33,0],'white',2);
-  if(i===6)g=poly([[0,0],[32,0]],'#17678a',3)+poly([[24,-6],[32,0],[24,6]],'#17678a',3);
-  foot+=`<g transform="translate(${x} ${y}) scale(${scale})">${g}</g>`+txt(x+43*scale,y+5*scale,v,15*scale);});
- foot+=txt(32*scale,fullH-12*scale,'Schematic diagram  /  not to scale',13*scale);
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${fullH}" viewBox="0 0 ${W} ${fullH}" role="img" aria-label="${esc(P.title)}"><rect width="${W}" height="${fullH}" fill="white"/>${header}${stroke([0,top-5],[W,top-5],'#587c97',1)}<g id="drawing" transform="translate(${-minX} ${top-minY})">${parts.join('')}${marks.join('')}${labels.join('')}</g>${stroke([0,ly-24*scale],[W,ly-24*scale],'#587c97',1)}${legend}${foot}</svg>`;
+
+const FONT_STACK = "'Gill Sans','GillSans','Gill Sans MT','Johnston100','P22 Underground','Avenir Next','Helvetica Neue',sans-serif";
+const A3_ASPECT = 420 / 297; // Landscape A3 (sqrt(2) : 1)
+
+function esc(val) {
+  return String(val ?? '').replace(/[<>&"']/g, ch => ({
+    '<': '&lt;',
+    '>': '&gt;',
+    '&': '&amp;',
+    '"': '&quot;',
+    "'": '&apos;',
+  }[ch]));
 }
-if(typeof module!=='undefined')module.exports={makeMap};
+
+function strokeLine(a, b, color, width, extra = '') {
+  return `<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}" stroke="${color}" stroke-width="${width.toFixed(2)}" ${extra}/>`;
+}
+
+function octilinearSeg(p, q) {
+  const dx = q[0] - p[0];
+  const dy = q[1] - p[1];
+  const diag = Math.min(Math.abs(dx), Math.abs(dy));
+  const mid = [p[0] + Math.sign(dx) * diag, p[1] + Math.sign(dy) * diag];
+  return [p, mid, q].filter((pt, idx, arr) => !idx || pt[0] !== arr[idx - 1][0] || pt[1] !== arr[idx - 1][1]);
+}
+
+function unitVec(p, q) {
+  const dx = q[0] - p[0];
+  const dy = q[1] - p[1];
+  const len = Math.hypot(dx, dy) || 1;
+  return [dx / len, dy / len];
+}
+
+function roundedPath(points, radius, closeLoop = false) {
+  const pts = points.filter((v, i) => !i || Math.hypot(v[0] - points[i - 1][0], v[1] - points[i - 1][1]) > 0.2);
+  if (pts.length < 2) return '';
+  if (pts.length === 2) {
+    return `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)} L${pts[1][0].toFixed(1)},${pts[1][1].toFixed(1)}` + (closeLoop ? ' Z' : '');
+  }
+
+  // Collapse collinear intermediate vertices so fillets sit cleanly on real corners
+  const corners = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const u = unitVec(corners.at(-1), pts[i]);
+    const v = unitVec(pts[i], pts[i + 1]);
+    if (Math.abs(u[0] * v[1] - u[1] * v[0]) < 0.01 && u[0] * v[0] + u[1] * v[1] > 0) continue;
+    corners.push(pts[i]);
+  }
+  corners.push(pts.at(-1));
+
+  if (closeLoop && corners.length >= 3) {
+    const first = corners[0];
+    const last = corners.at(-1);
+    const closed = Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.5 ? corners.slice(0, -1) : corners;
+    const n = closed.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const A = closed[(i - 1 + n) % n];
+      const B = closed[i];
+      const C = closed[(i + 1) % n];
+      const r = Math.min(
+        radius,
+        Math.hypot(B[0] - A[0], B[1] - A[1]) * 0.45,
+        Math.hypot(C[0] - B[0], C[1] - B[1]) * 0.45
+      );
+      const u = unitVec(A, B);
+      const v = unitVec(B, C);
+      const pIn = [B[0] - u[0] * r, B[1] - u[1] * r];
+      const pOut = [B[0] + v[0] * r, B[1] + v[1] * r];
+      d += (i === 0 ? `M${pIn[0].toFixed(1)},${pIn[1].toFixed(1)}` : ` L${pIn[0].toFixed(1)},${pIn[1].toFixed(1)}`);
+      d += ` Q${B[0].toFixed(1)},${B[1].toFixed(1)} ${pOut[0].toFixed(1)},${pOut[1].toFixed(1)}`;
+    }
+    return d + ' Z';
+  }
+
+  let d = `M${corners[0][0].toFixed(1)},${corners[0][1].toFixed(1)}`;
+  for (let i = 1; i < corners.length - 1; i++) {
+    const A = corners[i - 1];
+    const B = corners[i];
+    const C = corners[i + 1];
+    const r = Math.min(
+      radius,
+      Math.hypot(B[0] - A[0], B[1] - A[1]) / 2,
+      Math.hypot(C[0] - B[0], C[1] - B[1]) / 2
+    );
+    const u = unitVec(A, B);
+    const v = unitVec(B, C);
+    d += ` L${(B[0] - u[0] * r).toFixed(1)},${(B[1] - u[1] * r).toFixed(1)}`;
+    d += ` Q${B[0].toFixed(1)},${B[1].toFixed(1)} ${(B[0] + v[0] * r).toFixed(1)},${(B[1] + v[1] * r).toFixed(1)}`;
+  }
+  const end = corners.at(-1);
+  return d + ` L${end[0].toFixed(1)},${end[1].toFixed(1)}`;
+}
+
+function estimateTextWidth(text, fontSize, bold = false) {
+  // Tuned specifically for Gill Sans / humanist sans metrics
+  let units = 0;
+  for (const ch of text) {
+    if ('ilj.,:;\'!| '.includes(ch)) units += 0.27;
+    else if ('ftr()[]/\\-'.includes(ch)) units += 0.37;
+    else if ('MWm@#%&'.includes(ch)) units += 0.84;
+    else if (ch === '†') units += 0.44;
+    else if (ch >= 'A' && ch <= 'Z') units += 0.65;
+    else units += 0.52;
+  }
+  return units * fontSize * (bold ? 1.06 : 1.0);
+}
+
+function renderBadgeGlyph(kind, x, y, size) {
+  // x, y is top-left of square badge [size x size]
+  const s = size / 16;
+  let inner = '';
+  if (kind === 'airport') {
+    // Classic Tube top-down swept-wing aircraft silhouette
+    inner = `<path d="M8 1.2 L9.3 5.6 L14.8 8.7 L14.8 10.3 L9.3 8.6 L9.2 12.6 L11.5 14.1 L11.5 15.2 L8 14.2 L4.5 15.2 L4.5 14.1 L6.8 12.6 L6.7 8.6 L1.2 10.3 L1.2 8.7 L6.7 5.6 Z" fill="#13293d"/>`;
+  } else if (kind === 'ferry') {
+    // Classic UK maritime/rail ferry badge: navy rounded tile + white vessel & wave
+    inner =
+      `<rect x="0.6" y="0.6" width="14.8" height="14.8" rx="2.6" fill="#133b5c"/>` +
+      `<path d="M3.2 9.4 L4.6 6.2 L11.4 6.2 L12.8 9.4 Z" fill="#ffffff"/>` +
+      `<rect x="5.8" y="3.7" width="4.4" height="2.6" rx="0.5" fill="#ffffff"/>` +
+      `<rect x="7.3" y="2.1" width="1.4" height="1.7" fill="#ffffff"/>` +
+      `<path d="M2.2 11.4 Q4.1 10.2 6 11.4 T9.8 11.4 T13.8 11.4" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>`;
+  } else if (kind === 'subway') {
+    // Underground / Subway roundel
+    inner =
+      `<circle cx="8" cy="8" r="5.6" fill="none" stroke="#ee841c" stroke-width="2.6"/>` +
+      `<line x1="1.1" y1="8" x2="14.9" y2="8" stroke="#142f4b" stroke-width="2.6" stroke-linecap="butt"/>`;
+  } else if (kind === 'rail') {
+    // British Rail double-arrow motif
+    inner =
+      `<rect x="0.6" y="1.6" width="14.8" height="12.8" rx="2.2" fill="#c8102e"/>` +
+      `<path d="M2.2 6.1 H13.8 M2.2 9.9 H13.8 M5.6 3.5 L9.2 6.1 L4.4 9.9 L8.0 12.5" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)})">${inner}</g>`;
+}
+
+function drawStatusTrack(pathD, color, width, status, opacityAttr = '') {
+  if (status === 'proposal') {
+    // Hollow cased corridor (DLR / indicative metro style)
+    return (
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.44).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+    );
+  }
+  if (status === 'limited') {
+    // Classic Tube Aldwych / Woodford-Hainault "piped" chequered motif:
+    // continuous coloured outer rails framing alternating solid colour and white rectangular cells.
+    const innerWhite = (width * 0.50).toFixed(2);
+    const innerDashW = (width * 0.52).toFixed(2);
+    const dashLen = (width * 1.38).toFixed(2);
+    return (
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${innerWhite}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${innerDashW}" stroke-dasharray="${dashLen} ${dashLen}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+    );
+  }
+  // Regular open route
+  return `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"${opacityAttr}/>`;
+}
+
+function boxOverlapArea(a, b) {
+  const ox = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]));
+  const oy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  return ox * oy;
+}
+
+function boxHitsSegment(box, p, q) {
+  let t0 = 0;
+  let t1 = 1;
+  for (let i = 0; i < 2; i++) {
+    const d = q[i] - p[i];
+    if (Math.abs(d) < 0.01) {
+      if (p[i] < box[i] || p[i] > box[i + 2]) return false;
+      continue;
+    }
+    const a = (box[i] - p[i]) / d;
+    const b = (box[i + 2] - p[i]) / d;
+    t0 = Math.max(t0, Math.min(a, b));
+    t1 = Math.min(t1, Math.max(a, b));
+  }
+  return t1 >= t0;
+}
+
+function makeMap(P, opts = true) {
+  const options = typeof opts === 'boolean'
+    ? { proposals: opts, water: true, showVias: false, selectedId: null, highlightLine: null }
+    : {
+        proposals: opts.proposals !== false,
+        water: opts.water !== false,
+        showVias: Boolean(opts.showVias),
+        selectedId: opts.selectedId || null,
+        highlightLine: opts.highlightLine || null,
+      };
+
+  const S = P.stations;
+  const L = P.lines;
+  const activeRoutes = P.routes.filter(r => options.proposals || r.status !== 'proposal');
+  const pos = id => [+S[id].x, +S[id].y];
+  const lineColor = lid => (/^#[0-9a-f]{6}$/i.test(L[lid]?.color) ? L[lid].color : '#26455b');
+
+  const seen = new Map();
+  const calls = new Map();
+  const callStatuses = new Map();
+  const edges = new Map();
+
+  for (const r of activeRoutes) {
+    const st = r.status || 'open';
+    for (const id of r.stops) {
+      if (!seen.has(id)) seen.set(id, new Set());
+      seen.get(id).add(r.line);
+      if (!r.skip?.includes(id)) {
+        if (!calls.has(id)) calls.set(id, new Set());
+        calls.get(id).add(r.line);
+        if (!callStatuses.has(id)) callStatuses.set(id, new Set());
+        callStatuses.get(id).add(st);
+      }
+    }
+    for (let i = 1; i < r.stops.length; i++) {
+      let [a, b] = [r.stops[i - 1], r.stops[i]];
+      if (a === b) continue;
+      if (S[a].x > S[b].x || (S[a].x === S[b].x && S[a].y > S[b].y)) [a, b] = [b, a];
+      const key = JSON.stringify([a, b]);
+      if (!edges.has(key)) edges.set(key, { a, b, lines: {} });
+      // Prefer 'open' over 'limited' over 'proposal' if same line appears twice on an edge
+      const prev = edges.get(key).lines[r.line];
+      if (!prev || st === 'open' || (st === 'limited' && prev === 'proposal')) {
+        edges.get(key).lines[r.line] = st;
+      }
+    }
+  }
+
+  const activeStops = Object.values(S).filter(s => seen.has(s.id));
+  if (!activeStops.length) throw new Error('At least one visible route is required.');
+
+  // Compute drawing bounding box
+  let rawMinX = Math.min(...activeStops.map(s => s.x)) - 145;
+  let rawMaxX = Math.max(...activeStops.map(s => s.x)) + 175;
+  let rawMinY = Math.min(...activeStops.map(s => s.y)) - 85;
+  let rawMaxY = Math.max(...activeStops.map(s => s.y)) + 85;
+
+  const baseSpanW = Math.max(880, rawMaxX - rawMinX);
+  const scale = Math.max(0.62, Math.min(1.0, baseSpanW / 2400));
+  const f = 14.8 * scale;
+  const w = 6.0 * scale;
+  const R = 7.4 * scale;
+  const gap = w + 1.35 * scale;
+  const cornerRadius = 25 * scale;
+
+  const txt = (x, y, text, size = f, bold = false, anchor = 'start', fill = '#13293d', extra = '') =>
+    `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="${anchor}" font-family="${FONT_STACK}" font-size="${size.toFixed(2)}" font-weight="${bold ? '600' : '400'}" fill="${fill}"${extra}>${esc(text)}</text>`;
+
+  // Parallel bundle lane ordering (prevents twists across junctions)
+  const lineKeys = Object.keys(L);
+  const lineRank = lid => {
+    const idx = lineKeys.indexOf(lid);
+    return idx < 0 ? 1000 : idx;
+  };
+  const stationEdges = new Map();
+  for (const e of edges.values()) {
+    e.ps = octilinearSeg(pos(e.a), pos(e.b));
+    e.order = Object.keys(e.lines).sort((x, y) => lineRank(x) - lineRank(y));
+    for (const id of [e.a, e.b]) {
+      if (!stationEdges.has(id)) stationEdges.set(id, []);
+      stationEdges.get(id).push(e);
+    }
+  }
+
+  const lateral = (e, id) => {
+    const out = id === e.a ? unitVec(e.ps[0], e.ps[1]) : unitVec(e.ps.at(-1), e.ps.at(-2));
+    let n = unitVec(e.ps[0], e.ps[1]);
+    n = [-n[1], n[0]];
+    const r = [-out[1], out[0]];
+    const sgn = n[0] * r[0] + n[1] * r[1];
+    return l => (e.order.indexOf(l) - (e.order.length - 1) / 2) * sgn;
+  };
+
+  const visitedEdges = new Set();
+  const bfsSeeds = [...edges.values()].filter(e => e.ps.length > 1).sort((a, b) => b.order.length - a.order.length);
+  for (const start of bfsSeeds) {
+    if (visitedEdges.has(start)) continue;
+    visitedEdges.add(start);
+    const queue = [start];
+    while (queue.length) {
+      const e = queue.shift();
+      for (const id of [e.a, e.b]) {
+        for (const fEdge of stationEdges.get(id) || []) {
+          if (visitedEdges.has(fEdge) || fEdge.ps.length < 2) continue;
+          const shared = fEdge.order.filter(l => e.lines[l]);
+          if (shared.length > 1) {
+            const le = lateral(e, id);
+            const lf = lateral(fEdge, id);
+            let vote = 0;
+            for (let i = 0; i < shared.length; i++) {
+              for (let j = i + 1; j < shared.length; j++) {
+                const A = shared[i];
+                const B = shared[j];
+                vote += Math.sign(-(le(A) - le(B))) * Math.sign(lf(A) - lf(B));
+              }
+            }
+            if (vote < 0) fEdge.order.reverse();
+          }
+          visitedEdges.add(fEdge);
+          queue.push(fEdge);
+        }
+      }
+    }
+  }
+
+  const offsetPts = (e, lid) => {
+    const ps = e.ps;
+    const normals = ps.slice(1).map((v, i) => {
+      const u = unitVec(ps[i], v);
+      return [-u[1], u[0]];
+    });
+    const off = (e.order.indexOf(lid) - (e.order.length - 1) / 2) * gap;
+    const pts = ps.map((v, i) => {
+      const n = normals[Math.max(0, i - 1)];
+      const m = normals[Math.min(i, normals.length - 1)];
+      const k = 1 + n[0] * m[0] + n[1] * m[1];
+      return [v[0] + ((n[0] + m[0]) * off) / k, v[1] + ((n[1] + m[1]) * off) / k];
+    });
+    return { off, normals, pts };
+  };
+
+  const trackSegments = [];
+  const places = new Map();
+  for (const e of edges.values()) {
+    if (e.ps.length < 2) continue;
+    for (const lid of e.order) {
+      const { off, normals, pts } = offsetPts(e, lid);
+      const st = e.lines[lid];
+      for (let i = 1; i < pts.length; i++) {
+        trackSegments.push([pts[i - 1], pts[i]]);
+      }
+      const endpoints = [
+        [e.a, pts[0], normals[0], pts[1]],
+        [e.b, pts.at(-1), normals.at(-1), pts.at(-2)],
+      ];
+      for (const [id, v, n, dir] of endpoints) {
+        if (!places.has(id)) places.set(id, []);
+        places.get(id).push({ l: lid, v, n, off, bundle: e.order.length, dir, status: st });
+      }
+    }
+  }
+
+  // 1. Schematic Water Layer (River Clyde / Firth of Clyde)
+  const waterParts = [];
+  if (options.water && Array.isArray(P.water) && P.water.length) {
+    const casings = [];
+    const fills = [];
+    const waterLabels = [];
+    const borderStroke = Math.max(1.4, 2.2 * scale);
+
+    for (const wf of P.water) {
+      if (!Array.isArray(wf.points) || wf.points.length < 2) continue;
+      const rad = (wf.radius ?? 45) * scale;
+      if (wf.kind === 'polygon' || wf.kind === 'estuary') {
+        const d = roundedPath(wf.points, rad, true);
+        casings.push(`<path d="${d}" fill="#85c1e5" stroke="#85c1e5" stroke-width="${(borderStroke * 2).toFixed(2)}" stroke-linejoin="round"/>`);
+        fills.push(`<path d="${d}" fill="#d6effb" stroke="none"/>`);
+      } else {
+        const rw = (wf.width || 22) * scale;
+        const d = roundedPath(wf.points, rad, false);
+        casings.push(`<path d="${d}" fill="none" stroke="#85c1e5" stroke-width="${(rw + borderStroke * 2).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`);
+        fills.push(`<path d="${d}" fill="none" stroke="#d6effb" stroke-width="${rw.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`);
+      }
+      if (wf.label && wf.label.text) {
+        const lx = wf.label.x;
+        const ly = wf.label.y;
+        const ang = wf.label.angle || 0;
+        const lsz = (wf.label.size || 13.5) * scale;
+        waterLabels.push(
+          `<text x="0" y="0" transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${ang})" ` +
+          `text-anchor="middle" dominant-baseline="central" font-family="${FONT_STACK}" font-style="italic" ` +
+          `font-size="${lsz.toFixed(2)}" letter-spacing="${(1.1 * scale).toFixed(2)}" fill="#2b739e">${esc(wf.label.text)}</text>`
+        );
+      }
+    }
+    waterParts.push(`<g id="waterLayer">${casings.join('')}${fills.join('')}${waterLabels.join('')}</g>`);
+  }
+
+  // 2. Continuous Radiused Route Tracks
+  const joinChain = (chain, pts) => {
+    if (!chain.length) return pts.slice();
+    const p = chain.at(-1);
+    const q = pts[0];
+    if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.3) return chain.concat(pts.slice(1));
+    const d1 = unitVec(chain.at(-2), p);
+    const d2 = unitVec(q, pts[1]);
+    const cross = d1[0] * d2[1] - d1[1] * d2[0];
+    if (Math.abs(cross) > 0.05) {
+      const t = ((q[0] - p[0]) * d2[1] - (q[1] - p[1]) * d2[0]) / cross;
+      const x = [p[0] + d1[0] * t, p[1] + d1[1] * t];
+      if (Math.abs(t) < 42 * scale) return chain.slice(0, -1).concat([x], pts.slice(1));
+    }
+    const j = Math.hypot(q[0] - p[0], q[1] - p[1]) / 2;
+    return chain.slice(0, -1).concat(
+      [
+        [p[0] - d1[0] * j, p[1] - d1[1] * j],
+        [q[0] + d2[0] * j, q[1] + d2[1] * j],
+      ],
+      pts.slice(1)
+    );
+  };
+
+  const edgeOf = (a, b) =>
+    edges.get(JSON.stringify(S[a].x > S[b].x || (S[a].x === S[b].x && S[a].y > S[b].y) ? [b, a] : [a, b]));
+
+  const statusOrder = { proposal: 0, limited: 1, open: 2 };
+  const routeParts = [];
+  const sortedRoutes = activeRoutes
+    .slice()
+    .sort((a, b) => statusOrder[a.status || 'open'] - statusOrder[b.status || 'open']);
+
+  for (const r of sortedRoutes) {
+    let chain = [];
+    const c = lineColor(r.line);
+    const st = r.status || 'open';
+    const dimmed = options.highlightLine && options.highlightLine !== r.line;
+    const opAttr = dimmed ? ' opacity="0.2"' : '';
+
+    const flush = () => {
+      if (chain.length >= 2) {
+        const d = roundedPath(chain, cornerRadius, false);
+        routeParts.push(drawStatusTrack(d, c, w, st, opAttr));
+      }
+      chain = [];
+    };
+
+    for (let i = 1; i < r.stops.length; i++) {
+      const a = r.stops[i - 1];
+      const b = r.stops[i];
+      const e = a !== b && edgeOf(a, b);
+      if (!e || e.ps.length < 2) {
+        flush();
+        continue;
+      }
+      let pts = offsetPts(e, r.line).pts;
+      if (a !== e.a) pts = pts.slice().reverse();
+      chain = joinChain(chain, pts);
+    }
+    flush();
+  }
+
+  // 3. Stations, Fused White "Barbell / Stadium" Interchanges, Ticks & Continuation Arrows
+  const activeLinks = (P.links || []).filter(([a, b]) => seen.has(a) && seen.has(b));
+  const linkedIds = new Set();
+  for (const [a, b] of activeLinks) {
+    linkedIds.add(a);
+    linkedIds.add(b);
+  }
+
+  const walkLinkSvg = [];
+  const stadiumBlackSvg = [];
+  const stadiumWhiteSvg = [];
+
+  for (const [a, b, kind] of activeLinks) {
+    const pa = pos(a);
+    const pb = pos(b);
+    if (kind === 'walk') {
+      walkLinkSvg.push(
+        strokeLine(
+          pa,
+          pb,
+          '#182028',
+          2.4 * scale,
+          `stroke-dasharray="${(4.4 * scale).toFixed(2)} ${(3.2 * scale).toFixed(2)}" stroke-linecap="round"`
+        )
+      );
+    } else {
+      stadiumBlackSvg.push(strokeLine(pa, pb, '#141920', 10.4 * scale, 'stroke-linecap="round"'));
+      stadiumWhiteSvg.push(strokeLine(pa, pb, '#ffffff', 5.0 * scale, 'stroke-linecap="round"'));
+    }
+  }
+
+  const symbolLayer = [];
+  const hitLayer = [];
+  const occupiedZones = [];
+  const deferredTicks = new Map();
+  const effectiveKinds = new Map();
+
+  const sortOrder = s => (s.kind === 'ring' ? 0 : s.kind === 'arrow' ? 1 : 2);
+  for (const s of activeStops.slice().sort((a, b) => sortOrder(a) - sortOrder(b))) {
+    const id = s.id;
+    const [x, y] = pos(id);
+    const isSelected = options.selectedId === id;
+
+    if (s.kind === 'via') {
+      let handle = '';
+      if (isSelected) {
+        handle = `<circle cx="${x}" cy="${y}" r="${(R * 1.45).toFixed(2)}" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="${(2 * scale).toFixed(2)}"/>`;
+      } else if (options.showVias) {
+        handle = `<circle cx="${x}" cy="${y}" r="${(4.6 * scale).toFixed(2)}" fill="#ffffff" fill-opacity="0.88" stroke="#b45309" stroke-width="${(1.5 * scale).toFixed(2)}"/>`;
+      }
+      hitLayer.push(
+        `<g data-station="${esc(id)}" data-via="true" style="cursor:move">` +
+        `<title>Bend point (${x}, ${y})</title>${handle}` +
+        `<circle cx="${x}" cy="${y}" r="${Math.max(8, R * 1.15).toFixed(2)}" fill="transparent" stroke="none"/></g>`
+      );
+      continue;
+    }
+
+    const pr = places.get(id) || [];
+    const ent = pr.slice().sort((a, b) => b.bundle - a.bundle);
+    const stationCalls = calls.get(id) || new Set();
+    const isRing = linkedIds.has(id) || s.kind === 'ring' || (s.kind === 'auto' && stationCalls.size > 1 && (ent[0]?.bundle || 1) < 2);
+    const effKind = s.kind === 'arrow' && !linkedIds.has(id) ? 'arrow' : isRing ? 'ring' : 'tick';
+    effectiveKinds.set(id, effKind);
+
+    let markSvg = '';
+    let hitRadius = Math.max(10, R + 3 * scale);
+
+    if (effKind === 'arrow' && ent.length) {
+      const dPt = ent[0].dir;
+      const ang = (Math.atan2(y - dPt[1], x - dPt[0]) * 180) / Math.PI;
+      markSvg = `<path d="M -13.5 -8.2 L 0.5 0 L -13.5 8.2" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${ang.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${lineColor(ent[0].l)}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      occupiedZones.push([x - R - 3, y - R - 3, x + R + 3, y + R + 3]);
+    } else if (effKind === 'ring') {
+      // Expand inner circle slightly if straddling a parallel 2- or 3-track bundle
+      const maxBundle = ent.length ? Math.min(3, ent[0].bundle) : 1;
+      const rInner = R * 0.72 + (maxBundle - 1) * gap * 0.36;
+      const rOuter = rInner + 2.75 * scale;
+      stadiumBlackSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
+      stadiumWhiteSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+      hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
+      occupiedZones.push([x - rOuter - 2, y - rOuter - 2, x + rOuter + 2, y + rOuter + 2]);
+    } else if (stationCalls.size && ent.length) {
+      // Beck line-coloured ticks (squared flat butt ends, pointing toward the station name)
+      const ref = ent[0];
+      const bundle = ent.filter(
+        e => e.bundle === ref.bundle && Math.abs(e.n[0] - ref.n[0]) < 0.001 && Math.abs(e.n[1] - ref.n[1]) < 0.001
+      );
+      const byLane = new Map(bundle.map(e => [e.off, e]));
+      const lanes = [...byLane.values()].sort((a, b) => a.off - b.off);
+      const tickProtrusion = w * 0.5 + 4.8 * scale;
+      const tickW = 3.7 * scale;
+
+      for (let i = 0; i < lanes.length; i++) {
+        if (!stationCalls.has(lanes[i].l)) continue;
+        let j = i;
+        while (j + 1 < lanes.length && stationCalls.has(lanes[j + 1].l)) j++;
+
+        let lo = lanes[i].off;
+        let hi = lanes[j].off;
+        const lv = {
+          N: [0, -1],
+          S: [0, 1],
+          E: [1, 0],
+          W: [-1, 0],
+          NE: [1, -1],
+          NW: [-1, -1],
+          SE: [1, 1],
+          SW: [-1, 1],
+        }[s.label];
+        const towardNeg = lv && lv[0] * ref.n[0] + lv[1] * ref.n[1] < -0.01;
+
+        if (lanes.length === 1 && !lv) {
+          deferredTicks.set(id, {
+            idx: symbolLayer.length,
+            x,
+            y,
+            n: ref.n,
+            off: lo,
+            c: lineColor(lanes[0].l),
+            protrusion: tickProtrusion,
+            tickW,
+          });
+          markSvg += '@@TICK@@';
+          i = j;
+          continue;
+        }
+
+        if (lanes.length === 1) {
+          if (towardNeg) lo -= tickProtrusion;
+          else hi += tickProtrusion;
+        } else if (i === 0 && j < lanes.length - 1) {
+          lo -= tickProtrusion;
+        } else if (j === lanes.length - 1 && i > 0) {
+          hi += tickProtrusion;
+        } else {
+          // Spans entire bundle; project toward chosen label side
+          if (towardNeg) {
+            lo -= tickProtrusion;
+            hi += w * 0.25;
+          } else {
+            lo -= w * 0.25;
+            hi += tickProtrusion;
+          }
+        }
+        const n = ref.n;
+        const tickColor = i === j ? lineColor(lanes[i].l) : '#14293d';
+        markSvg += strokeLine([x + n[0] * lo, y + n[1] * lo], [x + n[0] * hi, y + n[1] * hi], tickColor, tickW, 'stroke-linecap="butt"');
+        i = j;
+      }
+      occupiedZones.push([x - R - 2, y - R - 2, x + R + 2, y + R + 2]);
+    }
+
+    if (markSvg) symbolLayer.push(markSvg);
+    const halo = isSelected
+      ? `<circle class="selection-halo" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(hitRadius + 3.5 * scale).toFixed(2)}" fill="#f59e0b" fill-opacity="0.18" stroke="#d97706" stroke-width="${(2.2 * scale).toFixed(2)}"/>`
+      : '';
+    hitLayer.push(
+      `<g data-station="${esc(id)}" class="${isSelected ? 'selected' : ''}" style="cursor:grab">` +
+      `<title>${esc(s.name || s.id)}</title>${halo}` +
+      `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${hitRadius.toFixed(2)}" fill="transparent" stroke="none"/></g>`
+    );
+  }
+
+  // 4. Typography, Label Collision Solver, Dagger (†) Superscripts, and Mode Badges
+  const labelLayer = [];
+  const usedBadgesOnMap = new Set();
+  let anyDaggerOnMap = false;
+
+  // Place explicit-side labels first so auto labels route cleanly around pinned labels!
+  const labelOrder = activeStops
+    .filter(s => s.kind !== 'via' && s.name)
+    .sort((a, b) => {
+      const aPinned = a.label && a.label !== 'auto' ? 0 : 1;
+      const bPinned = b.label && b.label !== 'auto' ? 0 : 1;
+      if (aPinned !== bPinned) return aPinned - bPinned;
+      return sortOrder(a) - sortOrder(b);
+    });
+
+  for (const s of labelOrder) {
+    const effKind = effectiveKinds.get(s.id) || s.kind;
+    const bold = effKind === 'ring' || effKind === 'arrow';
+    const sz = effKind === 'arrow' ? f * 0.92 : f;
+    const lineH = sz * 1.07;
+
+    // Determine whether station receives the 2000s Tube limited-service cross/dagger (†)
+    const stSet = callStatuses.get(s.id);
+    const allCallsLimited = Boolean(stSet && stSet.size > 0 && [...stSet].every(st => st === 'limited'));
+    const hasDagger = effKind !== 'arrow' && (Boolean(s.limited) || allCallsLimited);
+    if (hasDagger) anyDaggerOnMap = true;
+
+    // Wrap long multi-word names cleanly into 2 balanced rows
+    let rows = [s.name];
+    if (s.name.length >= 16 && s.name.includes(' ')) {
+      const words = s.name.split(' ');
+      let splitIdx = 1;
+      let bestDiff = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const leftLen = words.slice(0, i).join(' ').length;
+        const rightLen = words.slice(i).join(' ').length;
+        const diff = Math.abs(leftLen - rightLen);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          splitIdx = i;
+        }
+      }
+      rows = [words.slice(0, splitIdx).join(' '), words.slice(splitIdx).join(' ')];
+    }
+
+    // Append dagger superscript glyph to final row for measurement
+    const displayRows = rows.slice();
+    if (hasDagger) {
+      displayRows[displayRows.length - 1] += '†';
+    }
+
+    const badges = Array.isArray(s.badges) ? s.badges : [];
+    badges.forEach(b => usedBadgesOnMap.add(b));
+    const badgeSize = sz * 0.98;
+    const badgeGap = 3.2 * scale;
+    const totalBadgeW = badges.length ? badges.length * (badgeSize + badgeGap) + 1.5 * scale : 0;
+
+    const rowWidths = displayRows.map((t, idx) => estimateTextWidth(t, sz, bold) + (idx === 0 ? totalBadgeW : 0));
+    const blockW = Math.max(...rowWidths);
+    const blockH = sz + (displayRows.length - 1) * lineH;
+    const x = s.x;
+    const y = s.y;
+
+    const choice = s.label || 'auto';
+    const candidateDirs = choice === 'auto' ? ['NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S'] : [choice];
+    const dists = (effKind === 'ring' ? [13.5, 20, 28, 40] : [11, 18, 26, 38]).map(d => d * scale);
+
+    let best = null;
+    for (const dist of dists) {
+      for (const dir of candidateDirs) {
+        let anchor = 'start';
+        let anchorX = x;
+        let boxLeft = x;
+        if (dir.includes('E')) {
+          anchor = 'start';
+          anchorX = x + dist;
+          boxLeft = anchorX;
+        } else if (dir.includes('W')) {
+          anchor = 'end';
+          anchorX = x - dist;
+          boxLeft = anchorX - blockW;
+        } else {
+          anchor = 'middle';
+          anchorX = x;
+          boxLeft = x - blockW / 2;
+        }
+
+        let boxTop = y - blockH / 2;
+        if (dir.includes('N')) boxTop = y - dist - blockH + (dir.length === 2 ? sz * 0.22 : 0);
+        else if (dir.includes('S')) boxTop = y + dist - (dir.length === 2 ? sz * 0.22 : 0);
+
+        const pad = 1.8 * scale;
+        const box = [boxLeft - pad, boxTop - pad, boxLeft + blockW + pad, boxTop + blockH + pad];
+        let cost = dist * 1.55 + candidateDirs.indexOf(dir) * 0.85;
+
+        for (const z of occupiedZones) cost += boxOverlapArea(box, z) * 7.5;
+        for (const [p, q] of trackSegments) {
+          if (boxHitsSegment(box, p, q)) cost += 420;
+        }
+        if (box[0] < rawMinX + 10 || box[1] < rawMinY + 10 || box[2] > rawMaxX - 10 || box[3] > rawMaxY - 10) {
+          cost += 4500;
+        }
+        if (!best || cost < best.cost) {
+          best = { cost, box, anchor, anchorX, firstBaselineY: boxTop + sz * 0.82, dir };
+        }
+      }
+    }
+
+    occupiedZones.push(best.box);
+
+    // Resolve deferred single-lane tick direction toward placed label
+    const dt = deferredTicks.get(s.id);
+    if (dt) {
+      const cx = (best.box[0] + best.box[2]) / 2 - dt.x;
+      const cy = (best.box[1] + best.box[3]) / 2 - dt.y;
+      const sg = cx * dt.n[0] + cy * dt.n[1] < 0 ? -1 : 1;
+      const n = dt.n;
+      symbolLayer[dt.idx] = symbolLayer[dt.idx].replace(
+        '@@TICK@@',
+        strokeLine(
+          [dt.x + n[0] * dt.off, dt.y + n[1] * dt.off],
+          [dt.x + n[0] * (dt.off + sg * dt.protrusion), dt.y + n[1] * (dt.off + sg * dt.protrusion)],
+          dt.c,
+          dt.tickW,
+          'stroke-linecap="butt"'
+        )
+      );
+      deferredTicks.delete(s.id);
+    }
+
+    // Render multi-line text + optional dagger superscript + transport badges
+    const textEls = rows.map((rowText, idx) => {
+      const by = best.firstBaselineY + idx * lineH;
+      const isLast = idx === rows.length - 1;
+      const italicAttr = effKind === 'arrow' ? ' font-style="italic"' : '';
+      const fill = effKind === 'arrow' ? '#23496d' : '#13293d';
+      if (isLast && hasDagger) {
+        return (
+          `<text x="${best.anchorX.toFixed(2)}" y="${by.toFixed(2)}" text-anchor="${best.anchor}" ` +
+          `font-family="${FONT_STACK}" font-size="${sz.toFixed(2)}" font-weight="${bold ? '600' : '400'}" fill="${fill}"${italicAttr}>` +
+          `${esc(rowText)}<tspan dx="${(1.1 * scale).toFixed(2)}" dy="${(-sz * 0.26).toFixed(2)}" font-size="${(sz * 0.76).toFixed(2)}" font-weight="600">†</tspan></text>`
+        );
+      }
+      return txt(best.anchorX, by, rowText, sz, bold, best.anchor, fill, italicAttr);
+    });
+
+    // Place mode badges neatly beside the first row on the outer side of the label
+    const badgeEls = [];
+    if (badges.length) {
+      const row0Text = rows[0] + (rows.length === 1 && hasDagger ? '†' : '');
+      const row0W = estimateTextWidth(row0Text, sz, bold);
+      const badgeY = best.firstBaselineY - sz * 0.80;
+      let startBx;
+      if (best.anchor === 'end') {
+        startBx = best.anchorX - row0W - totalBadgeW;
+      } else if (best.anchor === 'middle') {
+        startBx = best.anchorX + row0W / 2 + badgeGap;
+      } else {
+        startBx = best.anchorX + row0W + badgeGap;
+      }
+      badges.forEach((bKind, bIdx) => {
+        badgeEls.push(renderBadgeGlyph(bKind, startBx + bIdx * (badgeSize + badgeGap), badgeY, badgeSize));
+      });
+    }
+
+    labelLayer.push(
+      `<g data-station="${esc(s.id)}" style="cursor:grab">${textEls.join('')}${badgeEls.join('')}</g>`
+    );
+  }
+
+  for (const dt of deferredTicks.values()) {
+    const n = dt.n;
+    symbolLayer[dt.idx] = symbolLayer[dt.idx].replace(
+      '@@TICK@@',
+      strokeLine(
+        [dt.x + n[0] * dt.off, dt.y + n[1] * dt.off],
+        [dt.x + n[0] * (dt.off + dt.protrusion), dt.y + n[1] * (dt.off + dt.protrusion)],
+        dt.c,
+        dt.tickW,
+        'stroke-linecap="butt"'
+      )
+    );
+  }
+
+  // Expand raw bounds slightly if any placed labels extended past initial margin
+  for (const z of occupiedZones) {
+    rawMinX = Math.min(rawMinX, z[0] - 24 * scale);
+    rawMaxX = Math.max(rawMaxX, z[2] + 24 * scale);
+    rawMinY = Math.min(rawMinY, z[1] - 24 * scale);
+    rawMaxY = Math.max(rawMaxY, z[3] + 24 * scale);
+  }
+
+  // 5. Boxed 2000s Tube Key / Legend Cartouche & Single-Page A3 Landscape Framing
+  const activeLineIds = Object.keys(L).filter(lid => activeRoutes.some(r => r.line === lid));
+  const hasLimitedRoute = activeRoutes.some(r => r.status === 'limited');
+  const hasProposalRoute = activeRoutes.some(r => r.status === 'proposal');
+  const hasWalkLink = activeLinks.some(l => l[2] === 'walk');
+  const hasArrow = activeStops.some(s => effectiveKinds.get(s.id) === 'arrow');
+
+  const symItems = [
+    { kind: 'interchange', label: 'Interchange / linked complex' },
+  ];
+  if (hasWalkLink) symItems.push({ kind: 'walk', label: 'Out-of-station walk' });
+  if (hasLimitedRoute) symItems.push({ kind: 'limited', label: 'Limited / restricted service' });
+  if (anyDaggerOnMap) symItems.push({ kind: 'dagger', label: 'Restricted station calls' });
+  if (hasProposalRoute) symItems.push({ kind: 'proposal', label: 'Indicative proposed corridor' });
+  if (hasArrow) symItems.push({ kind: 'arrow', label: 'Continues beyond diagram' });
+  if (usedBadgesOnMap.has('airport')) symItems.push({ kind: 'airport', label: 'Airport connection' });
+  if (usedBadgesOnMap.has('ferry')) symItems.push({ kind: 'ferry', label: 'Ferry connection' });
+  if (usedBadgesOnMap.has('subway')) symItems.push({ kind: 'subway', label: 'Subway connection' });
+  if (usedBadgesOnMap.has('rail')) symItems.push({ kind: 'rail', label: 'National Rail connection' });
+
+  const lineCols = activeLineIds.length > 10 ? 3 : 2;
+  const lineRows = Math.ceil(activeLineIds.length / lineCols);
+  const symCols = 2;
+  const symRows = Math.ceil(symItems.length / symCols);
+
+  const colW = (lineCols === 3 ? 235 : 250) * scale;
+  const keyPad = 18 * scale;
+  const keyW = lineCols * colW + keyPad * 2;
+  const rowStep = 23 * scale;
+  const keyTitleBand = 58 * scale;
+  const keyH = keyTitleBand + 22 * scale + lineRows * rowStep + 18 * scale + symRows * rowStep + keyPad;
+
+  // Test whether the Key Cartouche fits cleanly inside an open corner of the map (preferring bottom-right, like London Tube)
+  let drawW = Math.max(880, rawMaxX - rawMinX);
+  let drawH = Math.max(520, rawMaxY - rawMinY);
+
+  // Pad drawing canvas to A3 landscape aspect ratio (420:297) first, then check corners
+  if (drawW / drawH < A3_ASPECT) {
+    const extraW = drawH * A3_ASPECT - drawW;
+    rawMinX -= extraW / 2;
+    rawMaxX += extraW / 2;
+    drawW = rawMaxX - rawMinX;
+  } else {
+    const extraH = drawW / A3_ASPECT - drawH;
+    rawMinY -= extraH / 2;
+    rawMaxY += extraH / 2;
+    drawH = rawMaxY - rawMinY;
+  }
+
+  const marginInset = 24 * scale;
+  const cornerCandidates = [
+    // Bottom-right (classic Tube map key corner)
+    [rawMaxX - marginInset - keyW, rawMaxY - marginInset - keyH],
+    // Top-left
+    [rawMinX + marginInset, rawMinY + marginInset],
+    // Bottom-left
+    [rawMinX + marginInset, rawMaxY - marginInset - keyH],
+    // Top-right
+    [rawMaxX - marginInset - keyW, rawMinY + marginInset],
+  ];
+
+  let chosenKeyMapBox = null;
+  for (const [cx, cy] of cornerCandidates) {
+    const candidate = [cx - 8 * scale, cy - 8 * scale, cx + keyW + 8 * scale, cy + keyH + 8 * scale];
+    if (candidate[0] < rawMinX || candidate[1] < rawMinY || candidate[2] > rawMaxX || candidate[3] > rawMaxY) continue;
+    let hits = false;
+    for (const z of occupiedZones) {
+      if (boxOverlapArea(candidate, z) > 0.5) {
+        hits = true;
+        break;
+      }
+    }
+    if (!hits) {
+      for (const [p, q] of trackSegments) {
+        if (boxHitsSegment(candidate, p, q)) {
+          hits = true;
+          break;
+        }
+      }
+    }
+    if (!hits) {
+      chosenKeyMapBox = [cx, cy];
+      break;
+    }
+  }
+
+  // If no open corner exists on a small/dense custom map, extend bottom of canvas to hold the Key cleanly
+  if (!chosenKeyMapBox) {
+    rawMaxY += keyH + marginInset * 1.4;
+    drawH = rawMaxY - rawMinY;
+    if (drawW / drawH < A3_ASPECT) {
+      const extraW = drawH * A3_ASPECT - drawW;
+      rawMinX -= extraW / 2;
+      rawMaxX += extraW / 2;
+      drawW = rawMaxX - rawMinX;
+    }
+    chosenKeyMapBox = [rawMaxX - marginInset - keyW, rawMaxY - marginInset - keyH];
+  }
+
+  const W = Math.round(drawW);
+  const H = Math.round(drawH);
+  const kx = chosenKeyMapBox[0] - rawMinX;
+  const ky = chosenKeyMapBox[1] - rawMinY;
+
+  // Build boxed Key & Title Cartouche (Feb 2000 London Underground pocket map style)
+  const cartouche = [];
+  cartouche.push(
+    `<rect x="${kx.toFixed(1)}" y="${ky.toFixed(1)}" width="${keyW.toFixed(1)}" height="${keyH.toFixed(1)}" fill="#ffffff" fill-opacity="0.97" stroke="#142f4b" stroke-width="${(2.2 * scale).toFixed(2)}"/>`,
+    `<rect x="${kx.toFixed(1)}" y="${ky.toFixed(1)}" width="${keyW.toFixed(1)}" height="${keyTitleBand.toFixed(1)}" fill="#142f4b"/>`,
+    txt(kx + keyPad, ky + 30 * scale, P.title, 25 * scale, true, 'start', '#ffffff'),
+    txt(kx + keyPad, ky + 48 * scale, P.subtitle || 'Schematic diagram  ·  not to scale', 12 * scale, false, 'start', '#c9dfec')
+  );
+
+  let cyCursor = ky + keyTitleBand + 19 * scale;
+  cartouche.push(txt(kx + keyPad, cyCursor, 'Key to lines', 13.5 * scale, true, 'start', '#142f4b'));
+  cyCursor += 8 * scale;
+
+  activeLineIds.forEach((lid, idx) => {
+    const col = idx % lineCols;
+    const row = Math.floor(idx / lineCols);
+    const lx = kx + keyPad + col * colW;
+    const ly = cyCursor + (row + 0.72) * rowStep;
+    const routesForLine = activeRoutes.filter(r => r.line === lid);
+    const swatchStatus = routesForLine.every(r => r.status === 'proposal')
+      ? 'proposal'
+      : routesForLine.every(r => r.status === 'limited')
+      ? 'limited'
+      : 'open';
+    const swD = `M${lx.toFixed(1)},${(ly - 4 * scale).toFixed(1)} L${(lx + 32 * scale).toFixed(1)},${(ly - 4 * scale).toFixed(1)}`;
+    cartouche.push(
+      drawStatusTrack(swD, lineColor(lid), w * 0.92, swatchStatus),
+      txt(lx + 40 * scale, ly, L[lid].name, 12.6 * scale, false, 'start', '#13293d')
+    );
+  });
+
+  cyCursor += lineRows * rowStep + 10 * scale;
+  cartouche.push(
+    strokeLine([kx + keyPad, cyCursor], [kx + keyW - keyPad, cyCursor], '#bfd0dc', 1 * scale),
+    txt(kx + keyPad, cyCursor + 15 * scale, 'Key to symbols', 13 * scale, true, 'start', '#142f4b')
+  );
+  cyCursor += 20 * scale;
+
+  const symColW = (keyW - keyPad * 2) / symCols;
+  symItems.forEach((item, idx) => {
+    const col = idx % symCols;
+    const row = Math.floor(idx / symCols);
+    const sx = kx + keyPad + col * symColW;
+    const sy = cyCursor + (row + 0.72) * rowStep;
+    const midY = sy - 4.2 * scale;
+    let icon = '';
+
+    if (item.kind === 'interchange') {
+      icon =
+        strokeLine([sx + 5 * scale, midY], [sx + 25 * scale, midY], '#141920', 7.4 * scale, 'stroke-linecap="round"') +
+        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(5.4 * scale).toFixed(2)}" fill="#141920"/>` +
+        `<circle cx="${(sx + 25 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(5.4 * scale).toFixed(2)}" fill="#141920"/>` +
+        strokeLine([sx + 5 * scale, midY], [sx + 25 * scale, midY], '#ffffff', 3.4 * scale, 'stroke-linecap="round"') +
+        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.4 * scale).toFixed(2)}" fill="#ffffff"/>` +
+        `<circle cx="${(sx + 25 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.4 * scale).toFixed(2)}" fill="#ffffff"/>`;
+    } else if (item.kind === 'walk') {
+      icon =
+        strokeLine([sx + 5 * scale, midY], [sx + 25 * scale, midY], '#182028', 2.0 * scale, `stroke-dasharray="${(3.5 * scale).toFixed(1)} ${(2.6 * scale).toFixed(1)}"`) +
+        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.4 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.8 * scale).toFixed(2)}"/>` +
+        `<circle cx="${(sx + 25 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.4 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.8 * scale).toFixed(2)}"/>`;
+    } else if (item.kind === 'limited') {
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 30 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#1665ab', w * 0.92, 'limited');
+    } else if (item.kind === 'proposal') {
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 30 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#7b5aa6', w * 0.92, 'proposal');
+    } else if (item.kind === 'dagger') {
+      icon = txt(sx + 15 * scale, sy + 1 * scale, '†', 16 * scale, true, 'middle', '#13293d');
+    } else if (item.kind === 'arrow') {
+      icon =
+        strokeLine([sx + 2 * scale, midY], [sx + 27 * scale, midY], '#1665ab', 3.2 * scale, 'stroke-linecap="round"') +
+        `<path d="M ${(sx + 20 * scale).toFixed(1)} ${(midY - 5 * scale).toFixed(1)} L ${(sx + 28 * scale).toFixed(1)} ${midY.toFixed(1)} L ${(sx + 20 * scale).toFixed(1)} ${(midY + 5 * scale).toFixed(1)}" fill="none" stroke="#1665ab" stroke-width="${(3.0 * scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else if (['airport', 'ferry', 'subway', 'rail'].includes(item.kind)) {
+      const bSz = 14 * scale;
+      icon = renderBadgeGlyph(item.kind, sx + 8 * scale, midY - bSz / 2, bSz);
+    }
+
+    cartouche.push(icon, txt(sx + 37 * scale, sy, item.label, 12.2 * scale, false, 'start', '#13293d'));
+  });
+
+  // Outer classic sheet border rule (no grid)
+  const frameInset = 10 * scale;
+  const borderFrame = `<rect x="${frameInset.toFixed(1)}" y="${frameInset.toFixed(1)}" width="${(W - frameInset * 2).toFixed(1)}" height="${(H - frameInset * 2).toFixed(1)}" fill="none" stroke="#142f4b" stroke-width="${(1.8 * scale).toFixed(2)}"/>`;
+
+  const interchangeGroup = `<g id="interchanges">${walkLinkSvg.join('')}${stadiumBlackSvg.join('')}${stadiumWhiteSvg.join('')}</g>`;
+
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.title)}">` +
+    `<rect width="${W}" height="${H}" fill="#ffffff"/>` +
+    `<g id="drawing" transform="translate(${(-rawMinX).toFixed(2)} ${(-rawMinY).toFixed(2)})">` +
+    `${waterParts.join('')}` +
+    `<g id="routes">${routeParts.join('')}</g>` +
+    `${interchangeGroup}` +
+    `<g id="symbols">${symbolLayer.join('')}</g>` +
+    `<g id="labels">${labelLayer.join('')}</g>` +
+    `<g id="hitTargets">${hitLayer.join('')}</g>` +
+    `</g>` +
+    `<g id="furniture">${cartouche.join('')}${borderFrame}</g>` +
+    `</svg>`
+  );
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { makeMap, estimateTextWidth, roundedPath };
+}

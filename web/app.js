@@ -1,71 +1,1051 @@
+// Interactive Raildesk editor controller (browser & native macOS WKWebView app).
 'use strict';
-const $=id=>document.getElementById(id),copy=o=>JSON.parse(JSON.stringify(o)),obj=()=>Object.create(null);
-let P,selected,zoom=1,historyStack=[],drag=null,mode='map',dirty=false,which='strathclyde';
-const filename=()=>P.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'network';
-function message(t){$('status').textContent=t}
-function saveAs(name,content,type){const u=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),15000)}
-function checkpoint(){historyStack.push(copy(P));if(historyStack.length>25)historyStack.shift();dirty=true}
-function validate(p){if(!p||p.version!==1||!Array.isArray(p.routes)||!p.routes.length||typeof p.title!=='string')throw Error('Expected a version 1 Raildesk project with a title and routes.');
- for(let [k,s] of Object.entries(p.stations)){if(s.id!==k||!Number.isFinite(s.x)||!Number.isFinite(s.y)||typeof s.name!=='string')throw Error('Invalid station: '+k);if(s.label&&!['auto','NE','SE','NW','SW','E','W','N','S'].includes(s.label))throw Error('Unknown label side: '+s.label)}
- for(let r of p.routes){if(!Object.hasOwn(p.lines,r.line)||r.stops.length<2||!['open','limited','proposal'].includes(r.status||'open')||r.stops.some(id=>!Object.hasOwn(p.stations,id)))throw Error('Invalid route: '+r.line)}
- for(let l of p.links||[]){if(l.length!==3||!['walk','internal'].includes(l[2])||l[0]===l[1]||l.slice(0,2).some(k=>!Object.hasOwn(p.stations,k)))throw Error('Invalid interchange link: '+l.join(' / '))}
- return p;}
-function parseCSV(text){let rows=[],row=[],cell='',quoted=false;
- for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if(c==='\n'&&!quoted){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}
- if(quoted)throw Error('Unclosed quote in station CSV');row.push(cell.replace(/\r$/,''));if(row.some(s=>s.trim()))rows.push(row);return rows}
-const cols=['station_id','name','lat','lon','x','y','kind','label'],csvCell=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
-function files(p){return {csv:[cols.join(','),...Object.values(p.stations).map(s=>[s.id,s.name,s.lat,s.lon,s.x,s.y,s.kind,s.label].map(csvCell).join(','))].join('\n'),routes:p.routes.map(r=>[r.line,p.lines[r.line].name,p.lines[r.line].color,r.status||'open'].join(' | ')+' : '+r.stops.map(k=>(r.skip?.includes(k)?'~':'')+k).join(' > ')).join('\n'),links:(p.links||[]).map(([a,b,t])=>a+' > '+b+' | '+t).join('\n')}}
-function parseProject(title,csv,routes,links,meta={}){
- let S=obj(),L=obj(),rr=[],pairs=[],used=new Set,rows=parseCSV(csv.trim()),head=(rows.shift()||[]).map(x=>x.trim().toLowerCase().replace(/^\uFEFF/,''));
- for(let row of rows){let v=Object.fromEntries(head.map((k,i)=>[k,(row[i]??'').trim()])),id=v.station_id||v.id;if(!id)throw Error('Station CSV needs a station_id column and non-empty IDs.');if(Object.hasOwn(S,id))throw Error('Duplicate station ID: '+id);
-  let s={id,name:Object.hasOwn(v,'name')?v.name:id,kind:v.kind||'auto',label:v.label||'auto'};for(let key of ['x','y','lat','lon'])if(v[key]){s[key]=Number(v[key]);if(!Number.isFinite(s[key]))throw Error('Invalid '+key+' for '+id)}S[id]=s;}
- for(let raw of routes.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('//'))){let sep=raw.indexOf(':');if(sep<0)throw Error('Missing colon: '+raw);let spec=raw.slice(0,sep).split('|').map(v=>v.trim()),[line,name,color,status]=spec.length===4?spec:[spec[0],spec[0],spec[1]||'#17678a',spec[2]||'open'];if(!line||!/^#[0-9a-f]{6}$/i.test(color)||!['limited','open','proposal'].includes(status))throw Error('Check family, #rrggbb colour and status: '+raw);
-  if(L[line]&&(L[line].color!==color||L[line].name!==name))throw Error('Inconsistent family definition: '+line);
-  L[line]={name,color};let skip=[],stops=raw.slice(sep+1).split('>').map(k=>{k=k.trim();let pass=k[0]==='~';if(pass)k=k.slice(1).trim();if(!k)throw Error('Empty station in '+raw);if(pass)skip.push(k);used.add(k);if(!S[k]){if(rows.length)throw Error('Route refers to missing station ID: '+k);S[k]={id:k,name:k,kind:'auto'}}return k});rr.push({line,stops,skip,status});}
- let geo=Object.values(S).filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)),lat0=geo.length?geo.reduce((a,s)=>a+s.lat,0)/geo.length:0,lon0=geo.length?geo.reduce((a,s)=>a+s.lon,0)/geo.length:0;
- let gx=s=>(s.lon-lon0)*Math.cos(lat0*Math.PI/180),gy=s=>lat0-s.lat,gs=geo.length?1200/Math.max(.001,...geo.map(s=>Math.abs(gx(s))*2),...geo.map(s=>Math.abs(gy(s))*2)):1;
- for(let s of geo)if(s.x==null||s.y==null){s.x=Math.round(gx(s)*gs/5)*5;s.y=Math.round(gy(s)*gs/5)*5}
- let occupied=new Set(Object.values(S).filter(s=>s.x!=null&&s.y!=null).map(s=>[s.x,s.y].join(',')));
- rr.forEach((r,j)=>r.stops.forEach((k,i)=>{let s=S[k];if(s.x!=null&&s.y!=null)return;let prev=S[r.stops[i-1]];let x=prev?prev.x+95:90,y=prev?prev.y:70+j*92;
-  while(occupied.has([x,y].join(',')))y+=65;s.x=x;s.y=y;occupied.add([x,y].join(','))}));
- for(let l of links.split(/\r?\n/).filter(s=>s.trim())){let [end,t]=l.split('|');pairs.push([...end.split('>').map(x=>x.trim()),(t||'internal').trim()])}
- return validate({version:1,title:title.trim()||'Untitled network',subtitle:meta.subtitle||'Custom network  /  schematic study',stations:S,lines:L,routes:rr,links:pairs,sources:meta.sources||[],notes:meta.notes||[]})}
-const sampleRoutes='Coast | #167aa0 | open : West Quay > Garden > Exchange west > Pier\nValley | #a64c38 | open : West Quay > Garden > Exchange west > Hilltop\nLoop | #6e5697 | open : Market > Exchange east > Observatory\nBranch | #5b7c37 | limited : Exchange south > Dunes';
-function study(){let p=parseProject('Exchange junction','',sampleRoutes,'Exchange west > Exchange east | internal\nExchange east > Exchange south | internal');let xy=[[80,210],[185,210],[330,210],[580,210],[450,330],[160,168],[372,168],[570,168],[414,126],[560,80]];Object.values(p.stations).forEach((s,i)=>[s.x,s.y]=xy[i]);p.stations['Exchange east'].name='Exchange';p.stations['Exchange east'].label='NW';p.stations['Exchange west'].name='';p.stations['Exchange south'].name='';p.subtitle='Fictional network  /  interchange study';p.notes=['One name, three boarding groups. The black-cased white connectors link the Coast/Valley port to the Loop port and then to the Branch port. Garden is a shared call on the two adjacent routes. Dunes has a fictional weekends-only service; the broken line denotes that restriction.'];return p}
-function sync(){let f=files(P);$('routeText').value=f.routes;$('csvText').value=f.csv;$('linkText').value=f.links;$('titleText').value=P.title}
-function pane(k){mode=k;for(let v of ['map','data','note']){$(v+'Pane').hidden=v!==k;$(v+'tab').setAttribute('aria-pressed',String(v===k))}if(k==='data')sync()}
-function inspect(){let s=P.stations[selected];if(!s)return;$('station').value=selected;$('sname').value=s.name;$('kind').value=s.kind||'auto';$('lab').value=s.label||'auto';}
-function draw(){let paper=$('paper');paper.innerHTML=makeMap(P,$('proposed').checked);paper.style.width=zoom*100+'%';$('sheetTitle').textContent=P.title;$('meta').textContent=Object.keys(P.stations).length+' station / port records · '+Object.keys(P.lines).length+' families';$('undo').disabled=!historyStack.length;inspect()}
-function refresh(){let options=Object.values(P.stations).filter(s=>s.kind!=='via').sort((a,b)=>(a.name||a.id).localeCompare(b.name||b.id));if(!P.stations[selected])selected=options[0].id;$('station').replaceChildren(...options.map(s=>new Option(s.name||s.id,s.id)));$('families').innerHTML=Object.values(P.lines).map(l=>`<div><i class="sw" style="background:${/^#[a-f0-9]{6}$/i.test(l.color)?l.color:'#888'}"></i>${esc(l.name)}</div>`).join('');
- $('notes').innerHTML=(P.notes||[]).map(n=>'<p>'+esc(n)+'</p>').join('')+(P.sources||[]).filter(s=>/^https?:\/\//i.test(s[1])).map(s=>'<p><a target="_blank" rel="noopener" href="'+esc(s[1])+'">'+esc(s[0])+'</a></p>').join('');if(!$('notes').textContent)$('notes').textContent='No project notes.';draw();sync();}
-async function loadPreset(id){let p=id==='strathclyde'?await fetch('strathclyde.json').then(r=>r.json()):id==='junction'?study():parseProject('My railway','','Blue | #15659b | open : First stop > Junction > Terminus','');
- if(P)checkpoint();P=validate(p);which=id;selected=id==='strathclyde'?'partick-rail':null;zoom=1;$('proposed').checked=true;refresh();pane(id==='blank'?'data':'map');message('Ready. Save project to keep edits.');}
-function guard(fn){return async(...args)=>{try{return await fn(...args)}catch(e){message('Could not complete: '+e.message);console.error(e)}}}
-for(let k of ['map','data','note'])$(k+'tab').onclick=()=>pane(k);
-$('preset').onchange=guard(()=>loadPreset($('preset').value));$('lab').replaceChildren(...['auto','NE','SE','NW','SW','E','W','N','S'].map(s=>new Option(s,s)));
-$('station').onchange=()=>{selected=$('station').value;inspect();let g=[...$('paper').querySelectorAll('g[data-station]')].find(v=>v.dataset.station===selected);if(!g){message('This endpoint is hidden by the proposal switch.');return}changeZoom(Math.max(zoom,2));let rect=g.getBoundingClientRect(),box=$('stage').getBoundingClientRect();$('stage').scrollBy(rect.left+rect.width/2-box.left-box.width/2,rect.top+rect.height/2-box.top-box.height/2);message('Located '+(P.stations[selected].name||selected)+'.')};$('apply').onclick=guard(()=>{checkpoint();Object.assign(P.stations[selected],{name:$('sname').value,kind:$('kind').value,label:$('lab').value});refresh();message('Station updated.')});
-$('proposed').onchange=draw;$('build').onclick=guard(()=>{let p=parseProject($('titleText').value,$('csvText').value,$('routeText').value,$('linkText').value,P);checkpoint();P=p;refresh();pane('map');message('Source text applied.');});
-$('undo').onclick=()=>{if(historyStack.length){P=historyStack.pop();refresh();message('Edit undone.')}};
-$('save').onclick=()=>{saveAs(filename()+'.json',JSON.stringify(P,null,2),'application/json');dirty=false;message('Project JSON exported.')};
-$('template').onclick=guard(async()=>{let z=new JSZip(),f=files(P);z.file('stations.csv',f.csv+'\n');z.file('routes.txt',f.routes+'\n');z.file('links.txt',f.links+'\n');let {stations,lines,routes,links,...meta}=P;z.file('metadata.json',JSON.stringify(meta,null,2));saveAs(filename()+'-sources.zip',await z.generateAsync({type:'blob'}));message('Editable source files exported.')});
-$('open').onclick=()=>$('file').click();$('file').onchange=guard(async()=>{if(!$('file').files.length)return;let p=validate(JSON.parse(await $('file').files[0].text()));checkpoint();P=p;selected=null;refresh();pane('map');message('Project loaded.');$('file').value=''});
-$('svg').onclick=guard(()=>saveAs(filename()+'.svg',makeMap(P,$('proposed').checked),'image/svg+xml'));
-function changeZoom(f){zoom=Math.max(.6,Math.min(5,f));$('paper').style.width=zoom*100+'%'}$('fit').onclick=()=>changeZoom(1);$('plus').onclick=()=>changeZoom(zoom*1.35);$('minus').onclick=()=>changeZoom(zoom/1.35);
-function snapDrag(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(drag.m),x=drag.x+p.x-drag.pt.x,y=drag.y+p.y-drag.pt.y,best=11;
- let bx=Math.round(x/5)*5,by=Math.round(y/5)*5;
- if(!e.shiftKey)for(let r of P.routes){r.stops.forEach((id,i)=>{if(id!==drag.id)return;for(let j of [i-1,i+1]){let n=P.stations[r.stops[j]];if(!n)return;let dx=x-n.x,dy=y-n.y;
-  for(let [vx,vy] of [[1,0],[0,1],[Math.SQRT1_2,Math.SQRT1_2],[Math.SQRT1_2,-Math.SQRT1_2]]){let t=dx*vx+dy*vy,qx=n.x+t*vx,qy=n.y+t*vy,d=Math.hypot(x-qx,y-qy);if(d<best&&Math.abs(t)>15){best=d;bx=Math.round(qx);by=Math.round(qy)}}}})}return [bx,by]}
-$('paper').onpointerdown=e=>{let g=e.target.closest('[data-station]');if(!g)return;selected=g.dataset.station;inspect();let svg=$('paper').querySelector('svg'),m=$('drawing').getScreenCTM().inverse(),pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);drag={id:selected,m,pt,x:P.stations[selected].x,y:P.stations[selected].y};$('paper').setPointerCapture(e.pointerId);e.preventDefault()};
-$('paper').onpointermove=e=>{if(!drag)return;let [x,y]=snapDrag(e);let dot=document.getElementById('ghost');if(!dot){dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.id='ghost';dot.setAttribute('r',11);dot.setAttribute('fill','#c9761f');$('drawing').append(dot)}dot.setAttribute('cx',x);dot.setAttribute('cy',y)};
-$('paper').onpointercancel=()=>{drag=null;document.getElementById('ghost')?.remove()};
-$('paper').onpointerup=e=>{if(!drag)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(drag.m),dx=p.x-drag.pt.x,dy=p.y-drag.pt.y;if(Math.hypot(dx,dy)>3){checkpoint();[P.stations[drag.id].x,P.stations[drag.id].y]=snapDrag(e);message('Station moved. Hold Shift to ignore neighbour alignment.')}drag=null;draw();};
-document.addEventListener('keydown',e=>{if(!P||mode!=='map'||['TEXTAREA','INPUT','SELECT'].includes(document.activeElement.tagName))return;let d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(d){e.preventDefault();checkpoint();P.stations[selected].x+=d[0];P.stations[selected].y+=d[1];draw()}});
-async function exportPDF(download=true){let elem=$('paper').querySelector('svg'),[,,w,h]=elem.getAttribute('viewBox').split(' ').map(Number),pdf=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a3',compress:true}),scale=Math.min(404/w,281/h);
- pdf.setProperties({title:P.title,author:'Perplexity Computer',subject:P.subtitle});await pdf.svg(elem,{x:(420-w*scale)/2,y:(297-h*scale)/2,width:w*scale,height:h*scale});
- if((P.notes||[]).length||(P.sources||[]).length){pdf.addPage();let y=27;pdf.setTextColor(21,48,70);pdf.setFont('helvetica','bold');pdf.setFontSize(26);pdf.text(P.title+' / sheet notes',17,y);y+=12;pdf.setFont('helvetica','normal');
-  function lines(s,sz,indent=17){pdf.setFontSize(sz);for(let t of pdf.splitTextToSize(s,390)){if(y>278){pdf.addPage();y=20}pdf.text(t,indent,y);y+=sz*.46}y+=3}
-  lines(P.subtitle||'',12);for(let n of P.notes||[])lines(n,11);y+=4;pdf.setFont('helvetica','bold');lines('Sources and design reference',15);pdf.setFont('helvetica','normal');for(let [n,u] of P.sources||[])lines(n+':  '+u,9.5)}
- if(download)pdf.save(filename()+'.pdf');return pdf.output('arraybuffer')}
-$('pdf').onclick=guard(async()=>{$('pdf').disabled=true;try{message('Preparing vector PDF…');await exportPDF();message('A3 PDF exported.')}finally{$('pdf').disabled=false}});
-window.railAPI={set:p=>{P=validate(p);selected=null;refresh()},project:()=>copy(P),files,parseProject,exportPDF,makeMap};
-window.ready=guard(async()=>{await loadPreset('strathclyde');let url=new URLSearchParams(location.search).get('project');if(url==='local'){let response=await fetch('local-project.json');if(!response.ok)throw Error('Local project not found');P=validate(await response.json());refresh()}})();
+
+const $ = id => document.getElementById(id);
+const {
+  cloneProject,
+  validateProject,
+  serializeFiles,
+  parseProject,
+  snapNetworkToOctilinear,
+  makeJunctionStudy,
+} = window.RailSchema;
+
+const STORAGE_KEY = 'raildesk.autosave.v1';
+const MAX_HISTORY = 40;
+
+let P = null;
+let selected = null;
+let zoom = 1;
+let historyStack = [];
+let redoStack = [];
+let drag = null;
+let panDrag = null;
+let spaceHeld = false;
+let mode = 'map';
+let dirty = false;
+let highlightLine = null;
+let selectedRouteIdx = 0;
+
+function hasNativeBridge() {
+  return Boolean(window.webkit?.messageHandlers?.raildesk);
+}
+
+function postNative(payload) {
+  if (hasNativeBridge()) {
+    window.webkit.messageHandlers.raildesk.postMessage(payload);
+    return true;
+  }
+  return false;
+}
+
+function slugFilename() {
+  return (P?.title || 'network')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'network';
+}
+
+function message(text) {
+  $('status').textContent = text;
+}
+
+function setDirty(nextDirty) {
+  dirty = Boolean(nextDirty);
+  $('dirtyBadge').hidden = !dirty;
+  postNative({ action: 'setDirty', dirty, title: P?.title || 'Raildesk' });
+  if (P) {
+    try {
+      if (dirty) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(P));
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch (_) {
+      // Ignore storage quota / private browsing restrictions
+    }
+  }
+}
+
+function browserSaveAs(name, content, mimeType) {
+  const blob = content instanceof Blob ? content : new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 15000);
+}
+
+function checkpoint() {
+  if (!P) return;
+  historyStack.push(cloneProject(P));
+  if (historyStack.length > MAX_HISTORY) historyStack.shift();
+  redoStack = [];
+  setDirty(true);
+}
+
+function undoEdit() {
+  if (!historyStack.length) return;
+  redoStack.push(cloneProject(P));
+  P = historyStack.pop();
+  refresh();
+  message('Undid edit.');
+}
+
+function redoEdit() {
+  if (!redoStack.length) return;
+  historyStack.push(cloneProject(P));
+  P = redoStack.pop();
+  refresh();
+  message('Redid edit.');
+}
+
+function guard(fn) {
+  return async (...args) => {
+    try {
+      return await fn(...args);
+    } catch (err) {
+      message('Could not complete: ' + err.message);
+      console.error(err);
+    }
+  };
+}
+
+function currentRenderOptions(forExport = false) {
+  return {
+    proposals: $('proposed').checked,
+    water: $('waterToggle').checked,
+    showVias: forExport ? false : $('viasToggle').checked,
+    selectedId: forExport ? null : selected,
+    highlightLine: forExport ? null : highlightLine,
+  };
+}
+
+function exportSVGString() {
+  return makeMap(P, currentRenderOptions(true));
+}
+
+function syncSourcePane() {
+  if (!P) return;
+  const f = serializeFiles(P);
+  $('routeText').value = f.routes;
+  $('csvText').value = f.csv;
+  $('linkText').value = f.links;
+  $('titleText').value = P.title;
+  $('subtitleText').value = P.subtitle || '';
+}
+
+function syncBuilderPane() {
+  if (!P) return;
+  const lineEntries = Object.entries(P.lines);
+  $('bRouteLine').replaceChildren(
+    ...lineEntries.map(([lid, l]) => new Option(`${lid} · ${l.name}`, lid))
+  );
+
+  $('bRouteSelect').replaceChildren(
+    ...P.routes.map((r, idx) => {
+      const first = P.stations[r.stops[0]]?.name || r.stops[0];
+      const last = P.stations[r.stops.at(-1)]?.name || r.stops.at(-1);
+      return new Option(`${idx + 1}. [${r.line}] ${first} → ${last} (${r.status || 'open'})`, String(idx));
+    })
+  );
+  if (selectedRouteIdx >= P.routes.length) selectedRouteIdx = Math.max(0, P.routes.length - 1);
+  $('bRouteSelect').value = String(selectedRouteIdx);
+  loadBuilderRoute(selectedRouteIdx);
+
+  const stationOpts = Object.values(P.stations)
+    .filter(s => s.kind !== 'via')
+    .sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
+  $('bLinkA').replaceChildren(...stationOpts.map(s => new Option(`${s.name || '(port)'} [${s.id}]`, s.id)));
+  $('bLinkB').replaceChildren(...stationOpts.map(s => new Option(`${s.name || '(port)'} [${s.id}]`, s.id)));
+
+  const linksContainer = $('bLinksList');
+  linksContainer.innerHTML = '';
+  (P.links || []).forEach(([a, b, kind], idx) => {
+    const row = document.createElement('div');
+    row.className = 'link-item';
+    const label = document.createElement('span');
+    label.textContent = `${a} ↔ ${b} (${kind})`;
+    const delBtn = document.createElement('button');
+    delBtn.className = 'danger';
+    delBtn.textContent = '×';
+    delBtn.title = 'Remove link';
+    delBtn.onclick = () => {
+      checkpoint();
+      P.links.splice(idx, 1);
+      refresh();
+      message('Removed interchange link.');
+    };
+    row.append(label, delBtn);
+    linksContainer.append(row);
+  });
+}
+
+function loadBuilderRoute(idx) {
+  const r = P?.routes?.[idx];
+  if (!r) return;
+  selectedRouteIdx = idx;
+  $('bRouteLine').value = r.line;
+  $('bRouteStatus').value = r.status || 'open';
+  $('bRouteStops').value = r.stops.map(k => (r.skip?.includes(k) ? '~' : '') + k).join(' > ');
+  const line = P.lines[r.line];
+  if (line) {
+    $('bLineId').value = r.line;
+    $('bLineName').value = line.name;
+    $('bLineColor').value = line.color;
+  }
+}
+
+function switchPane(nextMode) {
+  mode = nextMode;
+  for (const key of ['map', 'builder', 'data', 'note']) {
+    $(key + 'Pane').hidden = key !== nextMode;
+    $(key + 'tab').setAttribute('aria-pressed', String(key === nextMode));
+  }
+  if (nextMode === 'data') syncSourcePane();
+  if (nextMode === 'builder') syncBuilderPane();
+}
+
+function inspectStation() {
+  if (!P || !selected || !P.stations[selected]) return;
+  const s = P.stations[selected];
+  if ([...$('station').options].some(o => o.value === selected)) {
+    $('station').value = selected;
+  }
+  $('sname').value = s.name;
+  $('kind').value = s.kind || 'auto';
+  $('lab').value = s.label || 'auto';
+  $('slimited').checked = Boolean(s.limited);
+  const badges = new Set(s.badges || []);
+  document.querySelectorAll('.sbadge').forEach(cb => {
+    cb.checked = badges.has(cb.value);
+  });
+  $('deleteNode').hidden = s.kind !== 'via';
+}
+
+function populateStationDropdown() {
+  if (!P) return;
+  const query = ($('stationSearch').value || '').trim().toLowerCase();
+  const includeVias = $('viasToggle').checked || P.stations[selected]?.kind === 'via';
+  let list = Object.values(P.stations).filter(s => includeVias || s.kind !== 'via');
+  if (query) {
+    list = list.filter(
+      s => (s.name || '').toLowerCase().includes(query) || s.id.toLowerCase().includes(query)
+    );
+  }
+  list.sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
+  $('station').replaceChildren(
+    ...list.map(s => {
+      const tag = s.kind === 'via' ? ` [bend ${s.x},${s.y}]` : s.name ? '' : ` [${s.id}]`;
+      return new Option((s.name || s.id) + tag, s.id);
+    })
+  );
+  if (selected && P.stations[selected] && list.some(s => s.id === selected)) {
+    $('station').value = selected;
+  }
+}
+
+function draw() {
+  if (!P) return;
+  const paper = $('paper');
+  paper.innerHTML = makeMap(P, currentRenderOptions(false));
+  paper.style.width = (zoom * 100).toFixed(1) + '%';
+  $('zoomReadout').textContent = Math.round(zoom * 100) + '%';
+  $('sheetTitle').textContent = P.title;
+
+  const soloEl = $('soloIndicator');
+  if (highlightLine && P.lines[highlightLine]) {
+    soloEl.hidden = false;
+    soloEl.textContent = `Solo: ${P.lines[highlightLine].name} ×`;
+  } else {
+    soloEl.hidden = true;
+  }
+
+  const realStations = Object.values(P.stations).filter(s => s.kind !== 'via').length;
+  const bendCount = Object.values(P.stations).filter(s => s.kind === 'via').length;
+  $('meta').textContent = `${realStations} stations/ports · ${bendCount} bends · ${Object.keys(P.lines).length} line families`;
+  $('undo').disabled = !historyStack.length;
+  $('redo').disabled = !redoStack.length;
+  inspectStation();
+}
+
+function refresh() {
+  if (!P) return;
+  const nonVias = Object.values(P.stations)
+    .filter(s => s.kind !== 'via')
+    .sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
+  if (!selected || !P.stations[selected]) {
+    selected = P.stations['partick'] ? 'partick' : nonVias[0]?.id || Object.keys(P.stations)[0];
+  }
+
+  populateStationDropdown();
+
+  const famContainer = $('families');
+  famContainer.innerHTML = '';
+  for (const [lid, line] of Object.entries(P.lines)) {
+    const item = document.createElement('div');
+    item.className = 'family-item' + (highlightLine === lid ? ' active' : '');
+    const sw = document.createElement('i');
+    sw.className = 'sw';
+    sw.style.background = /^#[a-f0-9]{6}$/i.test(line.color) ? line.color : '#888';
+    const label = document.createElement('span');
+    label.textContent = line.name;
+    item.append(sw, label);
+    item.onclick = () => {
+      highlightLine = highlightLine === lid ? null : lid;
+      refresh();
+      message(highlightLine ? `Highlighting ${line.name}. Click again to show all.` : 'Showing all line families.');
+    };
+    famContainer.append(item);
+  }
+
+  const notesHtml =
+    (P.notes || []).map(n => `<p>${esc(n)}</p>`).join('') +
+    (P.sources || [])
+      .filter(s => /^https?:\/\//i.test(s[1]))
+      .map(s => `<p><a target="_blank" rel="noopener" href="${esc(s[1])}">${esc(s[0])}</a></p>`)
+      .join('');
+  $('notes').innerHTML = notesHtml || '<p>No editorial notes attached to this project.</p>';
+
+  draw();
+  syncSourcePane();
+  if (mode === 'builder') syncBuilderPane();
+}
+
+async function loadPreset(id) {
+  let proj;
+  if (id === 'strathclyde') {
+    const resp = await fetch('strathclyde.json');
+    if (!resp.ok) throw new Error('Could not load strathclyde.json');
+    proj = await resp.json();
+  } else if (id === 'junction') {
+    proj = makeJunctionStudy();
+  } else {
+    proj = parseProject('My railway', '', 'Blue | #15659b | open : First stop > Junction > Terminus', '');
+  }
+
+  if (P) checkpoint();
+  P = validateProject(proj);
+  highlightLine = null;
+  selected = id === 'strathclyde' && P.stations['partick'] ? 'partick' : null;
+  zoom = 1;
+  $('proposed').checked = true;
+  $('waterToggle').checked = true;
+  refresh();
+  switchPane(id === 'blank' ? 'data' : 'map');
+  if (!historyStack.length) setDirty(false);
+  message('Loaded ' + P.title + '.');
+}
+
+function changeZoom(nextZoom, focalClientX = null, focalClientY = null) {
+  const stage = $('stage');
+  const prevZoom = zoom;
+  zoom = Math.max(0.45, Math.min(6.0, nextZoom));
+  if (Math.abs(zoom - prevZoom) < 0.001) return;
+
+  const box = stage.getBoundingClientRect();
+  const cx = focalClientX != null ? focalClientX - box.left : box.width / 2;
+  const cy = focalClientY != null ? focalClientY - box.top : box.height / 2;
+  const contentX = stage.scrollLeft + cx;
+  const contentY = stage.scrollTop + cy;
+  const ratio = zoom / prevZoom;
+
+  $('paper').style.width = (zoom * 100).toFixed(1) + '%';
+  $('zoomReadout').textContent = Math.round(zoom * 100) + '%';
+  stage.scrollLeft = contentX * ratio - cx;
+  stage.scrollTop = contentY * ratio - cy;
+}
+
+// Convert pointer clientX/Y into #drawing schematic coordinates
+function clientToDrawingCoords(clientX, clientY) {
+  const drawing = $('drawing');
+  if (!drawing) return null;
+  const ctm = drawing.getScreenCTM();
+  if (!ctm) return null;
+  const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+  return [pt.x, pt.y];
+}
+
+function snapDrag(e) {
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(drag.m);
+  const x = drag.x + p.x - drag.pt.x;
+  const y = drag.y + p.y - drag.pt.y;
+  let best = 12;
+  let bx = Math.round(x / 5) * 5;
+  let by = Math.round(y / 5) * 5;
+
+  if (!e.shiftKey) {
+    for (const r of P.routes) {
+      r.stops.forEach((id, idx) => {
+        if (id !== drag.id) return;
+        for (const j of [idx - 1, idx + 1]) {
+          const neighbor = P.stations[r.stops[j]];
+          if (!neighbor) return;
+          const dx = x - neighbor.x;
+          const dy = y - neighbor.y;
+          for (const [vx, vy] of [
+            [1, 0],
+            [0, 1],
+            [Math.SQRT1_2, Math.SQRT1_2],
+            [Math.SQRT1_2, -Math.SQRT1_2],
+          ]) {
+            const t = dx * vx + dy * vy;
+            const qx = neighbor.x + t * vx;
+            const qy = neighbor.y + t * vy;
+            const dist = Math.hypot(x - qx, y - qy);
+            if (dist < best && Math.abs(t) > 15) {
+              best = dist;
+              bx = Math.round(qx);
+              by = Math.round(qy);
+            }
+          }
+        }
+      });
+    }
+  }
+  return [bx, by];
+}
+
+function removeBendPoint(viaId) {
+  const s = P?.stations?.[viaId];
+  if (!s || s.kind !== 'via') return false;
+  checkpoint();
+  for (const r of P.routes) {
+    r.stops = r.stops.filter(id => id !== viaId);
+    r.skip = (r.skip || []).filter(id => id !== viaId);
+  }
+  // Keep valid route invariant (>= 2 stops)
+  P.routes = P.routes.filter(r => r.stops.length >= 2);
+  delete P.stations[viaId];
+  selected = null;
+  refresh();
+  message('Removed bend point.');
+  return true;
+}
+
+function pointToSegmentDist(px, py, ax, ay, bx, by) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  if (len2 < 1) return Math.hypot(px - ax, py - ay);
+  const t = Math.max(0.08, Math.min(0.92, ((px - ax) * dx + (py - ay) * dy) / len2));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+function insertBendAtClientPoint(clientX, clientY) {
+  const coords = clientToDrawingCoords(clientX, clientY);
+  if (!coords) return;
+  const [mx, my] = coords;
+
+  let bestEdge = null;
+  let bestDist = 26;
+  const showProps = $('proposed').checked;
+
+  for (const r of P.routes) {
+    if (!showProps && r.status === 'proposal') continue;
+    for (let i = 1; i < r.stops.length; i++) {
+      const a = r.stops[i - 1];
+      const b = r.stops[i];
+      if (a === b) continue;
+      const sa = P.stations[a];
+      const sb = P.stations[b];
+      // Check against the actual 2-part octilinear polyline between sa and sb
+      const segPts = octilinearSeg([sa.x, sa.y], [sb.x, sb.y]);
+      for (let k = 1; k < segPts.length; k++) {
+        const d = pointToSegmentDist(mx, my, segPts[k - 1][0], segPts[k - 1][1], segPts[k][0], segPts[k][1]);
+        if (d < bestDist) {
+          bestDist = d;
+          bestEdge = [a, b];
+        }
+      }
+    }
+  }
+
+  if (!bestEdge) return;
+  const [edgeA, edgeB] = bestEdge;
+  const bx = Math.round(mx / 5) * 5;
+  const by = Math.round(my / 5) * 5;
+  let newId = `bend-${bx}-${by}`;
+  let suffix = 2;
+  while (P.stations[newId]) {
+    newId = `bend-${bx}-${by}-${suffix++}`;
+  }
+
+  checkpoint();
+  P.stations[newId] = { id: newId, name: '', kind: 'via', label: 'auto', x: bx, y: by };
+
+  // Insert into every parallel route sharing edgeA <-> edgeB so bundles bend together
+  for (const r of P.routes) {
+    const nextStops = [r.stops[0]];
+    for (let i = 1; i < r.stops.length; i++) {
+      const prev = r.stops[i - 1];
+      const curr = r.stops[i];
+      if ((prev === edgeA && curr === edgeB) || (prev === edgeB && curr === edgeA)) {
+        nextStops.push(newId);
+      }
+      nextStops.push(curr);
+    }
+    r.stops = nextStops;
+  }
+
+  $('viasToggle').checked = true;
+  selected = newId;
+  refresh();
+  message(`Inserted bend point at (${bx}, ${by}). Drag to reshape track, or press Delete to remove.`);
+}
+
+// Single-page vector A3 landscape PDF export (browser jsPDF fallback & programmatic headless export)
+async function exportPDF(download = true) {
+  if (download && postNative({ action: 'exportPDF', filename: slugFilename() + '.pdf' })) {
+    message('Opening macOS PDF export panel…');
+    return null;
+  }
+
+  // Render clean export SVG offscreen so editor halos / bend handles are excluded
+  const holder = document.createElement('div');
+  holder.style.position = 'fixed';
+  holder.style.left = '-99999px';
+  holder.style.top = '0';
+  holder.innerHTML = exportSVGString();
+  document.body.appendChild(holder);
+
+  try {
+    const elem = holder.querySelector('svg');
+    const [, , w, h] = elem.getAttribute('viewBox').split(' ').map(Number);
+    const pdf = new jspdf.jsPDF({
+      orientation: 'landscape',
+      unit: 'mm',
+      format: 'a3',
+      compress: true,
+    });
+    const scale = Math.min(410 / w, 289 / h);
+    pdf.setProperties({
+      title: P.title,
+      author: 'Raildesk',
+      subject: P.subtitle || 'Beck schematic diagram',
+      creator: 'Raildesk Schematic Editor',
+    });
+    await pdf.svg(elem, {
+      x: (420 - w * scale) / 2,
+      y: (297 - h * scale) / 2,
+      width: w * scale,
+      height: h * scale,
+    });
+
+    if (download) {
+      pdf.save(slugFilename() + '.pdf');
+    }
+    return pdf.output('arraybuffer');
+  } finally {
+    holder.remove();
+  }
+}
+
+async function saveProjectJSON(saveAs = false) {
+  const payload = JSON.stringify(P, null, 2) + '\n';
+  if (postNative({ action: saveAs ? 'saveJSONAs' : 'saveJSON', filename: slugFilename() + '.json', content: payload })) {
+    return;
+  }
+  browserSaveAs(slugFilename() + '.json', payload, 'application/json');
+  setDirty(false);
+  message('Project JSON saved.');
+}
+
+function exportSVGFile() {
+  const svg = exportSVGString();
+  if (postNative({ action: 'saveSVG', filename: slugFilename() + '.svg', content: svg })) {
+    return;
+  }
+  browserSaveAs(slugFilename() + '.svg', svg, 'image/svg+xml');
+  message('Clean vector SVG exported.');
+}
+
+async function exportSourceZip() {
+  const zip = new JSZip();
+  const f = serializeFiles(P);
+  zip.file('stations.csv', f.csv + '\n');
+  zip.file('routes.txt', f.routes + '\n');
+  zip.file('links.txt', f.links + '\n');
+  const { stations, lines, routes, links, ...meta } = P;
+  zip.file('metadata.json', JSON.stringify(meta, null, 2) + '\n');
+
+  if (hasNativeBridge()) {
+    const b64 = await zip.generateAsync({ type: 'base64' });
+    postNative({ action: 'saveZIP', filename: slugFilename() + '-sources.zip', base64: b64 });
+    return;
+  }
+  const blob = await zip.generateAsync({ type: 'blob' });
+  browserSaveAs(slugFilename() + '-sources.zip', blob, 'application/zip');
+  message('Editable source ZIP exported.');
+}
+
+// Wire UI event handlers
+for (const key of ['map', 'builder', 'data', 'note']) {
+  $(key + 'tab').onclick = () => switchPane(key);
+}
+
+$('lab').replaceChildren(...['auto', 'NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S'].map(s => new Option(s, s)));
+$('preset').onchange = guard(() => loadPreset($('preset').value));
+$('stationSearch').oninput = () => populateStationDropdown();
+
+$('station').onchange = () => {
+  selected = $('station').value;
+  draw();
+  const g = [...$('paper').querySelectorAll('g[data-station]')].find(v => v.dataset.station === selected);
+  if (!g) {
+    message('This station is currently hidden by the proposals toggle.');
+    return;
+  }
+  changeZoom(Math.max(zoom, 1.8));
+  const rect = g.getBoundingClientRect();
+  const box = $('stage').getBoundingClientRect();
+  $('stage').scrollBy(
+    rect.left + rect.width / 2 - box.left - box.width / 2,
+    rect.top + rect.height / 2 - box.top - box.height / 2
+  );
+  message('Selected ' + (P.stations[selected].name || selected) + '.');
+};
+
+$('apply').onclick = guard(() => {
+  if (!selected || !P.stations[selected]) return;
+  checkpoint();
+  const badges = [...document.querySelectorAll('.sbadge:checked')].map(cb => cb.value);
+  const st = P.stations[selected];
+  st.name = $('sname').value;
+  st.kind = $('kind').value;
+  st.label = $('lab').value;
+  if ($('slimited').checked) st.limited = true;
+  else delete st.limited;
+  if (badges.length) st.badges = badges;
+  else delete st.badges;
+  refresh();
+  message('Updated ' + (st.name || st.id) + '.');
+});
+
+$('deleteNode').onclick = () => {
+  if (selected) removeBendPoint(selected);
+};
+
+$('octiSnap').onclick = guard(() => {
+  checkpoint();
+  P = snapNetworkToOctilinear(P, 20, 18);
+  refresh();
+  message('Snapped network toward 0°/45°/90° octilinear grid. Use Undo (⌘Z) to revert.');
+});
+
+$('proposed').onchange = draw;
+$('waterToggle').onchange = draw;
+$('viasToggle').onchange = () => {
+  populateStationDropdown();
+  draw();
+};
+$('soloIndicator').onclick = () => {
+  highlightLine = null;
+  refresh();
+};
+
+$('undo').onclick = undoEdit;
+$('redo').onclick = redoEdit;
+$('save').onclick = guard(() => saveProjectJSON(false));
+$('svg').onclick = guard(exportSVGFile);
+$('template').onclick = guard(exportSourceZip);
+
+$('open').onclick = () => {
+  if (!postNative({ action: 'openJSON' })) {
+    $('file').click();
+  }
+};
+
+$('file').onchange = guard(async () => {
+  if (!$('file').files.length) return;
+  const parsed = validateProject(JSON.parse(await $('file').files[0].text()));
+  checkpoint();
+  P = parsed;
+  selected = null;
+  highlightLine = null;
+  refresh();
+  switchPane('map');
+  setDirty(false);
+  message('Loaded ' + P.title + '.');
+  $('file').value = '';
+});
+
+$('build').onclick = guard(() => {
+  const meta = { ...P, subtitle: $('subtitleText').value.trim() || P.subtitle };
+  const nextProj = parseProject(
+    $('titleText').value,
+    $('csvText').value,
+    $('routeText').value,
+    $('linkText').value,
+    meta
+  );
+  checkpoint();
+  P = nextProj;
+  refresh();
+  switchPane('map');
+  message('Compiled and applied source text.');
+});
+
+// Visual Builder actions
+$('bRouteSelect').onchange = () => loadBuilderRoute(Number($('bRouteSelect').value));
+
+$('bSaveLine').onclick = guard(() => {
+  const lid = $('bLineId').value.trim();
+  const name = $('bLineName').value.trim() || lid;
+  const color = $('bLineColor').value.toLowerCase();
+  if (!lid) throw new Error('Enter a short line code (e.g. NC).');
+  checkpoint();
+  P.lines[lid] = { name, color };
+  refresh();
+  syncBuilderPane();
+  message(`Saved line family ${lid} (${name}).`);
+});
+
+function parseStopsInput(raw) {
+  const skip = [];
+  const stops = raw
+    .split('>')
+    .map(t => t.trim())
+    .filter(Boolean)
+    .map(tok => {
+      const pass = tok.startsWith('~');
+      const id = (pass ? tok.slice(1) : tok).trim();
+      if (!id) throw new Error('Empty stop ID.');
+      if (pass) skip.push(id);
+      if (!P.stations[id]) {
+        P.stations[id] = { id, name: id, kind: 'auto', label: 'auto', x: 200, y: 200 };
+      }
+      return id;
+    });
+  if (stops.length < 2) throw new Error('Route section needs at least 2 stops separated by >.');
+  return { stops, skip };
+}
+
+$('bSaveRoute').onclick = guard(() => {
+  const r = P.routes[selectedRouteIdx];
+  if (!r) throw new Error('No route section selected.');
+  checkpoint();
+  const { stops, skip } = parseStopsInput($('bRouteStops').value);
+  r.line = $('bRouteLine').value;
+  r.status = $('bRouteStatus').value;
+  r.stops = stops;
+  r.skip = skip;
+  validateProject(P);
+  refresh();
+  syncBuilderPane();
+  message('Updated route section.');
+});
+
+$('bAddRoute').onclick = guard(() => {
+  checkpoint();
+  const { stops, skip } = parseStopsInput($('bRouteStops').value);
+  P.routes.push({
+    line: $('bRouteLine').value,
+    status: $('bRouteStatus').value,
+    stops,
+    skip,
+  });
+  selectedRouteIdx = P.routes.length - 1;
+  validateProject(P);
+  refresh();
+  syncBuilderPane();
+  message('Added new route section.');
+});
+
+$('bDelRoute').onclick = guard(() => {
+  if (P.routes.length <= 1) throw new Error('A project must keep at least one route section.');
+  checkpoint();
+  P.routes.splice(selectedRouteIdx, 1);
+  selectedRouteIdx = Math.max(0, selectedRouteIdx - 1);
+  refresh();
+  syncBuilderPane();
+  message('Deleted route section.');
+});
+
+$('bAddLink').onclick = guard(() => {
+  const a = $('bLinkA').value;
+  const b = $('bLinkB').value;
+  const kind = $('bLinkKind').value;
+  if (!a || !b || a === b) throw new Error('Choose two distinct station ports to link.');
+  checkpoint();
+  P.links.push([a, b, kind]);
+  validateProject(P);
+  refresh();
+  syncBuilderPane();
+  message(`Linked ${a} ↔ ${b} (${kind}).`);
+});
+
+$('pdf').onclick = guard(async () => {
+  $('pdf').disabled = true;
+  try {
+    message('Preparing single-sheet vector A3 PDF…');
+    const res = await exportPDF(true);
+    if (res) message('Single-sheet A3 vector PDF exported.');
+  } finally {
+    $('pdf').disabled = false;
+  }
+});
+
+$('fit').onclick = () => changeZoom(1);
+$('plus').onclick = () => changeZoom(zoom * 1.3);
+$('minus').onclick = () => changeZoom(zoom / 1.3);
+
+// Trackpad pinch & Cmd/Ctrl + wheel zoom-to-cursor
+$('stage').addEventListener(
+  'wheel',
+  e => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * 0.0045);
+      changeZoom(zoom * factor, e.clientX, e.clientY);
+    }
+  },
+  { passive: false }
+);
+
+// Station drag & empty-canvas pan
+$('stage').onpointerdown = e => {
+  const stationGroup = !spaceHeld && e.target.closest('[data-station]');
+  if (stationGroup && $('drawing')) {
+    selected = stationGroup.dataset.station;
+    inspectStation();
+    const m = $('drawing').getScreenCTM().inverse();
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+    drag = {
+      id: selected,
+      m,
+      pt,
+      x: P.stations[selected].x,
+      y: P.stations[selected].y,
+    };
+    $('stage').setPointerCapture(e.pointerId);
+    e.preventDefault();
+    return;
+  }
+
+  // Pan stage when dragging background paper / stage
+  if (e.button === 0) {
+    panDrag = {
+      startX: e.clientX,
+      startY: e.clientY,
+      scrollLeft: $('stage').scrollLeft,
+      scrollTop: $('stage').scrollTop,
+    };
+    $('stage').classList.add('panning');
+    $('stage').setPointerCapture(e.pointerId);
+    e.preventDefault();
+  }
+};
+
+$('stage').onpointermove = e => {
+  if (drag) {
+    const [x, y] = snapDrag(e);
+    let dot = document.getElementById('ghost');
+    if (!dot) {
+      dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.id = 'ghost';
+      dot.setAttribute('r', '10');
+      dot.setAttribute('fill', '#d97706');
+      dot.setAttribute('fill-opacity', '0.82');
+      $('drawing').append(dot);
+    }
+    dot.setAttribute('cx', String(x));
+    dot.setAttribute('cy', String(y));
+    return;
+  }
+  if (panDrag) {
+    $('stage').scrollLeft = panDrag.scrollLeft - (e.clientX - panDrag.startX);
+    $('stage').scrollTop = panDrag.scrollTop - (e.clientY - panDrag.startY);
+  }
+};
+
+function clearPointerOps() {
+  drag = null;
+  panDrag = null;
+  $('stage').classList.remove('panning');
+  document.getElementById('ghost')?.remove();
+}
+
+$('stage').onpointercancel = clearPointerOps;
+
+$('stage').onpointerup = e => {
+  if (drag) {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(drag.m);
+    const moved = Math.hypot(p.x - drag.pt.x, p.y - drag.pt.y);
+    if (moved > 3) {
+      checkpoint();
+      [P.stations[drag.id].x, P.stations[drag.id].y] = snapDrag(e);
+      message(`Moved ${P.stations[drag.id].name || drag.id}. Hold Shift to bypass neighbour alignment.`);
+    }
+    clearPointerOps();
+    draw();
+    return;
+  }
+  clearPointerOps();
+};
+
+// Double-click track segment to insert a bend point
+$('paper').ondblclick = e => {
+  if (e.target.closest('[data-station]')) return;
+  insertBendAtClientPoint(e.clientX, e.clientY);
+};
+
+// Keyboard shortcuts (Undo/Redo, Save, Open, Export PDF, Zoom, Nudge, Delete bend)
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !['TEXTAREA', 'INPUT', 'SELECT'].includes(document.activeElement.tagName)) {
+    spaceHeld = true;
+  }
+
+  const mod = e.metaKey || e.ctrlKey;
+  if (mod && e.key.toLowerCase() === 'z') {
+    if (['TEXTAREA', 'INPUT'].includes(document.activeElement.tagName)) return;
+    e.preventDefault();
+    if (e.shiftKey) redoEdit();
+    else undoEdit();
+    return;
+  }
+  if (mod && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    saveProjectJSON(e.shiftKey);
+    return;
+  }
+  if (mod && e.key.toLowerCase() === 'o') {
+    e.preventDefault();
+    $('open').click();
+    return;
+  }
+  if (mod && e.shiftKey && e.key.toLowerCase() === 'e') {
+    e.preventDefault();
+    $('pdf').click();
+    return;
+  }
+  if (mod && (e.key === '=' || e.key === '+')) {
+    e.preventDefault();
+    changeZoom(zoom * 1.3);
+    return;
+  }
+  if (mod && e.key === '-') {
+    e.preventDefault();
+    changeZoom(zoom / 1.3);
+    return;
+  }
+  if (mod && e.key === '0') {
+    e.preventDefault();
+    changeZoom(1);
+    return;
+  }
+
+  if (!P || ['TEXTAREA', 'INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+  if ((e.key === 'Backspace' || e.key === 'Delete') && selected && P.stations[selected]?.kind === 'via') {
+    e.preventDefault();
+    removeBendPoint(selected);
+    return;
+  }
+
+  const step = e.shiftKey ? 1 : 5;
+  const delta = {
+    ArrowLeft: [-step, 0],
+    ArrowRight: [step, 0],
+    ArrowUp: [0, -step],
+    ArrowDown: [0, step],
+  }[e.key];
+  if (delta && selected && P.stations[selected]) {
+    e.preventDefault();
+    checkpoint();
+    P.stations[selected].x += delta[0];
+    P.stations[selected].y += delta[1];
+    draw();
+  }
+});
+
+document.addEventListener('keyup', e => {
+  if (e.code === 'Space') spaceHeld = false;
+});
+
+window.addEventListener('beforeunload', e => {
+  if (dirty && !hasNativeBridge()) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+// Public API used by native macOS app, headless renderer, and automated tests
+window.railAPI = {
+  set(proj, markClean = true) {
+    P = validateProject(cloneProject(proj));
+    selected = null;
+    highlightLine = null;
+    refresh();
+    if (markClean) setDirty(false);
+  },
+  loadFromNative(jsonText, filename = '') {
+    const parsed = validateProject(JSON.parse(jsonText));
+    checkpoint();
+    P = parsed;
+    selected = null;
+    highlightLine = null;
+    historyStack = [];
+    redoStack = [];
+    refresh();
+    setDirty(false);
+    message('Opened ' + (filename || P.title) + '.');
+  },
+  markSaved(pathLabel = '') {
+    setDirty(false);
+    message(pathLabel ? `Saved ${pathLabel}.` : 'Saved.');
+  },
+  notifyMessage(msg) {
+    message(msg);
+  },
+  menuAction(cmd) {
+    if (cmd === 'new') loadPreset('blank');
+    else if (cmd === 'strathclyde') loadPreset('strathclyde');
+    else if (cmd === 'junction') loadPreset('junction');
+    else if (cmd === 'open') $('open').click();
+    else if (cmd === 'save') saveProjectJSON(false);
+    else if (cmd === 'saveAs') saveProjectJSON(true);
+    else if (cmd === 'exportPDF') $('pdf').click();
+    else if (cmd === 'exportSVG') exportSVGFile();
+    else if (cmd === 'exportZIP') exportSourceZip();
+    else if (cmd === 'undo') undoEdit();
+    else if (cmd === 'redo') redoEdit();
+    else if (cmd === 'zoomIn') changeZoom(zoom * 1.3);
+    else if (cmd === 'zoomOut') changeZoom(zoom / 1.3);
+    else if (cmd === 'zoomFit') changeZoom(1);
+    else if (cmd === 'toggleProposals') {
+      $('proposed').checked = !$('proposed').checked;
+      draw();
+    } else if (cmd === 'toggleWater') {
+      $('waterToggle').checked = !$('waterToggle').checked;
+      draw();
+    } else if (cmd === 'toggleVias') {
+      $('viasToggle').checked = !$('viasToggle').checked;
+      populateStationDropdown();
+      draw();
+    } else if (cmd === 'octilinearSnap') {
+      $('octiSnap').click();
+    }
+  },
+  project: () => cloneProject(P),
+  files: serializeFiles,
+  parseProject,
+  exportPDF,
+  exportSVGString,
+  makeMap,
+};
+
+window.ready = guard(async () => {
+  await loadPreset('strathclyde');
+  const projectParam = new URLSearchParams(location.search).get('project');
+  if (projectParam === 'local') {
+    const response = await fetch('local-project.json');
+    if (!response.ok) throw new Error('Local project not found');
+    P = validateProject(await response.json());
+    historyStack = [];
+    redoStack = [];
+    refresh();
+    setDirty(false);
+  }
+})();
