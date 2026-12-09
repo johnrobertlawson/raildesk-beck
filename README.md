@@ -58,3 +58,11 @@ The design-critical checks are the shared tick at Garden, the three Exchange rin
 ## Implementation
 
 Python standard library: local server, CSV/text import/export, optional headless command. Vanilla JS: station editing, geometry, SVG, PDF and local downloads. Libraries and their notices are bundled in `web/vendor/`. Authoring source for the preset: `build_starter.py`; regeneration is not needed to use it.
+
+## Beck-style geometry (bend points)
+
+- Every track segment is drawn horizontal, vertical or at 45°; each route is one continuous stroke with radiused corners (no mitred zig-zags).
+- Bend points are hidden nodes (`kind` = `via`, empty name). In `build_starter.py` write `+x,y` inside a section; stations between two anchors are spaced evenly along the straight segment, and a non-octilinear segment raises an error.
+- In the editor, bend points are invisible drag handles on corners.
+- Parallel lines keep their relative order through junctions, so bundles do not twist.
+- Clyde Metro proposals use a hollow (cased) line: SPT Option C corridors and "places to connect", not designed stations.

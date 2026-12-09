@@ -7,1468 +7,1921 @@
       "id": "helensburgh-central",
       "name": "Helensburgh Central",
       "kind": "auto",
-      "x": 140,
-      "y": 130
+      "x": 200,
+      "y": 380,
+      "label": "W"
     },
     "craigendoran": {
       "id": "craigendoran",
       "name": "Craigendoran",
       "kind": "auto",
-      "x": 225,
-      "y": 215
+      "x": 280,
+      "y": 380,
+      "label": "S"
+    },
+    "bend-340-380": {
+      "id": "bend-340-380",
+      "name": "",
+      "kind": "via",
+      "x": 340,
+      "y": 380
     },
     "cardross": {
       "id": "cardross",
       "name": "Cardross",
       "kind": "auto",
-      "x": 319,
-      "y": 280
+      "x": 400,
+      "y": 380,
+      "label": "S"
     },
     "dalreoch": {
       "id": "dalreoch",
       "name": "Dalreoch",
       "kind": "ring",
-      "x": 440,
-      "y": 280
+      "x": 460,
+      "y": 380
     },
     "balloch": {
       "id": "balloch",
       "name": "Balloch",
       "kind": "auto",
-      "x": 465,
-      "y": 100
+      "x": 460,
+      "y": 200
     },
     "alexandria": {
       "id": "alexandria",
       "name": "Alexandria",
       "kind": "auto",
-      "x": 440,
-      "y": 153
+      "x": 460,
+      "y": 260
     },
     "renton": {
       "id": "renton",
       "name": "Renton",
       "kind": "auto",
-      "x": 440,
-      "y": 217
+      "x": 460,
+      "y": 320
     },
     "dumbarton-central": {
       "id": "dumbarton-central",
       "name": "Dumbarton Central",
       "kind": "ring",
-      "x": 530,
-      "y": 280
+      "x": 520,
+      "y": 380,
+      "label": "S"
     },
     "dumbarton-east": {
       "id": "dumbarton-east",
       "name": "Dumbarton East",
       "kind": "auto",
-      "x": 598,
-      "y": 280
+      "x": 580,
+      "y": 380,
+      "label": "N"
     },
     "bowling": {
       "id": "bowling",
       "name": "Bowling",
       "kind": "auto",
-      "x": 665,
-      "y": 280
+      "x": 640,
+      "y": 380,
+      "label": "S"
     },
     "kilpatrick": {
       "id": "kilpatrick",
       "name": "Kilpatrick",
       "kind": "auto",
-      "x": 732,
-      "y": 280
+      "x": 700,
+      "y": 380,
+      "label": "N"
     },
     "dalmuir": {
       "id": "dalmuir",
       "name": "Dalmuir",
       "kind": "ring",
-      "x": 800,
-      "y": 280
+      "x": 760,
+      "y": 380,
+      "label": "N"
     },
     "singer": {
       "id": "singer",
       "name": "Singer",
       "kind": "auto",
-      "x": 872,
-      "y": 280
+      "x": 820,
+      "y": 380,
+      "label": "N"
     },
     "drumry": {
       "id": "drumry",
       "name": "Drumry",
       "kind": "auto",
-      "x": 945,
-      "y": 280
+      "x": 880,
+      "y": 380,
+      "label": "S"
     },
     "drumchapel": {
       "id": "drumchapel",
       "name": "Drumchapel",
-      "kind": "auto",
-      "x": 1018,
-      "y": 280
+      "kind": "ring",
+      "x": 940,
+      "y": 380,
+      "label": "N"
     },
     "westerton": {
       "id": "westerton",
       "name": "Westerton",
       "kind": "ring",
-      "x": 1090,
-      "y": 280
+      "x": 1000,
+      "y": 380,
+      "label": "NE"
     },
     "anniesland": {
       "id": "anniesland",
       "name": "Anniesland",
       "kind": "ring",
-      "x": 1160,
-      "y": 350
+      "x": 1060,
+      "y": 440,
+      "label": "E"
     },
     "hyndland": {
       "id": "hyndland",
       "name": "Hyndland",
       "kind": "ring",
-      "x": 1160,
-      "y": 420
+      "x": 1120,
+      "y": 500,
+      "label": "NE"
     },
-    "partick-rail": {
-      "id": "partick-rail",
+    "partick": {
+      "id": "partick",
       "name": "Partick",
       "kind": "ring",
-      "x": 1230,
-      "y": 490
+      "x": 1180,
+      "y": 560,
+      "label": "W"
     },
     "clydebank": {
       "id": "clydebank",
       "name": "Clydebank",
       "kind": "auto",
-      "x": 846,
-      "y": 326
+      "x": 820,
+      "y": 440,
+      "label": "SW"
+    },
+    "bend-880-500": {
+      "id": "bend-880-500",
+      "name": "",
+      "kind": "via",
+      "x": 880,
+      "y": 500
     },
     "yoker": {
       "id": "yoker",
       "name": "Yoker",
-      "kind": "auto",
-      "x": 891,
-      "y": 371
+      "kind": "ring",
+      "x": 940,
+      "y": 500,
+      "label": "SW"
     },
     "garscadden": {
       "id": "garscadden",
       "name": "Garscadden",
       "kind": "auto",
-      "x": 937,
-      "y": 417
+      "x": 1000,
+      "y": 500,
+      "label": "S"
     },
     "scotstounhill": {
       "id": "scotstounhill",
       "name": "Scotstounhill",
       "kind": "auto",
-      "x": 1000,
-      "y": 420
+      "x": 1040,
+      "y": 500,
+      "label": "N"
     },
     "jordanhill": {
       "id": "jordanhill",
       "name": "Jordanhill",
       "kind": "auto",
-      "x": 1065,
-      "y": 420
+      "x": 1080,
+      "y": 500,
+      "label": "S"
     },
     "milngavie": {
       "id": "milngavie",
       "name": "Milngavie",
       "kind": "auto",
-      "x": 1090,
-      "y": 75
+      "x": 1000,
+      "y": 200
     },
     "hillfoot": {
       "id": "hillfoot",
       "name": "Hillfoot",
       "kind": "auto",
-      "x": 1090,
-      "y": 143
+      "x": 1000,
+      "y": 260
     },
     "bearsden": {
       "id": "bearsden",
       "name": "Bearsden",
       "kind": "auto",
-      "x": 1090,
-      "y": 212
+      "x": 1000,
+      "y": 320
     },
     "charing-cross": {
       "id": "charing-cross",
       "name": "Charing Cross",
       "kind": "auto",
-      "x": 1420,
-      "y": 490
+      "x": 1340,
+      "y": 560,
+      "label": "S"
     },
-    "queen-street-low-level": {
-      "id": "queen-street-low-level",
+    "queen-street-ll": {
+      "id": "queen-street-ll",
       "name": "Queen Street LL",
       "kind": "ring",
-      "x": 1580,
-      "y": 490
+      "x": 1620,
+      "y": 560,
+      "label": "SW"
     },
     "high-street": {
       "id": "high-street",
       "name": "High Street",
       "kind": "auto",
-      "x": 1695,
-      "y": 490
+      "x": 1720,
+      "y": 560,
+      "label": "N"
     },
     "bellgrove": {
       "id": "bellgrove",
       "name": "Bellgrove",
       "kind": "ring",
-      "x": 1810,
-      "y": 490
+      "x": 1780,
+      "y": 560,
+      "label": "S"
     },
     "carntyne": {
       "id": "carntyne",
       "name": "Carntyne",
       "kind": "auto",
-      "x": 1880,
-      "y": 490
+      "x": 1860,
+      "y": 560,
+      "label": "N"
     },
     "shettleston": {
       "id": "shettleston",
       "name": "Shettleston",
       "kind": "auto",
-      "x": 1950,
-      "y": 490
+      "x": 1940,
+      "y": 560,
+      "label": "S"
     },
     "garrowhill": {
       "id": "garrowhill",
       "name": "Garrowhill",
       "kind": "auto",
       "x": 2020,
-      "y": 490
+      "y": 560,
+      "label": "N"
     },
     "easterhouse": {
       "id": "easterhouse",
       "name": "Easterhouse",
       "kind": "auto",
-      "x": 2090,
-      "y": 490
+      "x": 2100,
+      "y": 560,
+      "label": "S"
     },
     "blairhill": {
       "id": "blairhill",
       "name": "Blairhill",
       "kind": "auto",
-      "x": 2160,
-      "y": 490
+      "x": 2200,
+      "y": 560,
+      "label": "N"
     },
     "coatbridge-sunnyside": {
       "id": "coatbridge-sunnyside",
       "name": "Coatbridge Sunnyside",
       "kind": "auto",
-      "x": 2230,
-      "y": 490
+      "x": 2400,
+      "y": 560,
+      "label": "N"
     },
     "coatdyke": {
       "id": "coatdyke",
       "name": "Coatdyke",
       "kind": "auto",
-      "x": 2300,
-      "y": 490
+      "x": 2460,
+      "y": 560,
+      "label": "S"
     },
     "airdrie": {
       "id": "airdrie",
       "name": "Airdrie",
       "kind": "auto",
-      "x": 2370,
-      "y": 490
+      "x": 2520,
+      "y": 560,
+      "label": "N"
     },
     "drumgelloch": {
       "id": "drumgelloch",
       "name": "Drumgelloch",
       "kind": "auto",
-      "x": 2440,
-      "y": 490
+      "x": 2580,
+      "y": 560,
+      "label": "S"
     },
     "edinburgh-via-bathgate": {
       "id": "edinburgh-via-bathgate",
       "name": "Edinburgh via Bathgate",
       "kind": "arrow",
-      "x": 2510,
-      "y": 420
+      "x": 2680,
+      "y": 560
     },
     "duke-street": {
       "id": "duke-street",
       "name": "Duke Street",
       "kind": "auto",
-      "x": 1810,
-      "y": 430
+      "x": 1780,
+      "y": 505
     },
     "alexandra-parade": {
       "id": "alexandra-parade",
       "name": "Alexandra Parade",
       "kind": "auto",
-      "x": 1810,
-      "y": 370
+      "x": 1780,
+      "y": 450
     },
     "barnhill": {
       "id": "barnhill",
       "name": "Barnhill",
       "kind": "auto",
-      "x": 1810,
-      "y": 310
+      "x": 1780,
+      "y": 395
     },
     "springburn": {
       "id": "springburn",
       "name": "Springburn",
       "kind": "ring",
-      "x": 1810,
-      "y": 250
+      "x": 1780,
+      "y": 340,
+      "label": "NW"
     },
     "kelvindale": {
       "id": "kelvindale",
       "name": "Kelvindale",
       "kind": "auto",
-      "x": 1207,
-      "y": 303
+      "x": 1090,
+      "y": 410,
+      "label": "E"
+    },
+    "bend-1120-380": {
+      "id": "bend-1120-380",
+      "name": "",
+      "kind": "via",
+      "x": 1120,
+      "y": 380
     },
     "maryhill": {
       "id": "maryhill",
       "name": "Maryhill",
       "kind": "auto",
-      "x": 1254,
-      "y": 256
+      "x": 1200,
+      "y": 380,
+      "label": "NW"
     },
     "summerston": {
       "id": "summerston",
       "name": "Summerston",
       "kind": "auto",
-      "x": 1301,
-      "y": 209
+      "x": 1260,
+      "y": 380,
+      "label": "N"
     },
     "gilshochill": {
       "id": "gilshochill",
       "name": "Gilshochill",
       "kind": "auto",
-      "x": 1357,
-      "y": 185
+      "x": 1320,
+      "y": 380,
+      "label": "S"
     },
     "possilpark-parkhouse": {
       "id": "possilpark-parkhouse",
       "name": "Possilpark & Parkhouse",
       "kind": "auto",
-      "x": 1424,
-      "y": 185
+      "x": 1380,
+      "y": 380,
+      "label": "N"
     },
     "ashfield": {
       "id": "ashfield",
       "name": "Ashfield",
       "kind": "auto",
-      "x": 1490,
-      "y": 185
+      "x": 1440,
+      "y": 380,
+      "label": "S"
     },
-    "queen-street-high-level": {
-      "id": "queen-street-high-level",
+    "bend-1500-380": {
+      "id": "bend-1500-380",
+      "name": "",
+      "kind": "via",
+      "x": 1500,
+      "y": 380
+    },
+    "queen-street-hl": {
+      "id": "queen-street-hl",
       "name": "Queen Street HL",
       "kind": "ring",
-      "x": 1580,
-      "y": 430
+      "x": 1620,
+      "y": 500,
+      "label": "SW"
+    },
+    "helensburgh-upper": {
+      "id": "helensburgh-upper",
+      "name": "Helensburgh Upper",
+      "kind": "auto",
+      "x": 280,
+      "y": 320,
+      "label": "W"
+    },
+    "bend-220-260": {
+      "id": "bend-220-260",
+      "name": "",
+      "kind": "via",
+      "x": 220,
+      "y": 260
+    },
+    "garelochhead": {
+      "id": "garelochhead",
+      "name": "Garelochhead",
+      "kind": "auto",
+      "x": 220,
+      "y": 190,
+      "label": "W"
+    },
+    "oban-and-fort-william": {
+      "id": "oban-and-fort-william",
+      "name": "Oban and Fort William",
+      "kind": "arrow",
+      "x": 220,
+      "y": 110
+    },
+    "bend-1720-400": {
+      "id": "bend-1720-400",
+      "name": "",
+      "kind": "via",
+      "x": 1720,
+      "y": 400
     },
     "robroyston": {
       "id": "robroyston",
       "name": "Robroyston",
       "kind": "auto",
-      "x": 1900,
-      "y": 250
+      "x": 1870,
+      "y": 340,
+      "label": "N"
     },
     "stepps": {
       "id": "stepps",
       "name": "Stepps",
       "kind": "auto",
       "x": 1990,
-      "y": 250
+      "y": 340,
+      "label": "S"
     },
     "gartcosh": {
       "id": "gartcosh",
       "name": "Gartcosh",
       "kind": "auto",
-      "x": 2080,
-      "y": 250
+      "x": 2120,
+      "y": 340,
+      "label": "N"
     },
     "greenfaulds": {
       "id": "greenfaulds",
       "name": "Greenfaulds",
-      "kind": "auto",
-      "x": 2170,
-      "y": 250
+      "kind": "ring",
+      "x": 2340,
+      "y": 340,
+      "label": "N"
     },
     "cumbernauld": {
       "id": "cumbernauld",
       "name": "Cumbernauld",
       "kind": "auto",
-      "x": 2260,
-      "y": 250
+      "x": 2430,
+      "y": 340,
+      "label": "S"
     },
-    "falkirk-grahamston-and-beyond": {
-      "id": "falkirk-grahamston-and-beyond",
-      "name": "Falkirk Grahamston and beyond",
+    "falkirk-grahamston": {
+      "id": "falkirk-grahamston",
+      "name": "Falkirk Grahamston",
       "kind": "arrow",
-      "x": 2390,
-      "y": 120
+      "x": 2500,
+      "y": 270
     },
     "bishopbriggs": {
       "id": "bishopbriggs",
       "name": "Bishopbriggs",
       "kind": "auto",
-      "x": 1680,
-      "y": 175
+      "x": 1720,
+      "y": 300
     },
     "lenzie": {
       "id": "lenzie",
       "name": "Lenzie",
       "kind": "auto",
-      "x": 1765,
-      "y": 90
+      "x": 1720,
+      "y": 230
     },
     "croy": {
       "id": "croy",
       "name": "Croy",
       "kind": "ring",
-      "x": 1880,
-      "y": 75
+      "x": 1800,
+      "y": 150,
+      "label": "W"
     },
     "edinburgh-via-falkirk-high": {
       "id": "edinburgh-via-falkirk-high",
       "name": "Edinburgh via Falkirk High",
       "kind": "arrow",
-      "x": 2150,
-      "y": 75
+      "x": 1960,
+      "y": 150
     },
     "stirling-and-the-north": {
       "id": "stirling-and-the-north",
       "name": "Stirling and the north",
       "kind": "arrow",
-      "x": 1930,
-      "y": 25
-    },
-    "helensburgh-upper": {
-      "id": "helensburgh-upper",
-      "name": "Helensburgh Upper",
-      "kind": "auto",
-      "x": 610,
-      "y": 165
-    },
-    "garelochhead": {
-      "id": "garelochhead",
-      "name": "Garelochhead",
-      "kind": "auto",
-      "x": 700,
-      "y": 75
-    },
-    "oban-and-fort-william": {
-      "id": "oban-and-fort-william",
-      "name": "Oban and Fort William",
-      "kind": "arrow",
-      "x": 780,
-      "y": 75
+      "x": 1800,
+      "y": 70
     },
     "exhibition-centre": {
       "id": "exhibition-centre",
       "name": "Exhibition Centre",
       "kind": "auto",
-      "x": 1330,
-      "y": 590
+      "x": 1270,
+      "y": 650,
+      "label": "W"
     },
     "anderston": {
       "id": "anderston",
       "name": "Anderston",
       "kind": "auto",
-      "x": 1430,
-      "y": 690
+      "x": 1360,
+      "y": 740,
+      "label": "W"
     },
-    "central-low-level": {
-      "id": "central-low-level",
+    "bend-1420-800": {
+      "id": "bend-1420-800",
+      "name": "",
+      "kind": "via",
+      "x": 1420,
+      "y": 800
+    },
+    "central-ll": {
+      "id": "central-ll",
       "name": "Central LL",
       "kind": "ring",
-      "x": 1580,
-      "y": 690
+      "x": 1560,
+      "y": 800,
+      "label": "NE"
     },
     "argyle-street": {
       "id": "argyle-street",
       "name": "Argyle Street",
       "kind": "auto",
-      "x": 1660,
-      "y": 690
+      "x": 1620,
+      "y": 800,
+      "label": "N"
     },
     "bridgeton": {
       "id": "bridgeton",
       "name": "Bridgeton",
       "kind": "auto",
-      "x": 1740,
-      "y": 690
+      "x": 1760,
+      "y": 800,
+      "label": "S"
     },
     "dalmarnock": {
       "id": "dalmarnock",
       "name": "Dalmarnock",
       "kind": "auto",
-      "x": 1820,
-      "y": 690
+      "x": 1840,
+      "y": 800,
+      "label": "N"
     },
     "rutherglen": {
       "id": "rutherglen",
       "name": "Rutherglen",
       "kind": "ring",
-      "x": 1900,
-      "y": 690
+      "x": 1920,
+      "y": 800,
+      "label": "SW"
+    },
+    "bend-1990-870": {
+      "id": "bend-1990-870",
+      "name": "",
+      "kind": "via",
+      "x": 1990,
+      "y": 870
     },
     "cambuslang": {
       "id": "cambuslang",
       "name": "Cambuslang",
-      "kind": "auto",
-      "x": 1960,
-      "y": 750
+      "kind": "ring",
+      "x": 2040,
+      "y": 870,
+      "label": "N"
+    },
+    "bend-2120-950": {
+      "id": "bend-2120-950",
+      "name": "",
+      "kind": "via",
+      "x": 2120,
+      "y": 950
     },
     "newton": {
       "id": "newton",
       "name": "Newton",
       "kind": "ring",
-      "x": 2020,
-      "y": 810
+      "x": 2120,
+      "y": 1150,
+      "label": "E"
     },
     "blantyre": {
       "id": "blantyre",
       "name": "Blantyre",
       "kind": "auto",
-      "x": 2070,
-      "y": 860
+      "x": 2120,
+      "y": 1210
     },
     "hamilton-west": {
       "id": "hamilton-west",
       "name": "Hamilton West",
       "kind": "auto",
       "x": 2120,
-      "y": 910
+      "y": 1270
     },
     "hamilton-central": {
       "id": "hamilton-central",
       "name": "Hamilton Central",
       "kind": "ring",
-      "x": 2170,
-      "y": 960
+      "x": 2120,
+      "y": 1330,
+      "label": "W"
     },
     "airbles": {
       "id": "airbles",
       "name": "Airbles",
       "kind": "auto",
-      "x": 2260,
-      "y": 870
+      "x": 2180,
+      "y": 1330,
+      "label": "S"
+    },
+    "bend-2220-1330": {
+      "id": "bend-2220-1330",
+      "name": "",
+      "kind": "via",
+      "x": 2220,
+      "y": 1330
     },
     "motherwell": {
       "id": "motherwell",
       "name": "Motherwell",
       "kind": "ring",
-      "x": 2260,
-      "y": 790
+      "x": 2340,
+      "y": 1210,
+      "label": "E"
     },
     "chatelherault": {
       "id": "chatelherault",
       "name": "Chatelherault",
       "kind": "auto",
-      "x": 2200,
-      "y": 1022
+      "x": 2120,
+      "y": 1390
     },
     "merryton": {
       "id": "merryton",
       "name": "Merryton",
       "kind": "auto",
-      "x": 2200,
-      "y": 1096
+      "x": 2120,
+      "y": 1450
     },
     "larkhall": {
       "id": "larkhall",
       "name": "Larkhall",
       "kind": "auto",
-      "x": 2200,
-      "y": 1170
+      "x": 2120,
+      "y": 1510
+    },
+    "bend-2000-720": {
+      "id": "bend-2000-720",
+      "name": "",
+      "kind": "via",
+      "x": 2000,
+      "y": 720
     },
     "carmyle": {
       "id": "carmyle",
       "name": "Carmyle",
       "kind": "auto",
-      "x": 1955,
-      "y": 635
+      "x": 2060,
+      "y": 720,
+      "label": "S"
     },
     "mount-vernon": {
       "id": "mount-vernon",
       "name": "Mount Vernon",
       "kind": "auto",
-      "x": 2017,
-      "y": 595
+      "x": 2120,
+      "y": 720,
+      "label": "N"
     },
     "baillieston": {
       "id": "baillieston",
       "name": "Baillieston",
       "kind": "auto",
-      "x": 2095,
-      "y": 595
+      "x": 2180,
+      "y": 720,
+      "label": "S"
     },
     "bargeddie": {
       "id": "bargeddie",
       "name": "Bargeddie",
       "kind": "auto",
-      "x": 2174,
-      "y": 595
+      "x": 2240,
+      "y": 720,
+      "label": "N"
     },
     "kirkwood": {
       "id": "kirkwood",
       "name": "Kirkwood",
       "kind": "auto",
-      "x": 2252,
-      "y": 595
+      "x": 2290,
+      "y": 720,
+      "label": "S"
     },
     "whifflet": {
       "id": "whifflet",
       "name": "Whifflet",
-      "kind": "auto",
-      "x": 2330,
-      "y": 595
+      "kind": "ring",
+      "x": 2340,
+      "y": 720,
+      "label": "E"
+    },
+    "bend-2340-1030": {
+      "id": "bend-2340-1030",
+      "name": "",
+      "kind": "via",
+      "x": 2340,
+      "y": 1030
     },
     "coatbridge-central": {
       "id": "coatbridge-central",
       "name": "Coatbridge Central",
       "kind": "auto",
-      "x": 2330,
-      "y": 375
+      "x": 2340,
+      "y": 640,
+      "label": "E"
     },
-    "central-high-level": {
-      "id": "central-high-level",
+    "central-hl": {
+      "id": "central-hl",
       "name": "Central HL",
       "kind": "ring",
-      "x": 1570,
-      "y": 755
+      "x": 1560,
+      "y": 870,
+      "label": "SE"
+    },
+    "bend-1700-870": {
+      "id": "bend-1700-870",
+      "name": "",
+      "kind": "via",
+      "x": 1700,
+      "y": 870
     },
     "uddingston": {
       "id": "uddingston",
       "name": "Uddingston",
       "kind": "auto",
-      "x": 2010,
-      "y": 700
+      "x": 2110,
+      "y": 870,
+      "label": "S"
     },
     "bellshill": {
       "id": "bellshill",
       "name": "Bellshill",
       "kind": "ring",
-      "x": 2116,
-      "y": 790
+      "x": 2180,
+      "y": 870,
+      "label": "N"
     },
     "shieldmuir": {
       "id": "shieldmuir",
       "name": "Shieldmuir",
       "kind": "auto",
-      "x": 2315,
-      "y": 845
+      "x": 2380,
+      "y": 1250,
+      "label": "E"
     },
     "wishaw": {
       "id": "wishaw",
       "name": "Wishaw",
       "kind": "auto",
-      "x": 2370,
-      "y": 900
+      "x": 2420,
+      "y": 1290,
+      "label": "E"
     },
     "carluke": {
       "id": "carluke",
       "name": "Carluke",
       "kind": "ring",
-      "x": 2447,
-      "y": 977
+      "x": 2460,
+      "y": 1330,
+      "label": "SW"
     },
     "lanark": {
       "id": "lanark",
       "name": "Lanark",
       "kind": "auto",
-      "x": 2460,
-      "y": 1080
+      "x": 2560,
+      "y": 1430,
+      "label": "E"
     },
     "carstairs": {
       "id": "carstairs",
       "name": "Carstairs",
       "kind": "auto",
-      "x": 2520,
-      "y": 980
+      "x": 2560,
+      "y": 1330,
+      "label": "N"
     },
     "edinburgh-via-carstairs": {
       "id": "edinburgh-via-carstairs",
       "name": "Edinburgh via Carstairs",
       "kind": "arrow",
-      "x": 2590,
-      "y": 910
+      "x": 2660,
+      "y": 1330
     },
     "holytown": {
       "id": "holytown",
       "name": "Holytown",
       "kind": "auto",
-      "x": 2200,
-      "y": 635
+      "x": 2400,
+      "y": 870,
+      "label": "N"
     },
     "carfin": {
       "id": "carfin",
       "name": "Carfin",
       "kind": "auto",
-      "x": 2268,
-      "y": 635
+      "x": 2460,
+      "y": 870,
+      "label": "S"
     },
     "cleland": {
       "id": "cleland",
       "name": "Cleland",
       "kind": "auto",
-      "x": 2335,
-      "y": 635
+      "x": 2520,
+      "y": 870,
+      "label": "N"
     },
     "hartwood": {
       "id": "hartwood",
       "name": "Hartwood",
       "kind": "auto",
-      "x": 2402,
-      "y": 635
+      "x": 2580,
+      "y": 870,
+      "label": "S"
     },
     "shotts": {
       "id": "shotts",
       "name": "Shotts",
       "kind": "auto",
-      "x": 2470,
-      "y": 635
+      "x": 2640,
+      "y": 870,
+      "label": "N"
     },
     "edinburgh-via-shotts": {
       "id": "edinburgh-via-shotts",
       "name": "Edinburgh via Shotts",
       "kind": "arrow",
-      "x": 2520,
-      "y": 585
-    },
-    "partick-subway": {
-      "id": "partick-subway",
-      "name": "",
-      "kind": "ring",
-      "x": 1195,
-      "y": 505
+      "x": 2740,
+      "y": 870
     },
     "kelvinhall": {
       "id": "kelvinhall",
       "name": "Kelvinhall",
       "kind": "auto",
-      "x": 1225,
-      "y": 475
+      "x": 1240,
+      "y": 500,
+      "label": "E"
+    },
+    "bend-1300-440": {
+      "id": "bend-1300-440",
+      "name": "",
+      "kind": "via",
+      "x": 1300,
+      "y": 440
     },
     "hillhead": {
       "id": "hillhead",
       "name": "Hillhead",
       "kind": "auto",
-      "x": 1280,
-      "y": 420
+      "x": 1360,
+      "y": 440,
+      "label": "S"
     },
     "kelvinbridge": {
       "id": "kelvinbridge",
       "name": "Kelvinbridge",
       "kind": "auto",
-      "x": 1360,
-      "y": 430
+      "x": 1430,
+      "y": 440,
+      "label": "N"
     },
     "st-georges-cross": {
       "id": "st-georges-cross",
       "name": "St George’s Cross",
       "kind": "auto",
-      "x": 1430,
-      "y": 430,
-      "label": "N"
+      "x": 1500,
+      "y": 440,
+      "label": "S"
     },
     "cowcaddens": {
       "id": "cowcaddens",
       "name": "Cowcaddens",
       "kind": "auto",
-      "x": 1500,
-      "y": 430,
-      "label": "S"
+      "x": 1600,
+      "y": 440,
+      "label": "N"
+    },
+    "bend-1640-440": {
+      "id": "bend-1640-440",
+      "name": "",
+      "kind": "via",
+      "x": 1640,
+      "y": 440
+    },
+    "bend-1680-480": {
+      "id": "bend-1680-480",
+      "name": "",
+      "kind": "via",
+      "x": 1680,
+      "y": 480
     },
     "buchanan-street": {
       "id": "buchanan-street",
       "name": "Buchanan Street",
       "kind": "ring",
-      "x": 1510,
-      "y": 485
+      "x": 1680,
+      "y": 510,
+      "label": "E"
     },
     "st-enoch": {
       "id": "st-enoch",
       "name": "St Enoch",
       "kind": "auto",
-      "x": 1510,
-      "y": 600
+      "x": 1680,
+      "y": 720,
+      "label": "E"
+    },
+    "bend-1680-920": {
+      "id": "bend-1680-920",
+      "name": "",
+      "kind": "via",
+      "x": 1680,
+      "y": 920
+    },
+    "bend-1640-960": {
+      "id": "bend-1640-960",
+      "name": "",
+      "kind": "via",
+      "x": 1640,
+      "y": 960
     },
     "bridge-street": {
       "id": "bridge-street",
       "name": "Bridge Street",
       "kind": "auto",
-      "x": 1460,
-      "y": 650
+      "x": 1500,
+      "y": 960,
+      "label": "S"
     },
     "west-street": {
       "id": "west-street",
       "name": "West Street",
       "kind": "auto",
-      "x": 1390,
-      "y": 650
+      "x": 1410,
+      "y": 960,
+      "label": "S"
     },
     "shields-road": {
       "id": "shields-road",
       "name": "Shields Road",
       "kind": "auto",
       "x": 1320,
-      "y": 650
+      "y": 960,
+      "label": "S"
     },
     "kinning-park": {
       "id": "kinning-park",
       "name": "Kinning Park",
       "kind": "auto",
-      "x": 1240,
-      "y": 650
+      "x": 1220,
+      "y": 960,
+      "label": "S"
+    },
+    "bend-1160-960": {
+      "id": "bend-1160-960",
+      "name": "",
+      "kind": "via",
+      "x": 1160,
+      "y": 960
+    },
+    "bend-1120-920": {
+      "id": "bend-1120-920",
+      "name": "",
+      "kind": "via",
+      "x": 1120,
+      "y": 920
     },
     "cessnock": {
       "id": "cessnock",
       "name": "Cessnock",
       "kind": "auto",
-      "x": 1190,
-      "y": 625
+      "x": 1120,
+      "y": 820,
+      "label": "E"
     },
     "ibrox": {
       "id": "ibrox",
       "name": "Ibrox",
       "kind": "auto",
-      "x": 1155,
-      "y": 590
+      "x": 1120,
+      "y": 740,
+      "label": "E"
     },
     "govan": {
       "id": "govan",
       "name": "Govan",
-      "kind": "auto",
-      "x": 1155,
-      "y": 545
+      "kind": "ring",
+      "x": 1120,
+      "y": 660,
+      "label": "E"
+    },
+    "bend-1120-620": {
+      "id": "bend-1120-620",
+      "name": "",
+      "kind": "via",
+      "x": 1120,
+      "y": 620
     },
     "cardonald": {
       "id": "cardonald",
       "name": "Cardonald",
       "kind": "auto",
-      "x": 1398,
-      "y": 755,
+      "x": 1050,
+      "y": 870,
       "label": "N"
     },
     "hillington-east": {
       "id": "hillington-east",
       "name": "Hillington East",
       "kind": "auto",
-      "x": 1225,
-      "y": 755
+      "x": 990,
+      "y": 870,
+      "label": "S"
     },
     "hillington-west": {
       "id": "hillington-west",
       "name": "Hillington West",
       "kind": "auto",
-      "x": 1052,
-      "y": 755
+      "x": 920,
+      "y": 870,
+      "label": "N"
     },
     "paisley-gilmour-street": {
       "id": "paisley-gilmour-street",
       "name": "Paisley Gilmour Street",
       "kind": "ring",
-      "x": 880,
-      "y": 755,
+      "x": 860,
+      "y": 870,
       "label": "SE"
     },
     "paisley-st-james": {
       "id": "paisley-st-james",
       "name": "Paisley St James",
       "kind": "auto",
-      "x": 823,
-      "y": 698
+      "x": 795,
+      "y": 805,
+      "label": "SW"
+    },
+    "bend-730-740": {
+      "id": "bend-730-740",
+      "name": "",
+      "kind": "via",
+      "x": 730,
+      "y": 740
     },
     "bishopton": {
       "id": "bishopton",
       "name": "Bishopton",
       "kind": "auto",
-      "x": 765,
-      "y": 640
+      "x": 670,
+      "y": 740,
+      "label": "N"
     },
     "langbank": {
       "id": "langbank",
       "name": "Langbank",
       "kind": "auto",
-      "x": 692,
-      "y": 620
+      "x": 607,
+      "y": 740,
+      "label": "S"
     },
     "woodhall": {
       "id": "woodhall",
       "name": "Woodhall",
       "kind": "auto",
-      "x": 611,
-      "y": 620
+      "x": 543,
+      "y": 740,
+      "label": "N"
     },
     "port-glasgow": {
       "id": "port-glasgow",
       "name": "Port Glasgow",
       "kind": "ring",
-      "x": 530,
-      "y": 620
+      "x": 480,
+      "y": 740,
+      "label": "N"
     },
     "bogston": {
       "id": "bogston",
       "name": "Bogston",
       "kind": "auto",
-      "x": 458,
-      "y": 620
+      "x": 420,
+      "y": 740,
+      "label": "S"
     },
     "cartsdyke": {
       "id": "cartsdyke",
       "name": "Cartsdyke",
       "kind": "auto",
-      "x": 385,
-      "y": 620
+      "x": 360,
+      "y": 740,
+      "label": "N"
     },
     "greenock-central": {
       "id": "greenock-central",
       "name": "Greenock Central",
       "kind": "auto",
-      "x": 312,
-      "y": 620
+      "x": 300,
+      "y": 740,
+      "label": "S"
     },
     "greenock-west": {
       "id": "greenock-west",
       "name": "Greenock West",
       "kind": "auto",
       "x": 240,
-      "y": 620
+      "y": 740,
+      "label": "N"
     },
     "fort-matilda": {
       "id": "fort-matilda",
       "name": "Fort Matilda",
       "kind": "auto",
-      "x": 168,
-      "y": 620
+      "x": 180,
+      "y": 740,
+      "label": "S"
     },
     "gourock": {
       "id": "gourock",
       "name": "Gourock",
       "kind": "auto",
-      "x": 95,
-      "y": 620
-    },
-    "johnstone": {
-      "id": "johnstone",
-      "name": "Johnstone",
-      "kind": "auto",
-      "x": 821,
-      "y": 814
-    },
-    "milliken-park": {
-      "id": "milliken-park",
-      "name": "Milliken Park",
-      "kind": "auto",
-      "x": 763,
-      "y": 872
-    },
-    "howwood": {
-      "id": "howwood",
-      "name": "Howwood",
-      "kind": "auto",
-      "x": 704,
-      "y": 931
-    },
-    "lochwinnoch": {
-      "id": "lochwinnoch",
-      "name": "Lochwinnoch",
-      "kind": "auto",
-      "x": 646,
-      "y": 989
-    },
-    "glengarnock": {
-      "id": "glengarnock",
-      "name": "Glengarnock",
-      "kind": "auto",
-      "x": 587,
-      "y": 1048
-    },
-    "dalry": {
-      "id": "dalry",
-      "name": "Dalry",
-      "kind": "auto",
-      "x": 529,
-      "y": 1106
-    },
-    "kilwinning": {
-      "id": "kilwinning",
-      "name": "Kilwinning",
-      "kind": "ring",
-      "x": 470,
-      "y": 1165
+      "x": 120,
+      "y": 740,
+      "label": "N"
     },
     "whinhill": {
       "id": "whinhill",
       "name": "Whinhill",
       "kind": "auto",
-      "x": 462,
-      "y": 688
+      "x": 440,
+      "y": 780,
+      "label": "E"
     },
     "drumfrochar": {
       "id": "drumfrochar",
       "name": "Drumfrochar",
       "kind": "auto",
-      "x": 393,
-      "y": 757
+      "x": 400,
+      "y": 820,
+      "label": "E"
+    },
+    "bend-360-860": {
+      "id": "bend-360-860",
+      "name": "",
+      "kind": "via",
+      "x": 360,
+      "y": 860
     },
     "branchton": {
       "id": "branchton",
       "name": "Branchton",
       "kind": "auto",
-      "x": 323,
-      "y": 820
+      "x": 287,
+      "y": 860,
+      "label": "S"
     },
     "inverkip": {
       "id": "inverkip",
       "name": "Inverkip",
       "kind": "auto",
-      "x": 227,
-      "y": 820
+      "x": 213,
+      "y": 860,
+      "label": "N"
     },
     "wemyss-bay": {
       "id": "wemyss-bay",
       "name": "Wemyss Bay",
       "kind": "auto",
-      "x": 130,
-      "y": 820
+      "x": 140,
+      "y": 860,
+      "label": "S"
     },
-    "glasgow-airport": {
-      "id": "glasgow-airport",
-      "name": "Glasgow Airport",
+    "johnstone": {
+      "id": "johnstone",
+      "name": "Johnstone",
       "kind": "auto",
-      "x": 955,
-      "y": 680
+      "x": 806,
+      "y": 924
+    },
+    "milliken-park": {
+      "id": "milliken-park",
+      "name": "Milliken Park",
+      "kind": "auto",
+      "x": 751,
+      "y": 979
+    },
+    "howwood": {
+      "id": "howwood",
+      "name": "Howwood",
+      "kind": "auto",
+      "x": 697,
+      "y": 1033
+    },
+    "lochwinnoch": {
+      "id": "lochwinnoch",
+      "name": "Lochwinnoch",
+      "kind": "auto",
+      "x": 643,
+      "y": 1087
+    },
+    "glengarnock": {
+      "id": "glengarnock",
+      "name": "Glengarnock",
+      "kind": "auto",
+      "x": 589,
+      "y": 1141
+    },
+    "dalry": {
+      "id": "dalry",
+      "name": "Dalry",
+      "kind": "auto",
+      "x": 534,
+      "y": 1196
+    },
+    "kilwinning": {
+      "id": "kilwinning",
+      "name": "Kilwinning",
+      "kind": "ring",
+      "x": 480,
+      "y": 1250,
+      "label": "E"
     },
     "stevenston": {
       "id": "stevenston",
       "name": "Stevenston",
       "kind": "auto",
-      "x": 400,
-      "y": 1165
+      "x": 417,
+      "y": 1250,
+      "label": "N"
     },
     "saltcoats": {
       "id": "saltcoats",
       "name": "Saltcoats",
       "kind": "auto",
-      "x": 330,
-      "y": 1165
+      "x": 353,
+      "y": 1250,
+      "label": "S"
     },
     "ardrossan-south-beach": {
       "id": "ardrossan-south-beach",
       "name": "Ardrossan South Beach",
       "kind": "ring",
-      "x": 260,
-      "y": 1165
+      "x": 290,
+      "y": 1250,
+      "label": "S"
     },
     "ardrossan-town": {
       "id": "ardrossan-town",
       "name": "Ardrossan Town",
       "kind": "auto",
-      "x": 182,
-      "y": 1165
+      "x": 220,
+      "y": 1250,
+      "label": "N"
     },
     "ardrossan-harbour": {
       "id": "ardrossan-harbour",
       "name": "Ardrossan Harbour",
       "kind": "auto",
-      "x": 105,
-      "y": 1165
+      "x": 150,
+      "y": 1250,
+      "label": "S"
     },
     "west-kilbride": {
       "id": "west-kilbride",
       "name": "West Kilbride",
       "kind": "auto",
-      "x": 215,
-      "y": 1120
+      "x": 290,
+      "y": 1190
     },
     "fairlie": {
       "id": "fairlie",
       "name": "Fairlie",
       "kind": "auto",
-      "x": 170,
-      "y": 1075
+      "x": 290,
+      "y": 1130
     },
     "largs": {
       "id": "largs",
       "name": "Largs",
       "kind": "auto",
-      "x": 125,
-      "y": 1030
+      "x": 290,
+      "y": 1070
     },
     "irvine": {
       "id": "irvine",
       "name": "Irvine",
       "kind": "auto",
-      "x": 470,
-      "y": 1207
+      "x": 480,
+      "y": 1310
     },
     "barassie": {
       "id": "barassie",
       "name": "Barassie",
       "kind": "auto",
-      "x": 470,
-      "y": 1249
+      "x": 480,
+      "y": 1370
     },
     "troon": {
       "id": "troon",
       "name": "Troon",
       "kind": "ring",
-      "x": 470,
-      "y": 1291
+      "x": 480,
+      "y": 1430,
+      "label": "E"
     },
     "prestwick-international-airport": {
       "id": "prestwick-international-airport",
       "name": "Prestwick International Airport",
       "kind": "auto",
-      "x": 470,
-      "y": 1334
+      "x": 480,
+      "y": 1490
     },
     "prestwick-town": {
       "id": "prestwick-town",
       "name": "Prestwick Town",
       "kind": "auto",
-      "x": 470,
-      "y": 1376
+      "x": 480,
+      "y": 1550
     },
     "newton-on-ayr": {
       "id": "newton-on-ayr",
       "name": "Newton-on-Ayr",
       "kind": "auto",
-      "x": 470,
-      "y": 1418
+      "x": 480,
+      "y": 1610
     },
     "ayr": {
       "id": "ayr",
       "name": "Ayr",
       "kind": "auto",
-      "x": 470,
-      "y": 1460
+      "x": 480,
+      "y": 1670
     },
     "girvan-and-stranraer": {
       "id": "girvan-and-stranraer",
       "name": "Girvan and Stranraer",
       "kind": "arrow",
-      "x": 540,
-      "y": 1530
+      "x": 480,
+      "y": 1750
+    },
+    "bend-1080-870": {
+      "id": "bend-1080-870",
+      "name": "",
+      "kind": "via",
+      "x": 1080,
+      "y": 870
     },
     "dumbreck": {
       "id": "dumbreck",
       "name": "Dumbreck",
       "kind": "auto",
-      "x": 1460,
-      "y": 840,
-      "label": "N"
+      "x": 1080,
+      "y": 930,
+      "label": "E"
     },
     "corkerhill": {
       "id": "corkerhill",
       "name": "Corkerhill",
       "kind": "auto",
-      "x": 1360,
-      "y": 840,
-      "label": "S"
+      "x": 1080,
+      "y": 990,
+      "label": "E"
+    },
+    "bend-1080-1050": {
+      "id": "bend-1080-1050",
+      "name": "",
+      "kind": "via",
+      "x": 1080,
+      "y": 1050
     },
     "mosspark": {
       "id": "mosspark",
       "name": "Mosspark",
       "kind": "auto",
-      "x": 1250,
-      "y": 840,
+      "x": 1020,
+      "y": 1050,
       "label": "S"
     },
     "crookston": {
       "id": "crookston",
       "name": "Crookston",
       "kind": "auto",
-      "x": 1140,
-      "y": 840,
-      "label": "S"
+      "x": 960,
+      "y": 1050,
+      "label": "N"
     },
     "hawkhead": {
       "id": "hawkhead",
       "name": "Hawkhead",
       "kind": "auto",
-      "x": 1030,
-      "y": 840,
+      "x": 900,
+      "y": 1050,
       "label": "S"
     },
     "paisley-canal": {
       "id": "paisley-canal",
       "name": "Paisley Canal",
       "kind": "auto",
-      "x": 920,
-      "y": 840,
+      "x": 840,
+      "y": 1050,
       "label": "S"
+    },
+    "bend-1560-1000": {
+      "id": "bend-1560-1000",
+      "name": "",
+      "kind": "via",
+      "x": 1560,
+      "y": 1000
     },
     "crossmyloof": {
       "id": "crossmyloof",
       "name": "Crossmyloof",
       "kind": "auto",
-      "x": 1450,
-      "y": 875,
-      "label": "SE"
+      "x": 1500,
+      "y": 1060,
+      "label": "W"
     },
     "pollokshaws-west": {
       "id": "pollokshaws-west",
       "name": "Pollokshaws West",
       "kind": "ring",
-      "x": 1380,
-      "y": 945
+      "x": 1440,
+      "y": 1120,
+      "label": "W"
     },
     "thornliebank": {
       "id": "thornliebank",
       "name": "Thornliebank",
       "kind": "auto",
-      "x": 1436,
-      "y": 1001
+      "x": 1440,
+      "y": 1189
     },
     "giffnock": {
       "id": "giffnock",
       "name": "Giffnock",
       "kind": "auto",
-      "x": 1492,
-      "y": 1057
+      "x": 1440,
+      "y": 1257
     },
     "clarkston": {
       "id": "clarkston",
       "name": "Clarkston",
       "kind": "auto",
-      "x": 1548,
-      "y": 1113
+      "x": 1440,
+      "y": 1326
     },
     "busby": {
       "id": "busby",
       "name": "Busby",
       "kind": "auto",
-      "x": 1604,
-      "y": 1169
+      "x": 1440,
+      "y": 1394
     },
     "thorntonhall": {
       "id": "thorntonhall",
       "name": "Thorntonhall",
       "kind": "auto",
-      "x": 1620,
-      "y": 1242
+      "x": 1440,
+      "y": 1463
     },
     "hairmyres": {
       "id": "hairmyres",
       "name": "Hairmyres",
       "kind": "auto",
-      "x": 1620,
-      "y": 1321
+      "x": 1440,
+      "y": 1531
     },
     "east-kilbride": {
       "id": "east-kilbride",
       "name": "East Kilbride",
       "kind": "auto",
-      "x": 1620,
-      "y": 1400
+      "x": 1440,
+      "y": 1600
     },
     "kennishead": {
       "id": "kennishead",
       "name": "Kennishead",
       "kind": "auto",
-      "x": 1320,
-      "y": 1005
+      "x": 1390,
+      "y": 1170
     },
     "priesthill-darnley": {
       "id": "priesthill-darnley",
       "name": "Priesthill & Darnley",
       "kind": "auto",
-      "x": 1260,
-      "y": 1065
+      "x": 1340,
+      "y": 1220
     },
     "nitshill": {
       "id": "nitshill",
       "name": "Nitshill",
       "kind": "auto",
-      "x": 1200,
-      "y": 1125
+      "x": 1290,
+      "y": 1270
     },
     "barrhead": {
       "id": "barrhead",
       "name": "Barrhead",
       "kind": "auto",
-      "x": 1140,
-      "y": 1185
+      "x": 1240,
+      "y": 1320,
+      "label": "E"
     },
     "dunlop": {
       "id": "dunlop",
       "name": "Dunlop",
       "kind": "auto",
-      "x": 1087,
-      "y": 1238
+      "x": 1190,
+      "y": 1370
     },
     "stewarton": {
       "id": "stewarton",
       "name": "Stewarton",
       "kind": "auto",
-      "x": 1035,
-      "y": 1290
+      "x": 1140,
+      "y": 1420
     },
     "kilmaurs": {
       "id": "kilmaurs",
       "name": "Kilmaurs",
       "kind": "auto",
-      "x": 990,
-      "y": 1346
+      "x": 1090,
+      "y": 1470
     },
     "kilmarnock": {
       "id": "kilmarnock",
       "name": "Kilmarnock",
       "kind": "ring",
-      "x": 990,
-      "y": 1420
+      "x": 1040,
+      "y": 1520,
+      "label": "E"
     },
     "dumfries-and-carlisle": {
       "id": "dumfries-and-carlisle",
       "name": "Dumfries and Carlisle",
       "kind": "arrow",
-      "x": 1080,
-      "y": 1510
+      "x": 960,
+      "y": 1600
+    },
+    "bend-570-1520": {
+      "id": "bend-570-1520",
+      "name": "",
+      "kind": "via",
+      "x": 570,
+      "y": 1520
     },
     "pollokshields-east": {
       "id": "pollokshields-east",
       "name": "Pollokshields East",
       "kind": "auto",
-      "x": 1660,
-      "y": 845
+      "x": 1750,
+      "y": 920,
+      "label": "E"
+    },
+    "bend-1800-970": {
+      "id": "bend-1800-970",
+      "name": "",
+      "kind": "via",
+      "x": 1800,
+      "y": 970
     },
     "queens-park": {
       "id": "queens-park",
       "name": "Queens Park",
       "kind": "auto",
-      "x": 1695,
-      "y": 880
+      "x": 1800,
+      "y": 1030,
+      "label": "E"
     },
     "crosshill": {
       "id": "crosshill",
       "name": "Crosshill",
       "kind": "auto",
-      "x": 1730,
-      "y": 915
+      "x": 1800,
+      "y": 1090,
+      "label": "E"
     },
     "mount-florida": {
       "id": "mount-florida",
       "name": "Mount Florida",
       "kind": "ring",
-      "x": 1765,
-      "y": 950
+      "x": 1800,
+      "y": 1150,
+      "label": "W"
+    },
+    "bend-1800-1290": {
+      "id": "bend-1800-1290",
+      "name": "",
+      "kind": "via",
+      "x": 1800,
+      "y": 1290
     },
     "cathcart": {
       "id": "cathcart",
       "name": "Cathcart",
-      "kind": "auto",
-      "x": 1765,
-      "y": 1060
+      "kind": "ring",
+      "x": 1720,
+      "y": 1290,
+      "label": "N"
     },
     "langside": {
       "id": "langside",
       "name": "Langside",
       "kind": "auto",
-      "x": 1685,
-      "y": 1080
+      "x": 1640,
+      "y": 1290,
+      "label": "S"
+    },
+    "bend-1560-1290": {
+      "id": "bend-1560-1290",
+      "name": "",
+      "kind": "via",
+      "x": 1560,
+      "y": 1290
     },
     "pollokshaws-east": {
       "id": "pollokshaws-east",
       "name": "Pollokshaws East",
       "kind": "auto",
-      "x": 1615,
-      "y": 1080
+      "x": 1560,
+      "y": 1230,
+      "label": "E"
     },
     "shawlands": {
       "id": "shawlands",
       "name": "Shawlands",
       "kind": "auto",
-      "x": 1550,
-      "y": 1015
+      "x": 1560,
+      "y": 1170,
+      "label": "E"
     },
     "maxwell-park": {
       "id": "maxwell-park",
       "name": "Maxwell Park",
       "kind": "auto",
-      "x": 1530,
-      "y": 955
+      "x": 1560,
+      "y": 1110,
+      "label": "E"
     },
     "pollokshields-west": {
       "id": "pollokshields-west",
       "name": "Pollokshields West",
       "kind": "auto",
-      "x": 1550,
-      "y": 845
+      "x": 1560,
+      "y": 1050,
+      "label": "E"
     },
     "kings-park": {
       "id": "kings-park",
       "name": "Kings Park",
       "kind": "auto",
-      "x": 1840,
-      "y": 950
+      "x": 1870,
+      "y": 1150,
+      "label": "S"
     },
     "croftfoot": {
       "id": "croftfoot",
       "name": "Croftfoot",
       "kind": "auto",
-      "x": 1882,
-      "y": 908
+      "x": 1930,
+      "y": 1150,
+      "label": "N"
     },
     "burnside": {
       "id": "burnside",
       "name": "Burnside",
       "kind": "auto",
-      "x": 1924,
-      "y": 866
+      "x": 1990,
+      "y": 1150,
+      "label": "S"
     },
     "kirkhill": {
       "id": "kirkhill",
       "name": "Kirkhill",
       "kind": "auto",
-      "x": 1966,
-      "y": 824
+      "x": 2050,
+      "y": 1150,
+      "label": "N"
     },
     "muirend": {
       "id": "muirend",
       "name": "Muirend",
       "kind": "auto",
-      "x": 1825,
-      "y": 1130
+      "x": 1720,
+      "y": 1350
     },
     "williamwood": {
       "id": "williamwood",
       "name": "Williamwood",
       "kind": "auto",
-      "x": 1815,
-      "y": 1190
+      "x": 1720,
+      "y": 1412
     },
     "whitecraigs": {
       "id": "whitecraigs",
       "name": "Whitecraigs",
       "kind": "auto",
-      "x": 1864,
-      "y": 1239
+      "x": 1720,
+      "y": 1474
     },
     "patterton": {
       "id": "patterton",
       "name": "Patterton",
       "kind": "auto",
-      "x": 1910,
-      "y": 1290
+      "x": 1720,
+      "y": 1536
     },
     "balgray": {
       "id": "balgray",
       "name": "Balgray",
       "kind": "auto",
-      "x": 1910,
-      "y": 1360
+      "x": 1720,
+      "y": 1598
     },
     "neilston": {
       "id": "neilston",
       "name": "Neilston",
       "kind": "auto",
-      "x": 1910,
-      "y": 1430
+      "x": 1720,
+      "y": 1660
+    },
+    "glenburn": {
+      "id": "glenburn",
+      "name": "Glenburn",
+      "kind": "auto",
+      "x": 860,
+      "y": 1000,
+      "label": "E"
+    },
+    "royal-alexandra-hospital": {
+      "id": "royal-alexandra-hospital",
+      "name": "Royal Alexandra Hospital",
+      "kind": "auto",
+      "x": 860,
+      "y": 940,
+      "label": "SE"
+    },
+    "glasgow-airport": {
+      "id": "glasgow-airport",
+      "name": "Glasgow Airport",
+      "kind": "auto",
+      "x": 860,
+      "y": 790,
+      "label": "E"
+    },
+    "gaia": {
+      "id": "gaia",
+      "name": "GAIA",
+      "kind": "auto",
+      "x": 900,
+      "y": 750,
+      "label": "E"
+    },
+    "renfrew-riverside": {
+      "id": "renfrew-riverside",
+      "name": "Renfrew Riverside",
+      "kind": "ring",
+      "x": 940,
+      "y": 710,
+      "label": "E"
+    },
+    "old-drumchapel": {
+      "id": "old-drumchapel",
+      "name": "Old Drumchapel",
+      "kind": "auto",
+      "x": 940,
+      "y": 420,
+      "label": "W"
+    },
+    "park-mains": {
+      "id": "park-mains",
+      "name": "Park Mains",
+      "kind": "auto",
+      "x": 870,
+      "y": 640,
+      "label": "W"
+    },
+    "braehead": {
+      "id": "braehead",
+      "name": "Braehead",
+      "kind": "auto",
+      "x": 1010,
+      "y": 710,
+      "label": "S"
+    },
+    "qeuh": {
+      "id": "qeuh",
+      "name": "QEUH",
+      "kind": "ring",
+      "x": 1070,
+      "y": 710,
+      "label": "S"
+    },
+    "plantation": {
+      "id": "plantation",
+      "name": "Plantation",
+      "kind": "auto",
+      "x": 1230,
+      "y": 710,
+      "label": "S"
+    },
+    "bend-1470-710": {
+      "id": "bend-1470-710",
+      "name": "",
+      "kind": "via",
+      "x": 1470,
+      "y": 710
+    },
+    "kirkintilloch-north": {
+      "id": "kirkintilloch-north",
+      "name": "Kirkintilloch North",
+      "kind": "auto",
+      "x": 2060,
+      "y": 110
+    },
+    "kirkintilloch": {
+      "id": "kirkintilloch",
+      "name": "Kirkintilloch",
+      "kind": "auto",
+      "x": 2060,
+      "y": 170
+    },
+    "stobhill-hospital": {
+      "id": "stobhill-hospital",
+      "name": "Stobhill Hospital",
+      "kind": "auto",
+      "x": 2060,
+      "y": 250
+    },
+    "barmulloch-north": {
+      "id": "barmulloch-north",
+      "name": "Barmulloch North",
+      "kind": "auto",
+      "x": 2060,
+      "y": 410
+    },
+    "barmulloch-south": {
+      "id": "barmulloch-south",
+      "name": "Barmulloch South",
+      "kind": "auto",
+      "x": 2060,
+      "y": 470
     }
   },
   "lines": {
@@ -1528,9 +1981,17 @@
       "name": "West Highland",
       "color": "#35797b"
     },
-    "CM": {
-      "name": "Clyde Metro option",
-      "color": "#7c638c"
+    "XA": {
+      "name": "Clyde Metro · airport LRT corridor",
+      "color": "#7b5aa6"
+    },
+    "XR": {
+      "name": "Clyde Metro · riverside corridor",
+      "color": "#d2691e"
+    },
+    "XN": {
+      "name": "Clyde Metro · north-east corridor",
+      "color": "#a0522d"
     }
   },
   "routes": [
@@ -1539,6 +2000,7 @@
       "stops": [
         "helensburgh-central",
         "craigendoran",
+        "bend-340-380",
         "cardross",
         "dalreoch"
       ],
@@ -1579,7 +2041,33 @@
         "westerton",
         "anniesland",
         "hyndland",
-        "partick-rail"
+        "partick"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "NC",
+      "stops": [
+        "dalmuir",
+        "clydebank",
+        "bend-880-500",
+        "yoker",
+        "garscadden",
+        "scotstounhill",
+        "jordanhill",
+        "hyndland"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "NC",
+      "stops": [
+        "milngavie",
+        "hillfoot",
+        "bearsden",
+        "westerton"
       ],
       "skip": [],
       "status": "open"
@@ -1594,21 +2082,7 @@
         "westerton",
         "anniesland",
         "hyndland",
-        "partick-rail"
-      ],
-      "skip": [],
-      "status": "open"
-    },
-    {
-      "line": "NC",
-      "stops": [
-        "dalmuir",
-        "clydebank",
-        "yoker",
-        "garscadden",
-        "scotstounhill",
-        "jordanhill",
-        "hyndland"
+        "partick"
       ],
       "skip": [],
       "status": "open"
@@ -1618,22 +2092,12 @@
       "stops": [
         "dalmuir",
         "clydebank",
+        "bend-880-500",
         "yoker",
         "garscadden",
         "scotstounhill",
         "jordanhill",
         "hyndland"
-      ],
-      "skip": [],
-      "status": "open"
-    },
-    {
-      "line": "NC",
-      "stops": [
-        "milngavie",
-        "hillfoot",
-        "bearsden",
-        "westerton"
       ],
       "skip": [],
       "status": "open"
@@ -1652,9 +2116,9 @@
     {
       "line": "NC",
       "stops": [
-        "partick-rail",
+        "partick",
         "charing-cross",
-        "queen-street-low-level",
+        "queen-street-ll",
         "high-street",
         "bellgrove",
         "carntyne",
@@ -1688,27 +2152,75 @@
       "stops": [
         "anniesland",
         "kelvindale",
+        "bend-1120-380",
         "maryhill",
         "summerston",
         "gilshochill",
         "possilpark-parkhouse",
         "ashfield",
-        "queen-street-high-level"
+        "bend-1500-380",
+        "queen-street-hl"
       ],
       "skip": [],
       "status": "open"
     },
     {
+      "line": "WH",
+      "stops": [
+        "queen-street-hl",
+        "bend-1500-380",
+        "ashfield",
+        "possilpark-parkhouse",
+        "gilshochill",
+        "summerston",
+        "maryhill",
+        "bend-1120-380",
+        "westerton",
+        "drumchapel",
+        "drumry",
+        "singer",
+        "dalmuir",
+        "kilpatrick",
+        "bowling",
+        "dumbarton-east",
+        "dumbarton-central",
+        "dalreoch",
+        "cardross",
+        "bend-340-380",
+        "helensburgh-upper",
+        "bend-220-260",
+        "garelochhead",
+        "oban-and-fort-william"
+      ],
+      "skip": [
+        "ashfield",
+        "possilpark-parkhouse",
+        "gilshochill",
+        "summerston",
+        "maryhill",
+        "drumchapel",
+        "drumry",
+        "singer",
+        "kilpatrick",
+        "bowling",
+        "dumbarton-east",
+        "dalreoch",
+        "cardross"
+      ],
+      "status": "open"
+    },
+    {
       "line": "CU",
       "stops": [
-        "queen-street-high-level",
+        "queen-street-hl",
+        "bend-1720-400",
         "springburn",
         "robroyston",
         "stepps",
         "gartcosh",
         "greenfaulds",
         "cumbernauld",
-        "falkirk-grahamston-and-beyond"
+        "falkirk-grahamston"
       ],
       "skip": [],
       "status": "open"
@@ -1716,7 +2228,8 @@
     {
       "line": "EG",
       "stops": [
-        "queen-street-high-level",
+        "queen-street-hl",
+        "bend-1720-400",
         "bishopbriggs",
         "lenzie",
         "croy",
@@ -1735,50 +2248,13 @@
       "status": "open"
     },
     {
-      "line": "WH",
-      "stops": [
-        "queen-street-high-level",
-        "ashfield",
-        "possilpark-parkhouse",
-        "gilshochill",
-        "summerston",
-        "maryhill",
-        "westerton",
-        "drumchapel",
-        "drumry",
-        "singer",
-        "dalmuir",
-        "kilpatrick",
-        "bowling",
-        "dumbarton-east",
-        "dumbarton-central",
-        "helensburgh-upper",
-        "garelochhead",
-        "oban-and-fort-william"
-      ],
-      "skip": [
-        "ashfield",
-        "possilpark-parkhouse",
-        "gilshochill",
-        "summerston",
-        "maryhill",
-        "westerton",
-        "drumchapel",
-        "drumry",
-        "singer",
-        "kilpatrick",
-        "bowling",
-        "dumbarton-east"
-      ],
-      "status": "open"
-    },
-    {
       "line": "AR",
       "stops": [
-        "partick-rail",
+        "partick",
         "exhibition-centre",
         "anderston",
-        "central-low-level",
+        "bend-1420-800",
+        "central-ll",
         "argyle-street",
         "bridgeton",
         "dalmarnock",
@@ -1791,12 +2267,15 @@
       "line": "AR",
       "stops": [
         "rutherglen",
+        "bend-1990-870",
         "cambuslang",
+        "bend-2120-950",
         "newton",
         "blantyre",
         "hamilton-west",
         "hamilton-central",
         "airbles",
+        "bend-2220-1330",
         "motherwell"
       ],
       "skip": [],
@@ -1817,12 +2296,14 @@
       "line": "AR",
       "stops": [
         "rutherglen",
+        "bend-2000-720",
         "carmyle",
         "mount-vernon",
         "baillieston",
         "bargeddie",
         "kirkwood",
         "whifflet",
+        "bend-2340-1030",
         "motherwell"
       ],
       "skip": [],
@@ -1831,11 +2312,9 @@
     {
       "line": "AR",
       "stops": [
-        "motherwell",
         "whifflet",
         "coatbridge-central",
-        "greenfaulds",
-        "cumbernauld"
+        "greenfaulds"
       ],
       "skip": [],
       "status": "open"
@@ -1843,10 +2322,13 @@
     {
       "line": "LA",
       "stops": [
-        "central-high-level",
+        "central-hl",
+        "bend-1700-870",
+        "bend-1990-870",
         "cambuslang",
         "uddingston",
         "bellshill",
+        "bend-2340-1030",
         "motherwell"
       ],
       "skip": [],
@@ -1891,22 +2373,30 @@
     {
       "line": "SU",
       "stops": [
-        "partick-subway",
+        "partick",
         "kelvinhall",
+        "bend-1300-440",
         "hillhead",
         "kelvinbridge",
         "st-georges-cross",
         "cowcaddens",
+        "bend-1640-440",
+        "bend-1680-480",
         "buchanan-street",
         "st-enoch",
+        "bend-1680-920",
+        "bend-1640-960",
         "bridge-street",
         "west-street",
         "shields-road",
         "kinning-park",
+        "bend-1160-960",
+        "bend-1120-920",
         "cessnock",
         "ibrox",
         "govan",
-        "partick-subway"
+        "bend-1120-620",
+        "partick"
       ],
       "skip": [],
       "status": "open"
@@ -1914,12 +2404,37 @@
     {
       "line": "IC",
       "stops": [
-        "central-high-level",
+        "central-hl",
         "cardonald",
         "hillington-east",
         "hillington-west",
+        "paisley-gilmour-street"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "AC",
+      "stops": [
+        "central-hl",
+        "cardonald",
+        "hillington-east",
+        "hillington-west",
+        "paisley-gilmour-street"
+      ],
+      "skip": [
+        "cardonald",
+        "hillington-east",
+        "hillington-west"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "IC",
+      "stops": [
         "paisley-gilmour-street",
         "paisley-st-james",
+        "bend-730-740",
         "bishopton",
         "langbank",
         "woodhall",
@@ -1935,12 +2450,22 @@
       "status": "open"
     },
     {
+      "line": "IC",
+      "stops": [
+        "port-glasgow",
+        "whinhill",
+        "drumfrochar",
+        "bend-360-860",
+        "branchton",
+        "inverkip",
+        "wemyss-bay"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
       "line": "AC",
       "stops": [
-        "central-high-level",
-        "cardonald",
-        "hillington-east",
-        "hillington-west",
         "paisley-gilmour-street",
         "johnstone",
         "milliken-park",
@@ -1950,34 +2475,8 @@
         "dalry",
         "kilwinning"
       ],
-      "skip": [
-        "cardonald",
-        "hillington-east",
-        "hillington-west"
-      ],
-      "status": "open"
-    },
-    {
-      "line": "IC",
-      "stops": [
-        "port-glasgow",
-        "whinhill",
-        "drumfrochar",
-        "branchton",
-        "inverkip",
-        "wemyss-bay"
-      ],
       "skip": [],
       "status": "open"
-    },
-    {
-      "line": "CM",
-      "stops": [
-        "paisley-gilmour-street",
-        "glasgow-airport"
-      ],
-      "skip": [],
-      "status": "proposal"
     },
     {
       "line": "AC",
@@ -2022,9 +2521,11 @@
     {
       "line": "PC",
       "stops": [
-        "central-high-level",
+        "central-hl",
+        "bend-1080-870",
         "dumbreck",
         "corkerhill",
+        "bend-1080-1050",
         "mosspark",
         "crookston",
         "hawkhead",
@@ -2036,8 +2537,28 @@
     {
       "line": "EK",
       "stops": [
-        "central-high-level",
+        "central-hl",
+        "bend-1560-1000",
         "crossmyloof",
+        "pollokshaws-west"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "SW",
+      "stops": [
+        "central-hl",
+        "bend-1560-1000",
+        "crossmyloof",
+        "pollokshaws-west"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "EK",
+      "stops": [
         "pollokshaws-west",
         "thornliebank",
         "giffnock",
@@ -2053,8 +2574,6 @@
     {
       "line": "SW",
       "stops": [
-        "central-high-level",
-        "crossmyloof",
         "pollokshaws-west",
         "kennishead",
         "priesthill-darnley",
@@ -2073,6 +2592,7 @@
       "line": "SW",
       "stops": [
         "kilmarnock",
+        "bend-570-1520",
         "troon"
       ],
       "skip": [],
@@ -2081,18 +2601,23 @@
     {
       "line": "CA",
       "stops": [
-        "central-high-level",
+        "central-hl",
+        "bend-1700-870",
         "pollokshields-east",
+        "bend-1800-970",
         "queens-park",
         "crosshill",
         "mount-florida",
+        "bend-1800-1290",
         "cathcart",
         "langside",
+        "bend-1560-1290",
         "pollokshaws-east",
         "shawlands",
         "maxwell-park",
         "pollokshields-west",
-        "central-high-level"
+        "bend-1560-1000",
+        "central-hl"
       ],
       "skip": [],
       "status": "open"
@@ -2113,7 +2638,7 @@
     {
       "line": "CA",
       "stops": [
-        "mount-florida",
+        "cathcart",
         "muirend",
         "williamwood",
         "whitecraigs",
@@ -2125,34 +2650,67 @@
       "status": "open"
     },
     {
-      "line": "CA",
+      "line": "XA",
       "stops": [
-        "langside",
-        "muirend"
+        "glenburn",
+        "royal-alexandra-hospital",
+        "paisley-gilmour-street",
+        "glasgow-airport",
+        "gaia",
+        "renfrew-riverside",
+        "yoker",
+        "old-drumchapel",
+        "drumchapel"
       ],
       "skip": [],
-      "status": "open"
+      "status": "proposal"
+    },
+    {
+      "line": "XR",
+      "stops": [
+        "park-mains",
+        "renfrew-riverside",
+        "braehead",
+        "qeuh",
+        "plantation",
+        "bend-1470-710",
+        "central-ll"
+      ],
+      "skip": [],
+      "status": "proposal"
+    },
+    {
+      "line": "XN",
+      "stops": [
+        "kirkintilloch-north",
+        "kirkintilloch",
+        "stobhill-hospital",
+        "barmulloch-north",
+        "barmulloch-south"
+      ],
+      "skip": [],
+      "status": "proposal"
     }
   ],
   "links": [
     [
-      "partick-rail",
-      "partick-subway",
+      "central-hl",
+      "central-ll",
       "internal"
     ],
     [
-      "central-high-level",
-      "central-low-level",
+      "queen-street-hl",
+      "queen-street-ll",
       "internal"
     ],
     [
-      "queen-street-high-level",
-      "queen-street-low-level",
-      "internal"
-    ],
-    [
-      "queen-street-low-level",
+      "queen-street-ll",
       "buchanan-street",
+      "walk"
+    ],
+    [
+      "qeuh",
+      "govan",
       "walk"
     ]
   ],
@@ -2186,8 +2744,12 @@
       "https://www.scotrail.co.uk/about-scotrail/news/scotrails-december-timetable-improves-connections-across-scotland"
     ],
     [
-      "Clyde Metro: emerging findings, City Region Cabinet, 17 Nov 2026, section 3.13",
+      "Clyde Metro · emerging findings, City Region Cabinet, 17 Nov 2026, section 3.13",
       "https://onlineservices.glasgow.gov.uk/councillorsandcommittees/viewSelectedDocument.asp?c=P62AFQDNUT81NTZL0G"
+    ],
+    [
+      "Clyde Metro stakeholder engagement (SPT, 2025), Option C schematic",
+      "https://www.spt.co.uk/media/u52hrta3/clydemetro_stakeholderengagement.pdf"
     ],
     [
       "Design reference: February 2000 pocket map",
@@ -2197,11 +2759,11 @@
   "notes": [
     "Scope: principal suburban corridors and local termini, not a timetable. Colours are editorial families; branch-to-branch through running is not implied. Not every regional train, call or variant is shown.",
     "Balgray is open. From 13 December 2026 the 08:08 Neilston to Glasgow Central is scheduled to call there too; this is a change to one train, not a new branch.",
-    "Broken line beyond Carluke: only selected Glasgow-Edinburgh trains run via Carstairs. Do not confuse this with the separate Edinburgh route via Shotts. Consult the May 2026 Shotts / Carstairs timetable.",
-    "Broken line from Kilmarnock to Troon: the May 2026 coastal timetable specifies no Sunday service from Kilmarnock on this route. Trains can continue along the coast; the broken segment is not a proposed railway.",
-    "From 13 December the 07:45 Edinburgh to Glasgow and 17:45 Glasgow to Edinburgh via Falkirk High are scheduled to call at Lenzie instead of two Alloa services. This changes stopping patterns, not the route geometry.",
-    "Clyde Metro: Paisley Gilmour Street to Glasgow Airport is a connection examined in the Case for Investment. The dotted line represents endpoints only, not a selected alignment, intermediate stops, funding or an opening date.",
-    "HL / LL = high / low level. Linked rings identify separate station groups, not measured walking distances. Shared ticks denote depicted calls by the adjacent route families, not a guarantee of platform assignment.",
-    "Arrows show selected onward destinations. Long-distance trains and short-term disruption are outside scope. Use operator timetables for travel."
+    "Broken line beyond Carluke: only selected Glasgow-Edinburgh trains run via Carstairs. Consult the May 2026 Shotts / Carstairs timetable.",
+    "Broken line from Kilmarnock to Troon: the May 2026 coastal timetable specifies no Sunday service from Kilmarnock on this route. The broken segment is not a proposed railway.",
+    "Clyde Metro (hollow lines): corridors and place names follow SPT Option C, which SPT describes as the STPR2 indicative network (Clyde Metro stakeholder engagement, Jan-Feb 2025, fig. 9). SPT states that routes and stops were not established at that stage. Hollow ticks are places to connect, not designed stations.",
+    "The 17 November 2026 Cabinet paper confirms only that every network option includes a fixed LRT link between Paisley Gilmour Street and Glasgow Airport. Glenburn, Royal Alexandra Hospital, GAIA, Renfrew Riverside, Yoker and Drumchapel on that corridor are Option C places, not an approved alignment.",
+    "Riverside corridor beyond QEUH and the north-east corridor south of Barmulloch are drawn only as far as the option map makes clear; city-centre alignments are not defined.",
+    "HL / LL = high / low level. Linked rings identify separate station groups, not measured walking distances. Arrows show selected onward destinations. Long-distance trains and short-term disruption are outside scope. Use operator timetables for travel."
   ]
 }
