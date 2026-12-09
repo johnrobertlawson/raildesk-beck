@@ -850,7 +850,8 @@
       "name": "Cardonald",
       "kind": "auto",
       "x": 1398,
-      "y": 755
+      "y": 755,
+      "label": "N"
     },
     "hillington-east": {
       "id": "hillington-east",
@@ -871,7 +872,8 @@
       "name": "Paisley Gilmour Street",
       "kind": "ring",
       "x": 880,
-      "y": 755
+      "y": 755,
+      "label": "SE"
     },
     "paisley-st-james": {
       "id": "paisley-st-james",
@@ -1158,49 +1160,56 @@
       "name": "Dumbreck",
       "kind": "auto",
       "x": 1460,
-      "y": 815
+      "y": 840,
+      "label": "N"
     },
     "corkerhill": {
       "id": "corkerhill",
       "name": "Corkerhill",
       "kind": "auto",
-      "x": 1352,
-      "y": 815
+      "x": 1360,
+      "y": 840,
+      "label": "S"
     },
     "mosspark": {
       "id": "mosspark",
       "name": "Mosspark",
       "kind": "auto",
-      "x": 1244,
-      "y": 815
+      "x": 1250,
+      "y": 840,
+      "label": "S"
     },
     "crookston": {
       "id": "crookston",
       "name": "Crookston",
       "kind": "auto",
-      "x": 1136,
-      "y": 815
+      "x": 1140,
+      "y": 840,
+      "label": "S"
     },
     "hawkhead": {
       "id": "hawkhead",
       "name": "Hawkhead",
       "kind": "auto",
-      "x": 1028,
-      "y": 815
+      "x": 1030,
+      "y": 840,
+      "label": "S"
     },
     "paisley-canal": {
       "id": "paisley-canal",
       "name": "Paisley Canal",
       "kind": "auto",
       "x": 920,
-      "y": 815
+      "y": 840,
+      "label": "S"
     },
     "crossmyloof": {
       "id": "crossmyloof",
       "name": "Crossmyloof",
       "kind": "auto",
       "x": 1450,
-      "y": 875
+      "y": 875,
+      "label": "SE"
     },
     "pollokshaws-west": {
       "id": "pollokshaws-west",

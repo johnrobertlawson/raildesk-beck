@@ -96,6 +96,10 @@ update('Bridge Street',x=1460,y=650);update('West Street',x=1390,y=650);update('
 update('Langside',x=1685,y=1080);update('Pollokshaws East',x=1615,y=1080);update('Shawlands',x=1550,y=1015);update('Maxwell Park',x=1530,y=955)
 update('Muirend',x=1825,y=1130)
 update('Carluke',kind='ring')
+update('Paisley Gilmour Street',label='SE');update('Cardonald',label='N')
+update('Corkerhill',x=1360,y=840,label='S');update('Mosspark',x=1250,y=840,label='S')
+update('Crookston',x=1140,y=840,label='S');update('Hawkhead',x=1030,y=840,label='S');update('Paisley Canal',x=920,y=840,label='S')
+update('Dumbreck',x=1460,y=840,label='N');update('Crossmyloof',label='SE')
 links=[[sid(a),sid(b),t] for a,b,t in [('Partick rail','Partick Subway','internal'),('Central high level','Central low level','internal'),('Queen Street high level','Queen Street low level','internal'),('Queen Street low level','Buchanan Street','walk')]]
 notes=[
  'Scope: principal suburban corridors and local termini, not a timetable. Colours are editorial families; branch-to-branch through running is not implied. Not every regional train, call or variant is shown.',
