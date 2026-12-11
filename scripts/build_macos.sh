@@ -12,8 +12,9 @@ DMG_STAGING="$BUILD_DIR/dmg-staging"
 DMG_PATH="$DIST_DIR/$APP_NAME.dmg"
 REF_PDF="$ROOT/reference/strathclyde.pdf"
 
-echo "==> [1/6] Compiling Strathclyde starter & running test suites…"
+echo "==> [1/6] Compiling starters & running test suites…"
 python3 build_starter.py
+python3 build_tyne_wear_tees.py
 python3 -m unittest test_railmap.py
 if command -v node >/dev/null 2>&1; then
   node test_web.js
@@ -68,8 +69,9 @@ hdiutil create \
   "$DMG_PATH" >/dev/null
 echo "    Built DMG:    $DMG_PATH"
 
-echo "==> [6/6] Rendering Strathclyde single-sheet A3 reference PDF…"
+echo "==> [6/6] Rendering single-sheet A3 reference PDFs…"
 mkdir -p "$(dirname "$REF_PDF")"
 python3 "$ROOT/railmap.py" render "$ROOT/web/strathclyde.json" "$REF_PDF"
-echo "    Reference PDF: $REF_PDF"
+python3 "$ROOT/railmap.py" render "$ROOT/web/tyne-wear-tees.json" "$ROOT/reference/tyne-wear-tees.pdf"
+echo "    Reference PDFs: $REF_PDF, $ROOT/reference/tyne-wear-tees.pdf"
 echo "==> Build complete!"

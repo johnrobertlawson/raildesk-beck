@@ -319,6 +319,10 @@ async function loadPreset(id) {
     const resp = await fetch('strathclyde.json');
     if (!resp.ok) throw new Error('Could not load strathclyde.json');
     proj = await resp.json();
+  } else if (id === 'tyne-wear-tees') {
+    const resp = await fetch('tyne-wear-tees.json');
+    if (!resp.ok) throw new Error('Could not load tyne-wear-tees.json');
+    proj = await resp.json();
   } else if (id === 'junction') {
     proj = makeJunctionStudy();
   } else {
@@ -328,7 +332,15 @@ async function loadPreset(id) {
   if (P) checkpoint();
   P = validateProject(proj);
   highlightLine = null;
-  selected = id === 'strathclyde' && P.stations['partick'] ? 'partick' : null;
+  selected =
+    id === 'strathclyde' && P.stations['partick']
+      ? 'partick'
+      : id === 'tyne-wear-tees' && P.stations['newcastle']
+      ? 'newcastle'
+      : null;
+  if ($('preset') && [...$('preset').options].some(o => o.value === id)) {
+    $('preset').value = id;
+  }
   zoom = 1;
   $('proposed').checked = true;
   $('waterToggle').checked = true;
@@ -1002,6 +1014,7 @@ window.railAPI = {
   menuAction(cmd) {
     if (cmd === 'new') loadPreset('blank');
     else if (cmd === 'strathclyde') loadPreset('strathclyde');
+    else if (cmd === 'tyne-wear-tees') loadPreset('tyne-wear-tees');
     else if (cmd === 'junction') loadPreset('junction');
     else if (cmd === 'open') $('open').click();
     else if (cmd === 'save') saveProjectJSON(false);

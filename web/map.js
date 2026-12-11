@@ -253,7 +253,7 @@ function makeMap(P, opts = true) {
   const txt = (x, y, text, size = f, bold = false, anchor = 'start', fill = '#13293d', extra = '') =>
     `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="${anchor}" font-family="${FONT_STACK}" font-size="${size.toFixed(2)}" font-weight="${bold ? '600' : '400'}" fill="${fill}"${extra}>${esc(text)}</text>`;
 
-  // Parallel bundle lane ordering (prevents twists across junctions)
+  // Parallel bundle lane ordering (prevents twists and unnecessary crossings across junctions)
   const lineKeys = Object.keys(L);
   const lineRank = lid => {
     const idx = lineKeys.indexOf(lid);
@@ -262,10 +262,73 @@ function makeMap(P, opts = true) {
   const stationEdges = new Map();
   for (const e of edges.values()) {
     e.ps = octilinearSeg(pos(e.a), pos(e.b));
+    e.shift = 0;
     e.order = Object.keys(e.lines).sort((x, y) => lineRank(x) - lineRank(y));
     for (const id of [e.a, e.b]) {
       if (!stationEdges.has(id)) stationEdges.set(id, []);
       stationEdges.get(id).push(e);
+    }
+  }
+
+  // Score each line's lateral preference relative to edge normal based on how it enters/exits
+  // non-collinear branches within a few hops of the bundle endpoints.
+  const lateralPref = (e, lid) => {
+    if (e.ps.length < 2) return 0;
+    const u0 = unitVec(e.ps[0], e.ps[1]);
+    const n0 = [-u0[1], u0[0]];
+    const u1 = unitVec(e.ps.at(-2), e.ps.at(-1));
+    const n1 = [-u1[1], u1[0]];
+    const pa = pos(e.a);
+    const pb = pos(e.b);
+    let score = 0;
+    let count = 0;
+
+    for (const r of activeRoutes) {
+      if (r.line !== lid) continue;
+      for (let i = 1; i < r.stops.length; i++) {
+        const s0 = r.stops[i - 1];
+        const s1 = r.stops[i];
+        const forward = s0 === e.a && s1 === e.b;
+        const backward = s0 === e.b && s1 === e.a;
+        if (!forward && !backward) continue;
+
+        const [nStart, pStart, nEnd, pEnd] = forward ? [n0, pa, n1, pb] : [n1, pb, n0, pa];
+        for (let step = 1; step <= 4; step++) {
+          const idx = i - 1 - step;
+          if (idx < 0) break;
+          const q = pos(r.stops[idx]);
+          const dx = q[0] - pStart[0];
+          const dy = q[1] - pStart[1];
+          const len = Math.hypot(dx, dy);
+          if (len > 0.5) {
+            score += ((dx * nStart[0] + dy * nStart[1]) / len) / step;
+            count++;
+          }
+        }
+        for (let step = 1; step <= 4; step++) {
+          const idx = i + step;
+          if (idx >= r.stops.length) break;
+          const q = pos(r.stops[idx]);
+          const dx = q[0] - pEnd[0];
+          const dy = q[1] - pEnd[1];
+          const len = Math.hypot(dx, dy);
+          if (len > 0.5) {
+            score += ((dx * nEnd[0] + dy * nEnd[1]) / len) / step;
+            count++;
+          }
+        }
+      }
+    }
+    return count ? score / count : 0;
+  };
+
+  for (const e of edges.values()) {
+    if (e.order.length > 1) {
+      const prefs = new Map(e.order.map(lid => [lid, lateralPref(e, lid)]));
+      e.order.sort((a, b) => {
+        const diff = prefs.get(a) - prefs.get(b);
+        return Math.abs(diff) > 1e-4 ? diff : lineRank(a) - lineRank(b);
+      });
     }
   }
 
@@ -279,7 +342,7 @@ function makeMap(P, opts = true) {
   };
 
   const visitedEdges = new Set();
-  const bfsSeeds = [...edges.values()].filter(e => e.ps.length > 1).sort((a, b) => b.order.length - a.order.length);
+  const bfsSeeds = [...edges.values()].filter(e => e.ps.length > 1 && e.order.length > 1).sort((a, b) => b.order.length - a.order.length);
   for (const start of bfsSeeds) {
     if (visitedEdges.has(start)) continue;
     visitedEdges.add(start);
@@ -290,24 +353,127 @@ function makeMap(P, opts = true) {
         for (const fEdge of stationEdges.get(id) || []) {
           if (visitedEdges.has(fEdge) || fEdge.ps.length < 2) continue;
           const shared = fEdge.order.filter(l => e.lines[l]);
-          if (shared.length > 1) {
-            const le = lateral(e, id);
-            const lf = lateral(fEdge, id);
-            let vote = 0;
-            for (let i = 0; i < shared.length; i++) {
-              for (let j = i + 1; j < shared.length; j++) {
-                const A = shared[i];
-                const B = shared[j];
-                vote += Math.sign(-(le(A) - le(B))) * Math.sign(lf(A) - lf(B));
-              }
+          if (shared.length <= 1) continue;
+
+          const le = lateral(e, id);
+          const lf = lateral(fEdge, id);
+          let vote = 0;
+          for (let i = 0; i < shared.length; i++) {
+            for (let j = i + 1; j < shared.length; j++) {
+              const A = shared[i];
+              const B = shared[j];
+              vote += Math.sign(-(le(A) - le(B))) * Math.sign(lf(A) - lf(B));
             }
-            if (vote < 0) fEdge.order.reverse();
           }
+          if (vote < 0) fEdge.order.reverse();
+
+          // Enforce exact relative ordering of all shared lines across the junction
+          // (prevents 2-element middle/outer swaps that reverse() alone cannot repair)
+          const outF = id === fEdge.a ? unitVec(fEdge.ps[0], fEdge.ps[1]) : unitVec(fEdge.ps.at(-1), fEdge.ps.at(-2));
+          let nF = unitVec(fEdge.ps[0], fEdge.ps[1]);
+          nF = [-nF[1], nF[0]];
+          const rF = [-outF[1], outF[0]];
+          const sgnF = nF[0] * rF[0] + nF[1] * rF[1] >= 0 ? 1 : -1;
+
+          const slots = [];
+          fEdge.order.forEach((l, idx) => {
+            if (e.lines[l]) slots.push(idx);
+          });
+          const desiredShared = shared.slice().sort((a, b) => (-le(a) - -le(b)) * sgnF);
+          slots.forEach((slotIdx, i) => {
+            fEdge.order[slotIdx] = desiredShared[i];
+          });
+
           visitedEdges.add(fEdge);
           queue.push(fEdge);
         }
       }
     }
+  }
+
+  // Straight-line lane alignment: shift wider bundles where a straight trunk continues collinearly
+  // so through-running lines never jog sideways when branches join or leave.
+  const routesPassStraight = new Set();
+  for (const r of activeRoutes) {
+    for (let i = 1; i + 1 < r.stops.length; i++) {
+      const a = r.stops[i - 1];
+      const v = r.stops[i];
+      const b = r.stops[i + 1];
+      if (a === v || v === b) continue;
+      const d1 = unitVec(pos(a), pos(v));
+      const d2 = unitVec(pos(v), pos(b));
+      if (d1[0] * d2[0] + d1[1] * d2[1] > 0.99) {
+        const e1 = a < v || (S[a].x === S[v].x && S[a].y < S[v].y) ? [a, v] : [v, a];
+        const e2 = v < b || (S[v].x === S[b].x && S[v].y < S[b].y) ? [v, b] : [b, v];
+        const k1 = JSON.stringify(S[a].x > S[v].x || (S[a].x === S[v].x && S[a].y > S[v].y) ? [v, a] : [a, v]);
+        const k2 = JSON.stringify(S[v].x > S[b].x || (S[v].x === S[b].x && S[v].y > S[b].y) ? [b, v] : [v, b]);
+        routesPassStraight.add(`${r.line}|${k1}|${k2}`);
+        routesPassStraight.add(`${r.line}|${k2}|${k1}`);
+      }
+    }
+  }
+
+  const edgeKeyMap = new Map();
+  for (const [k, e] of edges.entries()) edgeKeyMap.set(e, k);
+  const rawOff = (e, lid) => (e.order.indexOf(lid) - (e.order.length - 1) / 2) * gap;
+  const edgeNormal = e => {
+    const u = unitVec(e.ps[0], e.ps[1]);
+    return [-u[1], u[0]];
+  };
+
+  const multiEdges = [...edges.values()].filter(e => e.ps.length === 2 && e.order.length >= 2);
+  multiEdges.sort((a, b) => a.order.length - b.order.length);
+  const maxPasses = Math.max(8, multiEdges.length + 2);
+  for (let pass = 0; pass < maxPasses; pass++) {
+    let changed = false;
+    for (const e of multiEdges) {
+      const ke = edgeKeyMap.get(e);
+      const ne = edgeNormal(e);
+      const maxShift = ((e.order.length - 1) * 0.5) * gap;
+      const candidates = [];
+      for (const id of [e.a, e.b]) {
+        const ueIn = id === e.b ? unitVec(e.ps[0], e.ps[1]) : unitVec(e.ps[1], e.ps[0]);
+        for (const f of stationEdges.get(id) || []) {
+          if (f === e || f.ps.length !== 2) continue;
+          const ufOut = id === f.a ? unitVec(f.ps[0], f.ps[1]) : unitVec(f.ps[1], f.ps[0]);
+          if (ueIn[0] * ufOut[0] + ueIn[1] * ufOut[1] <= 0.99) continue;
+          const kf = edgeKeyMap.get(f);
+          const nf = edgeNormal(f);
+          const align = Math.round(ne[0] * nf[0] + ne[1] * nf[1]);
+          if (!align) continue;
+          for (const lid of e.order) {
+            if (!f.lines[lid]) continue;
+            if (!routesPassStraight.has(`${lid}|${ke}|${kf}`)) continue;
+            const desired = align * (f.shift + rawOff(f, lid)) - rawOff(e, lid);
+            if (Math.abs(desired) <= maxShift + 0.1) {
+              // Strongly prefer aligning to narrower anchor trunks (e.g. k=1 at shift=0)
+              const weight = f.order.length < e.order.length ? 10 : f.shift !== 0 ? 3 : 0.2;
+              candidates.push({ desired, weight });
+            }
+          }
+        }
+      }
+      if (candidates.length) {
+        const buckets = new Map();
+        for (const { desired, weight } of candidates) {
+          const key = desired.toFixed(2);
+          buckets.set(key, (buckets.get(key) || 0) + weight);
+        }
+        let bestShift = e.shift;
+        let bestScore = -1;
+        for (const [k, wSum] of buckets.entries()) {
+          if (wSum > bestScore) {
+            bestScore = wSum;
+            bestShift = Number(k);
+          }
+        }
+        if (Math.abs(bestShift - e.shift) > 0.05) {
+          e.shift = bestShift;
+          changed = true;
+        }
+      }
+    }
+    if (!changed) break;
   }
 
   const offsetPts = (e, lid) => {
@@ -316,7 +482,7 @@ function makeMap(P, opts = true) {
       const u = unitVec(ps[i], v);
       return [-u[1], u[0]];
     });
-    const off = (e.order.indexOf(lid) - (e.order.length - 1) / 2) * gap;
+    const off = (e.shift || 0) + (e.order.indexOf(lid) - (e.order.length - 1) / 2) * gap;
     const pts = ps.map((v, i) => {
       const n = normals[Math.max(0, i - 1)];
       const m = normals[Math.min(i, normals.length - 1)];
@@ -389,15 +555,22 @@ function makeMap(P, opts = true) {
     const p = chain.at(-1);
     const q = pts[0];
     if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.3) return chain.concat(pts.slice(1));
-    const d1 = unitVec(chain.at(-2), p);
-    const d2 = unitVec(q, pts[1]);
+    const prevPt = chain.at(-2);
+    const nextPt = pts[1];
+    const len1 = Math.hypot(p[0] - prevPt[0], p[1] - prevPt[1]);
+    const len2 = Math.hypot(nextPt[0] - q[0], nextPt[1] - q[1]);
+    const d1 = unitVec(prevPt, p);
+    const d2 = unitVec(q, nextPt);
     const cross = d1[0] * d2[1] - d1[1] * d2[0];
     if (Math.abs(cross) > 0.05) {
       const t = ((q[0] - p[0]) * d2[1] - (q[1] - p[1]) * d2[0]) / cross;
       const x = [p[0] + d1[0] * t, p[1] + d1[1] * t];
-      if (Math.abs(t) < 42 * scale) return chain.slice(0, -1).concat([x], pts.slice(1));
+      const s = (x[0] - q[0]) * d2[0] + (x[1] - q[1]) * d2[1];
+      if (Math.abs(t) < 42 * scale && t > -len1 * 0.85 && s < len2 * 0.85) {
+        return chain.slice(0, -1).concat([x], pts.slice(1));
+      }
     }
-    const j = Math.hypot(q[0] - p[0], q[1] - p[1]) / 2;
+    const j = Math.min(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2, len1 * 0.45, len2 * 0.45);
     return chain.slice(0, -1).concat(
       [
         [p[0] - d1[0] * j, p[1] - d1[1] * j],
@@ -412,12 +585,14 @@ function makeMap(P, opts = true) {
 
   const statusOrder = { proposal: 0, limited: 1, open: 2 };
   const routeParts = [];
+  const cornerPts = new Map();
   const sortedRoutes = activeRoutes
     .slice()
     .sort((a, b) => statusOrder[a.status || 'open'] - statusOrder[b.status || 'open']);
 
   for (const r of sortedRoutes) {
     let chain = [];
+    let chainStops = [];
     const c = lineColor(r.line);
     const st = r.status || 'open';
     const dimmed = options.highlightLine && options.highlightLine !== r.line;
@@ -427,8 +602,59 @@ function makeMap(P, opts = true) {
       if (chain.length >= 2) {
         const d = roundedPath(chain, cornerRadius, false);
         routeParts.push(drawStatusTrack(d, c, w, st, opAttr));
+
+        // Record exact Bezier midpoint and perpendicular normal for any station sitting on a rounded corner
+        const pts = chain.filter((v, i) => !i || Math.hypot(v[0] - chain[i - 1][0], v[1] - chain[i - 1][1]) > 0.2);
+        if (pts.length >= 3 && chainStops.length) {
+          const corners = [pts[0]];
+          for (let i = 1; i < pts.length - 1; i++) {
+            const u = unitVec(corners.at(-1), pts[i]);
+            const v = unitVec(pts[i], pts[i + 1]);
+            if (Math.abs(u[0] * v[1] - u[1] * v[0]) < 0.01 && u[0] * v[0] + u[1] * v[1] > 0) continue;
+            corners.push(pts[i]);
+          }
+          corners.push(pts.at(-1));
+
+          const uniqStops = [...new Set(chainStops)].filter(sid => S[sid] && S[sid].kind !== 'via');
+          for (let k = 1; k < corners.length - 1; k++) {
+            const A = corners[k - 1];
+            const B = corners[k];
+            const C = corners[k + 1];
+            const rFillet = Math.min(
+              cornerRadius,
+              Math.hypot(B[0] - A[0], B[1] - A[1]) / 2,
+              Math.hypot(C[0] - B[0], C[1] - B[1]) / 2
+            );
+            const u = unitVec(A, B);
+            const v = unitVec(B, C);
+            const pIn = [B[0] - u[0] * rFillet, B[1] - u[1] * rFillet];
+            const pOut = [B[0] + v[0] * rFillet, B[1] + v[1] * rFillet];
+            const M = [
+              0.25 * pIn[0] + 0.5 * B[0] + 0.25 * pOut[0],
+              0.25 * pIn[1] + 0.5 * B[1] + 0.25 * pOut[1],
+            ];
+            const T = unitVec(pIn, pOut);
+            const N = [-T[1], T[0]];
+
+            let bestSid = null;
+            let bestDist = 22 * scale;
+            for (const sid of uniqStops) {
+              const sp = pos(sid);
+              const dist = Math.hypot(sp[0] - B[0], sp[1] - B[1]);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestSid = sid;
+              }
+            }
+            if (bestSid) {
+              if (!cornerPts.has(bestSid)) cornerPts.set(bestSid, new Map());
+              cornerPts.get(bestSid).set(r.line, { M, N });
+            }
+          }
+        }
       }
       chain = [];
+      chainStops = [];
     };
 
     for (let i = 1; i < r.stops.length; i++) {
@@ -439,6 +665,8 @@ function makeMap(P, opts = true) {
         flush();
         continue;
       }
+      if (!chainStops.length) chainStops.push(a);
+      chainStops.push(b);
       let pts = offsetPts(e, r.line).pts;
       if (a !== e.a) pts = pts.slice().reverse();
       chain = joinChain(chain, pts);
@@ -515,19 +743,83 @@ function makeMap(P, opts = true) {
     let hitRadius = Math.max(10, R + 3 * scale);
 
     if (effKind === 'arrow' && ent.length) {
-      const dPt = ent[0].dir;
-      const ang = (Math.atan2(y - dPt[1], x - dPt[0]) * 180) / Math.PI;
-      markSvg = `<path d="M -13.5 -8.2 L 0.5 0 L -13.5 8.2" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${ang.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${lineColor(ent[0].l)}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-      occupiedZones.push([x - R - 3, y - R - 3, x + R + 3, y + R + 3]);
+      const seenArrows = new Set();
+      const arrows = [];
+      for (const e of ent) {
+        const key = `${e.l}:${e.v[0].toFixed(1)},${e.v[1].toFixed(1)}`;
+        if (!seenArrows.has(key)) {
+          seenArrows.add(key);
+          arrows.push(e);
+        }
+      }
+      const multi = arrows.length > 1;
+      const dStr = multi ? 'M -8.8 -3.4 L 0.5 0 L -8.8 3.4' : 'M -13.5 -8.2 L 0.5 0 L -13.5 8.2';
+      const sw = multi ? '2.9' : '4.2';
+      let minAx = Infinity;
+      let minAy = Infinity;
+      let maxAx = -Infinity;
+      let maxAy = -Infinity;
+      for (const e of arrows) {
+        const [ax, ay] = e.v;
+        const dPt = e.dir;
+        const ang = (Math.atan2(ay - dPt[1], ax - dPt[0]) * 180) / Math.PI;
+        markSvg += `<path d="${dStr}" transform="translate(${ax.toFixed(2)} ${ay.toFixed(2)}) rotate(${ang.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${lineColor(e.l)}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        if (ax < minAx) minAx = ax;
+        if (ay < minAy) minAy = ay;
+        if (ax > maxAx) maxAx = ax;
+        if (ay > maxAy) maxAy = ay;
+      }
+      occupiedZones.push([minAx - R - 3, minAy - R - 3, maxAx + R + 3, maxAy + R + 3]);
     } else if (effKind === 'ring') {
-      // Expand inner circle slightly if straddling a parallel 2- or 3-track bundle
-      const maxBundle = ent.length ? Math.min(3, ent[0].bundle) : 1;
-      const rInner = R * 0.72 + (maxBundle - 1) * gap * 0.36;
+      // Uniform standard O-interchange ring size across the whole map;
+      // parallel multi-track stations render as a standard-thickness stadium capsule spanning the bundle.
+      const rInner = R * 0.72;
       const rOuter = rInner + 2.75 * scale;
-      stadiumBlackSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
-      stadiumWhiteSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
-      hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
-      occupiedZones.push([x - rOuter - 2, y - rOuter - 2, x + rOuter + 2, y + rOuter + 2]);
+
+      if (linkedIds.has(id) || !ent.length || ent[0].bundle < 2) {
+        stadiumBlackSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
+        stadiumWhiteSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+        hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
+        occupiedZones.push([x - rOuter - 2, y - rOuter - 2, x + rOuter + 2, y + rOuter + 2]);
+      } else {
+        const ref = ent[0];
+        const cpMap = cornerPts.get(id);
+        const refCp = cpMap?.get(ref.l);
+        const axisN = refCp ? refCp.N : ref.n;
+        const origin = refCp ? refCp.M : [x, y];
+        const sameBundle = ent.filter(
+          e => Math.abs(e.n[0] * ref.n[0] + e.n[1] * ref.n[1]) > 0.99 || (cpMap && cpMap.has(e.l))
+        );
+        let minP = Infinity;
+        let maxP = -Infinity;
+        for (const e of sameBundle) {
+          const pt = cpMap?.get(e.l)?.M || e.v;
+          const proj = (pt[0] - origin[0]) * axisN[0] + (pt[1] - origin[1]) * axisN[1];
+          if (proj < minP) minP = proj;
+          if (proj > maxP) maxP = proj;
+        }
+        if (!Number.isFinite(minP)) {
+          minP = 0;
+          maxP = 0;
+        }
+        const pMin = [origin[0] + axisN[0] * minP, origin[1] + axisN[1] * minP];
+        const pMax = [origin[0] + axisN[0] * maxP, origin[1] + axisN[1] * maxP];
+        const span = Math.hypot(pMax[0] - pMin[0], pMax[1] - pMin[1]);
+        if (span < 0.3) {
+          stadiumBlackSvg.push(`<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
+          stadiumWhiteSvg.push(`<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+        } else {
+          stadiumBlackSvg.push(strokeLine(pMin, pMax, '#141920', rOuter * 2, 'stroke-linecap="round"'));
+          stadiumWhiteSvg.push(strokeLine(pMin, pMax, '#ffffff', rInner * 2, 'stroke-linecap="round"'));
+        }
+        hitRadius = Math.max(hitRadius, rOuter + span / 2 + 2 * scale);
+        occupiedZones.push([
+          Math.min(pMin[0], pMax[0]) - rOuter - 2,
+          Math.min(pMin[1], pMax[1]) - rOuter - 2,
+          Math.max(pMin[0], pMax[0]) + rOuter + 2,
+          Math.max(pMin[1], pMax[1]) + rOuter + 2,
+        ]);
+      }
     } else if (stationCalls.size && ent.length) {
       // Beck line-coloured ticks (squared flat butt ends, pointing toward the station name)
       const ref = ent[0];
@@ -535,7 +827,27 @@ function makeMap(P, opts = true) {
         e => e.bundle === ref.bundle && Math.abs(e.n[0] - ref.n[0]) < 0.001 && Math.abs(e.n[1] - ref.n[1]) < 0.001
       );
       const byLane = new Map(bundle.map(e => [e.off, e]));
-      const lanes = [...byLane.values()].sort((a, b) => a.off - b.off);
+      let lanes = [...byLane.values()].sort((a, b) => a.off - b.off);
+      let tickOrigin = [x, y];
+      let tickN = ref.n;
+
+      const cpMap = cornerPts.get(id);
+      const callingCorner = cpMap && lanes.find(l => stationCalls.has(l.l) && cpMap.has(l.l));
+      if (callingCorner) {
+        const refCp = cpMap.get(callingCorner.l);
+        tickOrigin = refCp.M;
+        tickN = refCp.N;
+        lanes = lanes
+          .map(lane => {
+            const cp = cpMap.get(lane.l);
+            const projOff = cp
+              ? (cp.M[0] - tickOrigin[0]) * tickN[0] + (cp.M[1] - tickOrigin[1]) * tickN[1]
+              : lane.off - callingCorner.off;
+            return { ...lane, off: projOff };
+          })
+          .sort((a, b) => a.off - b.off);
+      }
+
       const tickProtrusion = w * 0.5 + 4.8 * scale;
       const tickW = 3.7 * scale;
 
@@ -556,14 +868,14 @@ function makeMap(P, opts = true) {
           SE: [1, 1],
           SW: [-1, 1],
         }[s.label];
-        const towardNeg = lv && lv[0] * ref.n[0] + lv[1] * ref.n[1] < -0.01;
+        const towardNeg = lv && lv[0] * tickN[0] + lv[1] * tickN[1] < -0.01;
 
         if (lanes.length === 1 && !lv) {
           deferredTicks.set(id, {
             idx: symbolLayer.length,
-            x,
-            y,
-            n: ref.n,
+            x: tickOrigin[0],
+            y: tickOrigin[1],
+            n: tickN,
             off: lo,
             c: lineColor(lanes[0].l),
             protrusion: tickProtrusion,
@@ -591,12 +903,18 @@ function makeMap(P, opts = true) {
             hi += tickProtrusion;
           }
         }
-        const n = ref.n;
+        const n = tickN;
         const tickColor = i === j ? lineColor(lanes[i].l) : '#14293d';
-        markSvg += strokeLine([x + n[0] * lo, y + n[1] * lo], [x + n[0] * hi, y + n[1] * hi], tickColor, tickW, 'stroke-linecap="butt"');
+        markSvg += strokeLine(
+          [tickOrigin[0] + n[0] * lo, tickOrigin[1] + n[1] * lo],
+          [tickOrigin[0] + n[0] * hi, tickOrigin[1] + n[1] * hi],
+          tickColor,
+          tickW,
+          'stroke-linecap="butt"'
+        );
         i = j;
       }
-      occupiedZones.push([x - R - 2, y - R - 2, x + R + 2, y + R + 2]);
+      occupiedZones.push([tickOrigin[0] - R - 2, tickOrigin[1] - R - 2, tickOrigin[0] + R + 2, tickOrigin[1] + R + 2]);
     }
 
     if (markSvg) symbolLayer.push(markSvg);

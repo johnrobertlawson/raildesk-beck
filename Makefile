@@ -4,6 +4,7 @@ all: app
 
 starter:
 	python3 build_starter.py
+	python3 build_tyne_wear_tees.py
 
 test: starter
 	python3 -m unittest test_railmap.py
@@ -15,6 +16,7 @@ app:
 
 pdf: starter
 	python3 railmap.py render web/strathclyde.json reference/strathclyde.pdf
+	python3 railmap.py render web/tyne-wear-tees.json reference/tyne-wear-tees.pdf
 
 clean:
 	rm -rf build dist

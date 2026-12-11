@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "title": "Tyne-Wear-Tees Rail",
+  "subtitle": "Regional rail, Tyne & Wear Metro & indicative corridors  ·  Beck schematic edition",
+  "water": [
+    {
+      "id": "river-tyne",
+      "name": "River Tyne",
+      "kind": "river",
+      "width": 16,
+      "radius": 38,
+      "points": [
+        [
+          350,
+          668
+        ],
+        [
+          1240,
+          668
+        ],
+        [
+          1280,
+          668
+        ],
+        [
+          1960,
+          668
+        ],
+        [
+          2020,
+          608
+        ]
+      ],
+      "label": {
+        "text": "River Tyne",
+        "x": 860,
+        "y": 668,
+        "angle": 0,
+        "size": 12.5
+      }
+    },
+    {
+      "id": "river-wear",
+      "name": "River Wear",
+      "kind": "river",
+      "width": 13,
+      "radius": 35,
+      "points": [
+        [
+          1190,
+          930
+        ],
+        [
+          1250,
+          990
+        ],
+        [
+          1390,
+          990
+        ],
+        [
+          1468,
+          912
+        ],
+        [
+          1980,
+          912
+        ]
+      ],
+      "label": {
+        "text": "River Wear",
+        "x": 1690,
+        "y": 912,
+        "angle": 0,
+        "size": 11.5
+      }
+    },
+    {
+      "id": "river-tees",
+      "name": "River Tees",
+      "kind": "river",
+      "width": 14,
+      "radius": 38,
+      "points": [
+        [
+          1180,
+          1365
+        ],
+        [
+          1535,
+          1365
+        ],
+        [
+          1632,
+          1268
+        ],
+        [
+          1960,
+          1268
+        ],
+        [
+          2010,
+          1218
+        ]
+      ],
+      "label": {
+        "text": "River Tees",
+        "x": 1445,
+        "y": 1365,
+        "angle": 0,
+        "size": 12
+      }
+    }
+  ],
+  "sources": [
+    [
+      "Tyne and Wear Metro network & stations",
+      "https://www.nexus.org.uk/metro"
+    ],
+    [
+      "Northumberland Line stations & timetable",
+      "https://www.northumberlandline.uk/"
+    ],
+    [
+      "Northern Rail North East & Tees Valley routes",
+      "https://www.northernrailway.co.uk/travel/timetables"
+    ],
+    [
+      "East Coast Main Line regional stations",
+      "https://www.lner.co.uk/the-east-coast-experience/our-route/"
+    ],
+    [
+      "Grand Central Sunderland–London route",
+      "https://www.grandcentralrail.com/"
+    ],
+    [
+      "Esk Valley Railway (Middlesbrough–Whitby & Sunday through trains)",
+      "https://www.eskvalleyrailway.co.uk/"
+    ],
+    [
+      "Stillington Branch (ECML Ferryhill–Norton/Stockton diversions)",
+      "https://www.railfuture.org.uk/"
+    ],
+    [
+      "Washington Metro Loop & Leamside Line proposals",
+      "https://www.northeast-ca.gov.uk/"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": [
+    "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central, and Tees/Esk Valley corridors, with negotiable limits (Berwick/Edinburgh, Carlisle, York/London, Saltburn, and Whitby).",
+    "Junction conventions: T-like junctions sweep at 45° in the primary direction of travel (Benton North Jct, Darlington, Pelaw, South Gosforth, Middlesbrough); two-way triangles form wye junctions in Teesside (Stockton–Eaglescliffe–Thornaby) and at Northallerton (with rare/diversionary chords piped).",
+    "Nunthorpe O–O semi-terminus: regular hourly Durham Coast services terminate at the main ring while lower-frequency piped/dashed Esk Valley services (including Whitby–Newcastle Sunday trains) pass through the linked port.",
+    "Limited & diversionary services: piped (chequered) tracks mark Chathill locals north of Morpeth, occasional Carlisle–Durham Coast through trains west of Hexham, Esk Valley through & Sunday Whitby–Newcastle trains, Sunday Hartlepool–Darlington services via Stockton, the Stillington ECML diversionary branch (merging onto the ECML south of Durham without a stop), and rare wye chords.",
+    "Proposed corridors: hollow strokes show the Washington Metro Loop (Pelaw–Washington–South Hylton) and wider Leamside Line heavy-rail corridor."
+  ]
+}

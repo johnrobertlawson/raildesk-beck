@@ -535,7 +535,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
     // MARK: Native Menu Bar
 
     private func sendMenuAction(_ cmd: String) {
-        if cmd == "new" || cmd == "strathclyde" || cmd == "junction" {
+        if cmd == "new" || cmd == "strathclyde" || cmd == "tyne-wear-tees" || cmd == "junction" {
             currentFileURL = nil
         }
         webView.evaluateJavaScript("window.railAPI && window.railAPI.menuAction('\(cmd)');")
@@ -574,6 +574,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
         fileMenu.addItem(makeItem("Open Project JSON…", cmd: "open", key: "o"))
         fileMenu.addItem(.separator())
         fileMenu.addItem(makeItem("Load Strathclyde Rail Starter", cmd: "strathclyde"))
+        fileMenu.addItem(makeItem("Load Tyne-Wear-Tees Rail & Metro", cmd: "tyne-wear-tees"))
         fileMenu.addItem(makeItem("Load Exchange Junction Study", cmd: "junction"))
         fileMenu.addItem(.separator())
         fileMenu.addItem(makeItem("Save Project", cmd: "save", key: "s"))

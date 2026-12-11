@@ -15,6 +15,27 @@ class ProjectTests(unittest.TestCase):
             rebuilt = build(tmp)
         self.assertEqual(project, rebuilt)
 
+    def test_roundtrip_tyne_wear_tees(self):
+        project = load(ROOT / "web/tyne-wear-tees.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            unpack(project, tmp)
+            rebuilt = build(tmp)
+        self.assertEqual(project, rebuilt)
+
+    def test_examples_strictly_octilinear(self):
+        for rel in ("web/strathclyde.json", "web/tyne-wear-tees.json"):
+            project = load(ROOT / rel)
+            stations = project["stations"]
+            for route in project["routes"]:
+                stops = route["stops"]
+                for a_id, b_id in zip(stops, stops[1:]):
+                    a, b = stations[a_id], stations[b_id]
+                    dx, dy = abs(b["x"] - a["x"]), abs(b["y"] - a["y"])
+                    self.assertTrue(
+                        dx == 0 or dy == 0 or dx == dy,
+                        f"{rel} {route['line']} {a_id}->{b_id} not octilinear: dx={dx}, dy={dy}",
+                    )
+
     def test_geography_branch_ports_badges_and_limited(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

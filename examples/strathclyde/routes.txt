@@ -1,6 +1,5 @@
 NC | North Clyde | #1665ab | open : helensburgh-central > craigendoran > bend-340-380 > cardross > dalreoch
-NC | North Clyde | #1665ab | open : balloch > alexandria > renton > dalreoch
-NC | North Clyde | #1665ab | open : dalreoch > dumbarton-central > dumbarton-east > bowling > kilpatrick > dalmuir
+NC | North Clyde | #1665ab | open : balloch > alexandria > renton > dalreoch > dumbarton-central > dumbarton-east > bowling > kilpatrick > dalmuir
 NC | North Clyde | #1665ab | open : dalmuir > singer > drumry > drumchapel > westerton > anniesland > hyndland > partick
 NC | North Clyde | #1665ab | open : dalmuir > clydebank > bend-880-500 > yoker > garscadden > scotstounhill > jordanhill > hyndland
 NC | North Clyde | #1665ab | open : milngavie > hillfoot > bearsden > westerton
@@ -8,18 +7,18 @@ AR | Argyle | #078669 | open : dalmuir > singer > drumry > drumchapel > westerto
 AR | Argyle | #078669 | open : dalmuir > clydebank > bend-880-500 > yoker > garscadden > scotstounhill > jordanhill > hyndland
 AR | Argyle | #078669 | open : milngavie > hillfoot > bearsden > westerton
 NC | North Clyde | #1665ab | open : partick > charing-cross > queen-street-ll > high-street > bellgrove > carntyne > shettleston > garrowhill > easterhouse > blairhill > coatbridge-sunnyside > coatdyke > airdrie > drumgelloch > caldercruix > edinburgh-via-bathgate
-NC | North Clyde | #1665ab | open : bellgrove > duke-street > alexandra-parade > barnhill > springburn
+NC | North Clyde | #1665ab | open : high-street > bellgrove > duke-street > alexandra-parade > barnhill > springburn
 MA | Maryhill | #71634d | open : anniesland > kelvindale > bend-1150-350 > maryhill > summerston > gilshochill > possilpark-parkhouse > ashfield > bend-1470-350 > queen-street-hl
 WH | West Highland | #2c7873 | open : queen-street-hl > bend-1470-350 > ~ashfield > ~possilpark-parkhouse > ~gilshochill > ~summerston > ~maryhill > bend-1150-350 > bend-1120-380 > westerton > ~drumchapel > ~drumry > ~singer > dalmuir > ~kilpatrick > ~bowling > ~dumbarton-east > dumbarton-central > ~dalreoch > ~cardross > bend-340-380 > helensburgh-upper > bend-220-260 > garelochhead > arrochar-tarbet > ardlui > oban-fort-william-mallaig
 CU | Cumbernauld | #935b84 | open : queen-street-hl > bend-1720-400 > bend-1780-340 > springburn > robroyston > stepps > gartcosh > greenfaulds > cumbernauld > falkirk-grahamston
 EG | Falkirk & Stirling corridors | #556472 | open : queen-street-hl > bend-1720-400 > bishopbriggs > lenzie > croy > edinburgh-via-falkirk-high
 EG | Falkirk & Stirling corridors | #556472 | open : croy > stirling-and-the-north
 AR | Argyle | #078669 | open : partick > exhibition-centre > anderston > bend-1420-800 > central-ll > argyle-street > bridgeton > dalmarnock > rutherglen
-AR | Argyle | #078669 | open : rutherglen > bend-1990-870 > cambuslang > bend-2120-950 > newton > blantyre > hamilton-west > hamilton-central > airbles > bend-2220-1330 > motherwell
+AR | Argyle | #078669 | open : rutherglen > bend-1990-870 > cambuslang > bend-2120-950 > newton > blantyre > hamilton-west > hamilton-central > bend-2150-1360 > airbles > motherwell
 AR | Argyle | #078669 | open : hamilton-central > chatelherault > merryton > larkhall
 AR | Argyle | #078669 | open : rutherglen > bend-2000-720 > carmyle > mount-vernon > baillieston > bargeddie > kirkwood > whifflet > bend-2340-1030 > motherwell
-AR | Argyle | #078669 | open : whifflet > coatbridge-central > greenfaulds
-CU | Cumbernauld | #935b84 | open : motherwell > bend-2340-1030 > whifflet > coatbridge-central > greenfaulds > cumbernauld
+AR | Argyle | #078669 | open : whifflet > coatbridge-central > bend-2340-400 > greenfaulds
+CU | Cumbernauld | #935b84 | open : motherwell > bend-2340-1030 > whifflet > coatbridge-central > bend-2340-400 > greenfaulds > cumbernauld
 LA | Lanark & Shotts | #4260a3 | open : central-hl > bend-1685-855 > bend-1700-870 > bend-1990-870 > cambuslang > uddingston > bellshill > bend-2340-1030 > motherwell
 LA | Lanark & Shotts | #4260a3 | open : motherwell > shieldmuir > wishaw > carluke > lanark
 LA | Lanark & Shotts | #4260a3 | limited : carluke > carstairs > edinburgh-via-carstairs
@@ -30,19 +29,19 @@ AC | Ayrshire Coast & Stranraer | #bf3d62 | open : central-hl > bend-1545-870 > 
 IC | Inverclyde | #674495 | open : paisley-gilmour-street > paisley-st-james > bend-690-740 > bishopton > langbank > woodhall > port-glasgow > bogston > cartsdyke > greenock-central > greenock-west > fort-matilda > gourock
 IC | Inverclyde | #674495 | open : port-glasgow > whinhill > drumfrochar > bend-360-860 > branchton > inverkip > wemyss-bay
 AC | Ayrshire Coast & Stranraer | #bf3d62 | open : paisley-gilmour-street > johnstone > milliken-park > howwood > lochwinnoch > glengarnock > dalry > kilwinning
-AC | Ayrshire Coast & Stranraer | #bf3d62 | open : kilwinning > stevenston > saltcoats > ardrossan-south-beach > ardrossan-town > ardrossan-harbour
-AC | Ayrshire Coast & Stranraer | #bf3d62 | open : ardrossan-south-beach > west-kilbride > fairlie > largs
+AC | Ayrshire Coast & Stranraer | #bf3d62 | open : kilwinning > bend-440-1250 > stevenston > saltcoats > ardrossan-south-beach > ardrossan-town > ardrossan-harbour
+AC | Ayrshire Coast & Stranraer | #bf3d62 | open : saltcoats > ardrossan-south-beach > bend-235-1210 > west-kilbride > fairlie > largs
 AC | Ayrshire Coast & Stranraer | #bf3d62 | open : kilwinning > irvine > barassie > troon > prestwick-international-airport > prestwick-town > newton-on-ayr > ayr > maybole > girvan
 AC | Ayrshire Coast & Stranraer | #bf3d62 | limited : girvan > barrhill > stranraer
-PC | Paisley Canal | #c83d42 | open : central-hl > bend-1545-870 > bend-1080-870 > dumbreck > corkerhill > bend-1080-1050 > mosspark > crookston > hawkhead > paisley-canal
+PC | Paisley Canal | #c83d42 | open : central-hl > bend-1545-870 > bend-1120-870 > dumbreck > corkerhill > bend-1080-1050 > mosspark > crookston > hawkhead > paisley-canal
 EK | East Kilbride | #05869c | open : central-hl > bend-1560-1000 > crossmyloof > pollokshaws-west
 SW | Barrhead, Kilmarnock & South West | #587a20 | open : central-hl > bend-1560-1000 > crossmyloof > pollokshaws-west
 EK | East Kilbride | #05869c | open : pollokshaws-west > thornliebank > giffnock > clarkston > busby > thorntonhall > hairmyres > east-kilbride
 SW | Barrhead, Kilmarnock & South West | #587a20 | open : pollokshaws-west > kennishead > priesthill-darnley > nitshill > barrhead > dunlop > stewarton > kilmaurs > kilmarnock > auchinleck > new-cumnock > dumfries-and-carlisle
-SW | Barrhead, Kilmarnock & South West | #587a20 | limited : kilmarnock > bend-680-1540 > barassie > troon
+SW | Barrhead, Kilmarnock & South West | #587a20 | limited : kilmarnock > bend-780-1300 > bend-520-1300 > barassie > troon
 CA | Cathcart, Newton & Neilston | #994409 | open : central-hl > bend-1685-855 > bend-1700-870 > pollokshields-east > bend-1800-970 > queens-park > crosshill > mount-florida > bend-1800-1290 > cathcart > langside > bend-1560-1290 > pollokshaws-east > shawlands > maxwell-park > pollokshields-west > bend-1560-1000 > central-hl
-CA | Cathcart, Newton & Neilston | #994409 | open : mount-florida > kings-park > croftfoot > burnside > kirkhill > newton
-CA | Cathcart, Newton & Neilston | #994409 | open : cathcart > muirend > williamwood > whitecraigs > patterton > balgray > neilston
+CA | Cathcart, Newton & Neilston | #994409 | open : crosshill > mount-florida > bend-1840-1190 > kings-park > croftfoot > burnside > kirkhill > bend-2080-1190 > newton
+CA | Cathcart, Newton & Neilston | #994409 | open : mount-florida > bend-1800-1290 > cathcart > bend-1670-1340 > muirend > williamwood > whitecraigs > patterton > balgray > neilston
 XA | Clyde Metro · airport LRT corridor | #7b5aa6 | proposal : glenburn > royal-alexandra-hospital > paisley-gilmour-street > glasgow-airport > gaia > renfrew-riverside > yoker > old-drumchapel > drumchapel
 XR | Clyde Metro · riverside corridor | #d2691e | proposal : park-mains > renfrew-riverside > braehead > qeuh > bend-1190-675 > plantation > bend-1435-725 > bend-1510-800 > central-ll
 XN | Clyde Metro · north-east corridor | #a0522d | proposal : kirkintilloch-north > kirkintilloch > stobhill-hospital > barmulloch-north > barmulloch-south
