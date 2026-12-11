@@ -252,8 +252,24 @@
       "id": "ashington",
       "name": "Ashington",
       "kind": "auto",
-      "label": "E",
+      "label": "N",
       "x": 1870,
+      "y": 110
+    },
+    "woodhorn": {
+      "id": "woodhorn",
+      "name": "Woodhorn",
+      "kind": "auto",
+      "label": "S",
+      "x": 1945,
+      "y": 110
+    },
+    "newbiggin-by-the-sea": {
+      "id": "newbiggin-by-the-sea",
+      "name": "Newbiggin-by-the-Sea",
+      "kind": "auto",
+      "label": "E",
+      "x": 2025,
       "y": 110
     },
     "carlisle": {
@@ -563,6 +579,58 @@
       "x": 2055,
       "y": 1525
     },
+    "great-ayton": {
+      "id": "great-ayton",
+      "name": "Great Ayton",
+      "kind": "auto",
+      "label": "W",
+      "x": 2055,
+      "y": 1590
+    },
+    "battersby": {
+      "id": "battersby",
+      "name": "Battersby",
+      "kind": "auto",
+      "label": "W",
+      "x": 2055,
+      "y": 1655
+    },
+    "kildale": {
+      "id": "kildale",
+      "name": "Kildale",
+      "kind": "auto",
+      "label": "N",
+      "x": 2115,
+      "y": 1655,
+      "limited": true
+    },
+    "danby": {
+      "id": "danby",
+      "name": "Danby",
+      "kind": "auto",
+      "label": "S",
+      "x": 2175,
+      "y": 1655,
+      "limited": true
+    },
+    "grosmont": {
+      "id": "grosmont",
+      "name": "Grosmont",
+      "kind": "auto",
+      "label": "N",
+      "x": 2235,
+      "y": 1655,
+      "limited": true
+    },
+    "whitby": {
+      "id": "whitby",
+      "name": "Whitby",
+      "kind": "auto",
+      "label": "E",
+      "x": 2300,
+      "y": 1655,
+      "limited": true
+    },
     "bishop-auckland": {
       "id": "bishop-auckland",
       "name": "Bishop Auckland",
@@ -674,74 +742,6 @@
       "label": "auto",
       "x": 1320,
       "y": 1380
-    },
-    "bend-2005-1515": {
-      "id": "bend-2005-1515",
-      "name": "",
-      "kind": "via",
-      "label": "auto",
-      "x": 2005,
-      "y": 1515
-    },
-    "nunthorpe-through": {
-      "id": "nunthorpe-through",
-      "name": "",
-      "kind": "ring",
-      "label": "auto",
-      "x": 2055,
-      "y": 1565
-    },
-    "great-ayton": {
-      "id": "great-ayton",
-      "name": "Great Ayton",
-      "kind": "auto",
-      "label": "W",
-      "x": 2055,
-      "y": 1615
-    },
-    "battersby": {
-      "id": "battersby",
-      "name": "Battersby",
-      "kind": "auto",
-      "label": "W",
-      "x": 2055,
-      "y": 1665
-    },
-    "kildale": {
-      "id": "kildale",
-      "name": "Kildale",
-      "kind": "auto",
-      "label": "N",
-      "x": 2115,
-      "y": 1665,
-      "limited": true
-    },
-    "danby": {
-      "id": "danby",
-      "name": "Danby",
-      "kind": "auto",
-      "label": "S",
-      "x": 2175,
-      "y": 1665,
-      "limited": true
-    },
-    "grosmont": {
-      "id": "grosmont",
-      "name": "Grosmont",
-      "kind": "auto",
-      "label": "N",
-      "x": 2235,
-      "y": 1665,
-      "limited": true
-    },
-    "whitby": {
-      "id": "whitby",
-      "name": "Whitby",
-      "kind": "auto",
-      "label": "E",
-      "x": 2300,
-      "y": 1665,
-      "limited": true
     },
     "newcastle-airport": {
       "id": "newcastle-airport",
@@ -1247,7 +1247,7 @@
       "color": "#0e7490"
     },
     "DC": {
-      "name": "Durham Coast & Tyne Valley",
+      "name": "Durham Coast, Tyne Valley & Esk Valley",
       "color": "#674495"
     },
     "TS": {
@@ -1261,10 +1261,6 @@
     "NY": {
       "name": "Teesside – Northallerton & York",
       "color": "#4260a3"
-    },
-    "EW": {
-      "name": "Esk Valley · Whitby & Sun Newcastle",
-      "color": "#587a20"
     },
     "MG": {
       "name": "Metro · Green Line",
@@ -1361,6 +1357,16 @@
       "status": "open"
     },
     {
+      "line": "NL",
+      "stops": [
+        "ashington",
+        "woodhorn",
+        "newbiggin-by-the-sea"
+      ],
+      "skip": [],
+      "status": "proposal"
+    },
+    {
       "line": "TV",
       "stops": [
         "carlisle",
@@ -1442,6 +1448,20 @@
         "st-peter-s"
       ],
       "status": "open"
+    },
+    {
+      "line": "DC",
+      "stops": [
+        "nunthorpe",
+        "great-ayton",
+        "battersby",
+        "kildale",
+        "danby",
+        "grosmont",
+        "whitby"
+      ],
+      "skip": [],
+      "status": "limited"
     },
     {
       "line": "TS",
@@ -1541,52 +1561,6 @@
         "darlington"
       ],
       "skip": [],
-      "status": "limited"
-    },
-    {
-      "line": "EW",
-      "stops": [
-        "newcastle",
-        "bend-1425-725",
-        "heworth-rail",
-        "pelaw",
-        "fellgate",
-        "brockley-whins",
-        "east-boldon",
-        "seaburn",
-        "bend-1870-825",
-        "stadium-of-light",
-        "st-peter-s",
-        "sunderland",
-        "seaham",
-        "horden",
-        "hartlepool",
-        "seaton-carew",
-        "billingham",
-        "stockton",
-        "thornaby",
-        "middlesbrough",
-        "james-cook",
-        "marton",
-        "gypsy-lane",
-        "bend-2005-1515",
-        "nunthorpe-through",
-        "great-ayton",
-        "battersby",
-        "kildale",
-        "danby",
-        "grosmont",
-        "whitby"
-      ],
-      "skip": [
-        "pelaw",
-        "fellgate",
-        "brockley-whins",
-        "east-boldon",
-        "seaburn",
-        "stadium-of-light",
-        "st-peter-s"
-      ],
       "status": "limited"
     },
     {
@@ -1729,11 +1703,6 @@
     [
       "northumberland-park-rail",
       "northumberland-park-metro",
-      "internal"
-    ],
-    [
-      "nunthorpe",
-      "nunthorpe-through",
       "internal"
     ],
     [
@@ -1893,8 +1862,8 @@
   "notes": [
     "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central, and Tees/Esk Valley corridors, with negotiable limits (Berwick/Edinburgh, Carlisle, York/London, Saltburn, and Whitby).",
     "Junction conventions: T-like junctions sweep at 45° in the primary direction of travel (Benton North Jct, Darlington, Pelaw, South Gosforth, Middlesbrough); two-way triangles form wye junctions in Teesside (Stockton–Eaglescliffe–Thornaby) and at Northallerton (with rare/diversionary chords piped).",
-    "Nunthorpe O–O semi-terminus: regular hourly Durham Coast services terminate at the main ring while lower-frequency piped/dashed Esk Valley services (including Whitby–Newcastle Sunday trains) pass through the linked port.",
-    "Limited & diversionary services: piped (chequered) tracks mark Chathill locals north of Morpeth, occasional Carlisle–Durham Coast through trains west of Hexham, Esk Valley through & Sunday Whitby–Newcastle trains, Sunday Hartlepool–Darlington services via Stockton, the Stillington ECML diversionary branch (merging onto the ECML south of Durham without a stop), and rare wye chords.",
-    "Proposed corridors: hollow strokes show the Washington Metro Loop (Pelaw–Washington–South Hylton) and wider Leamside Line heavy-rail corridor."
+    "Nunthorpe semi-terminus: regular Northern Durham Coast services terminate at the Nunthorpe O interchange while lower-frequency piped/dashed services on the same line continue south to Great Ayton, Battersby, and Whitby.",
+    "Limited & diversionary services: piped (chequered) tracks mark Chathill locals north of Morpeth, occasional Carlisle–Durham Coast through trains west of Hexham, Esk Valley services beyond Nunthorpe to Whitby, Sunday Hartlepool–Darlington services via Stockton, the Stillington ECML diversionary branch (merging onto the ECML south of Durham without a stop), and rare wye chords.",
+    "Proposed corridors: hollow strokes show the Northumberland Line Phase 2 extension (Ashington–Woodhorn–Newbiggin-by-the-Sea), Washington Metro Loop (Pelaw–Washington–South Hylton), and wider Leamside Line heavy-rail corridor."
   ]
 }

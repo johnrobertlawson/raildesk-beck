@@ -60,10 +60,9 @@ These rules apply to `web/map.js` and **every** schematic network:
 ### Tyne-Wear-Tees ([build_tyne_wear_tees.py](file:///Users/johnlawson/Documents/GitHub/raildesk-beck/build_tyne_wear_tees.py))
 - **Negotiable limits**: `Berwick and Edinburgh`, `Carlisle`, `York and London`, `Saltburn`, and `Whitby†`.
 - **Real-world service geography**:
-  - `DC` (`Durham Coast & Tyne Valley`): extends west from `Newcastle` along the Tyne Valley (`open` through `Hexham`, `limited` piped beyond `Hexham` to `Carlisle` alongside `TV`) and terminates south at **`Nunthorpe`** (`O–O` semi-terminus).
-  - `EW` (`Esk Valley · Whitby & Sun Newcastle`, `limited` piped): runs through the linked lower `O` of `Nunthorpe` to `Whitby†` and extends north along the Durham Coast on Sundays to `Newcastle`.
+  - `DC` (`Durham Coast, Tyne Valley & Esk Valley`): extends west from `Newcastle` along the Tyne Valley (`open` through `Hexham`, `limited` piped beyond `Hexham` to `Carlisle` alongside `TV`), terminates south as an `open` service at **`Nunthorpe`** (`O` semi-terminus), and continues `limited` piped in the same purple line past `Nunthorpe` to `Whitby†`.
   - `GC` (`Grand Central`): `Sunderland` → `Seaham` → `Hartlepool` → `Eaglescliffe` → `Northallerton` → `York and London`.
   - `SD` (`Hartlepool – Darlington (Sundays)`, `limited` piped): `Hartlepool` → `Stockton` → `Eaglescliffe` → `Darlington`.
   - `ST` (`Stillington · ECML Diversion`, `limited` piped ECML red): merges directly onto the ECML at `+1320,1130` south of `Durham` via `~Stockton`–`~Eaglescliffe`–`~Yarm`–`Northallerton` with **no Ferryhill station or ring**.
-  - `NL` (`Northumberland Line`) to `Ashington` with `Northumberland Park` `O–O`; Tyne & Wear Metro `MG`/`MY` with `Manors` ↔ `Manors (Metro)` walk link; indicative proposed `WM` (`Washington Metro Loop`) and `LR` (`Leamside Line`).
+  - `NL` (`Northumberland Line`) to `Ashington` with `Northumberland Park` `O–O` and Phase 2 proposed extension (`Woodhorn` → `Newbiggin-by-the-Sea`); Tyne & Wear Metro `MG`/`MY` with `Manors` ↔ `Manors (Metro)` walk link; indicative proposed `WM` (`Washington Metro Loop`) and `LR` (`Leamside Line`).
 - **Key Cartouche**: Open top-left corner (`x < 880, y < 580`) holds the boxed A3 legend cleanly above `Carlisle`–`Hexham`.

@@ -81,8 +81,14 @@ function runTests() {
   assert.ok(twtSvg.includes('Stillington'), 'Stillington diversionary branch in legend');
   assert.ok(twtSvg.includes('Grand Central'), 'Grand Central route in legend');
   assert.ok(
-    twt.links.some(([a, b, k]) => a === 'nunthorpe' && b === 'nunthorpe-through' && k === 'internal'),
-    'Nunthorpe uses double O-O fused interchange'
+    twt.stations.nunthorpe && twt.stations.nunthorpe.kind === 'ring' &&
+    twt.routes.some(r => r.line === 'DC' && r.status === 'open' && r.stops.at(-1) === 'nunthorpe') &&
+    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops[0] === 'nunthorpe' && r.stops.at(-1) === 'whitby'),
+    'Nunthorpe acts as DC semi-terminus with piped continuation to Whitby'
+  );
+  assert.ok(
+    twt.routes.some(r => r.line === 'NL' && r.status === 'proposal' && r.stops.includes('newbiggin-by-the-sea')),
+    'Northumberland Line Phase 2 proposal to Woodhorn & Newbiggin-by-the-Sea included'
   );
   assert.ok(!twt.stations.ferryhill, 'Ferryhill is not depicted as a station');
   assert.ok(

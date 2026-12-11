@@ -1,5 +1,4 @@
 newcastle > central-station | internal
 heworth-rail > heworth-metro | internal
 northumberland-park-rail > northumberland-park-metro | internal
-nunthorpe > nunthorpe-through | internal
 manors-rail > manors-metro | walk

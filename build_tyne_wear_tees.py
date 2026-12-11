@@ -34,11 +34,10 @@ PALETTE = {
     "GC": ("Grand Central · Sunderland – London", "#334155"),
     "TV": ("Tyne Valley", "#1665ab"),
     "NL": ("Northumberland Line", "#0e7490"),
-    "DC": ("Durham Coast & Tyne Valley", "#674495"),
+    "DC": ("Durham Coast, Tyne Valley & Esk Valley", "#674495"),
     "TS": ("Tees Valley & Bishop Line", "#994409"),
     "SD": ("Hartlepool – Darlington (Sundays)", "#994409"),
     "NY": ("Teesside – Northallerton & York", "#4260a3"),
-    "EW": ("Esk Valley · Whitby & Sun Newcastle", "#587a20"),
     "MG": ("Metro · Green Line", "#009a44"),
     "MY": ("Metro · Yellow Line", "#e6a100"),
     "WM": ("Washington Metro Loop (proposed)", "#d2691e"),
@@ -121,11 +120,17 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     )
 
     # 2. Northumberland Line (reopened 2024-2026 corridor diverging 45° NE at Benton North Jct)
+    #    plus Phase 2 proposed extension (Woodhorn & Newbiggin-by-the-Sea)
     section(
         "NL",
         "Newcastle|Manors Rail|+1360,440|Northumberland Park Rail@1570,230|"
         "Seaton Delaval@1630,170|Newsham@1690,110|Blyth Bebside@1750,110|"
         "Bedlington@1810,110|Ashington@1870,110",
+    )
+    section(
+        "NL",
+        "Ashington|Woodhorn@1945,110|Newbiggin-by-the-Sea@2025,110",
+        "proposal",
     )
 
     # 3. Tyne Valley Line (Carlisle - Hexham - Metrocentre - Newcastle)
@@ -137,7 +142,9 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Metrocentre@1160,725|Dunston@1215,725|Newcastle",
     )
 
-    # 4. Durham Coast Line (extends west along Tyne Valley to Hexham/Carlisle; terminates south at Nunthorpe semi-terminus)
+    # 4. Durham Coast, Tyne Valley & Esk Valley Northern line:
+    #    regular service Hexham <-> Newcastle <-> Sunderland <-> Middlesbrough <-> Nunthorpe semi-terminus;
+    #    piped/dashed limited service beyond Hexham to Carlisle and beyond Nunthorpe to Whitby
     section(
         "DC",
         "Carlisle|Brampton|Haltwhistle|Bardon Mill|Haydon Bridge|Hexham",
@@ -152,6 +159,12 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Seaham@1870,1010|Horden@1870,1075|Hartlepool@1870,1140|Seaton Carew@1870,1195|"
         "Billingham@1825,1240|Stockton|Thornaby@1740,1320|Middlesbrough@1850,1320|"
         "James Cook@1905,1375|Marton@1955,1425|Gypsy Lane@2005,1475|Nunthorpe@2055,1525",
+    )
+    section(
+        "DC",
+        "Nunthorpe|Great Ayton@2055,1590|Battersby@2055,1655|"
+        "Kildale@2115,1655|Danby@2175,1655|Grosmont@2235,1655|Whitby@2300,1655",
+        "limited",
     )
 
     # 5. Bishop Line & Tees Valley Line (45° NW sweep through Darlington toward Saltburn)
@@ -182,18 +195,6 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     )
     # Rare northbound diversionary chord completing the Northallerton Wye toward Darlington
     section("NY", "Yarm|+1460,1520|+1320,1380|Darlington", "limited")
-
-    # 7. Esk Valley: piped/dashed Whitby through & Sunday Whitby-Newcastle service
-    #    passing through the second port of the Nunthorpe O-O semi-terminus
-    section(
-        "EW",
-        "Newcastle|+1425,725|Heworth Rail|~Pelaw|~Fellgate|~Brockley Whins|~East Boldon|~Seaburn|+1870,825|"
-        "~Stadium of Light|~St Peter's|Sunderland|Seaham|Horden|Hartlepool|Seaton Carew|Billingham|Stockton|Thornaby|"
-        "Middlesbrough|James Cook|Marton|Gypsy Lane|+2005,1515|Nunthorpe Through@2055,1565|"
-        "Great Ayton@2055,1615|Battersby@2055,1665|"
-        "Kildale@2115,1665|Danby@2175,1665|Grosmont@2235,1665|Whitby@2300,1665",
-        "limited",
-    )
 
     # 8. Tyne & Wear Metro — Green Line (Airport <-> South Gosforth <-> Central <-> Pelaw <-> South Hylton)
     section(
@@ -282,7 +283,6 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Darlington",
         "Northallerton",
         "Nunthorpe",
-        "Nunthorpe Through",
         "Washington South",
     ):
         update(name, kind="ring")
@@ -324,7 +324,6 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     update("Heworth Metro", name="")
     update("Northumberland Park Rail", name="Northumberland Park")
     update("Northumberland Park Metro", name="")
-    update("Nunthorpe Through", name="")
     update("Durham Leamside", name="Durham (Leamside)")
 
     # Curated label placements
@@ -353,7 +352,9 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Newsham": "NW",
         "Blyth Bebside": "N",
         "Bedlington": "S",
-        "Ashington": "E",
+        "Ashington": "N",
+        "Woodhorn": "S",
+        "Newbiggin-by-the-Sea": "E",
         "Carlisle": "W",
         "Brampton": "S",
         "Haltwhistle": "N",
@@ -471,7 +472,6 @@ def build_tyne_wear_tees() -> dict[str, Any]:
             ("Newcastle", "Central Station", "internal"),
             ("Heworth Rail", "Heworth Metro", "internal"),
             ("Northumberland Park Rail", "Northumberland Park Metro", "internal"),
-            ("Nunthorpe", "Nunthorpe Through", "internal"),
             ("Manors Rail", "Manors Metro", "walk"),
         ]
     ]
@@ -528,9 +528,9 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     notes = [
         "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central, and Tees/Esk Valley corridors, with negotiable limits (Berwick/Edinburgh, Carlisle, York/London, Saltburn, and Whitby).",
         "Junction conventions: T-like junctions sweep at 45° in the primary direction of travel (Benton North Jct, Darlington, Pelaw, South Gosforth, Middlesbrough); two-way triangles form wye junctions in Teesside (Stockton–Eaglescliffe–Thornaby) and at Northallerton (with rare/diversionary chords piped).",
-        "Nunthorpe O–O semi-terminus: regular hourly Durham Coast services terminate at the main ring while lower-frequency piped/dashed Esk Valley services (including Whitby–Newcastle Sunday trains) pass through the linked port.",
-        "Limited & diversionary services: piped (chequered) tracks mark Chathill locals north of Morpeth, occasional Carlisle–Durham Coast through trains west of Hexham, Esk Valley through & Sunday Whitby–Newcastle trains, Sunday Hartlepool–Darlington services via Stockton, the Stillington ECML diversionary branch (merging onto the ECML south of Durham without a stop), and rare wye chords.",
-        "Proposed corridors: hollow strokes show the Washington Metro Loop (Pelaw–Washington–South Hylton) and wider Leamside Line heavy-rail corridor.",
+        "Nunthorpe semi-terminus: regular Northern Durham Coast services terminate at the Nunthorpe O interchange while lower-frequency piped/dashed services on the same line continue south to Great Ayton, Battersby, and Whitby.",
+        "Limited & diversionary services: piped (chequered) tracks mark Chathill locals north of Morpeth, occasional Carlisle–Durham Coast through trains west of Hexham, Esk Valley services beyond Nunthorpe to Whitby, Sunday Hartlepool–Darlington services via Stockton, the Stillington ECML diversionary branch (merging onto the ECML south of Durham without a stop), and rare wye chords.",
+        "Proposed corridors: hollow strokes show the Northumberland Line Phase 2 extension (Ashington–Woodhorn–Newbiggin-by-the-Sea), Washington Metro Loop (Pelaw–Washington–South Hylton), and wider Leamside Line heavy-rail corridor.",
     ]
 
     project = {
