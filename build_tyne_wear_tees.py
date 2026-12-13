@@ -39,7 +39,7 @@ PALETTE = {
     "DC": ("Durham Coast, Tyne Valley & Esk Valley", "#674495", "solid"),
     "TS": ("Tees Valley & Bishop Line", "#994409", "solid"),
     "SD": ("Hartlepool – Darlington (Sundays)", "#994409", "solid"),
-    "NY": ("Teesside – Northallerton & York", "#4260a3", "solid"),
+    "NY": ("TransPennine Express · Saltburn – York", "#c2185b", "solid"),
     "MG": ("Metro · Green Line", "#009a44", "double"),
     "MY": ("Metro · Yellow Line", "#e6a100", "double"),
     "NYMR": ("North Yorkshire Moors Railway", "#3f6212", "solid"),
@@ -103,7 +103,7 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     # 1. East Coast Main Line (ECML) Spine & Northumberland Coast Local
     section(
         "EC",
-        "York and London@760,1800|Northallerton@760,1660|Darlington@760,1320|"
+        "York and London@760,1740|Northallerton@760,1590|Darlington@760,1320|"
         "+760,1130|Durham@760,960|Chester-le-Street@760,860|Newcastle@760,620|"
         "Manors Rail@800,580|+800,440|Cramlington@800,340|Morpeth@800,165|"
         "~Pegswood@800,115|~Widdrington@800,65|~Acklington@800,15|Alnmouth@800,-35|"
@@ -155,16 +155,16 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "~Brockley Whins@1115,825|~East Boldon@1180,825|~Seaburn@1245,825|"
         "+1310,825|~Stadium of Light@1310,855|~St Peter's@1310,890|Sunderland@1310,935|"
         "Seaham@1310,1010|Horden@1310,1075|Hartlepool@1310,1140|Seaton Carew@1310,1195|"
-        "Billingham@1265,1240|Stockton@1180,1240|Thornaby@1180,1320|Middlesbrough@1260,1320|"
-        "James Cook@1305,1365|Marton@1305,1420|Gypsy Lane@1305,1475|Nunthorpe@1305,1530",
+        "Billingham@1265,1240|Stockton@1110,1240|Thornaby@1110,1320|Middlesbrough@1190,1320|"
+        "+1230,1360|James Cook@1230,1405|Marton@1230,1450|Gypsy Lane@1230,1495|Nunthorpe@1230,1545",
     )
     section(
         "DC",
-        "Nunthorpe|Great Ayton@1220,1615|Battersby@1135,1700|"
-        "Kildale@1135,1765|Commondale@1190,1765|Castleton Moor@1245,1765|"
-        "Danby@1300,1765|Lealholm@1355,1765|Glaisdale@1410,1765|"
-        "Egton@1465,1765|Grosmont@1520,1765|Sleights@1575,1765|"
-        "Ruswarp@1630,1765|Whitby@1685,1765",
+        "Nunthorpe Esk@1230,1580|Great Ayton@1230,1640|Battersby@1230,1700|+1230,1760|"
+        "Kildale@1280,1760|Commondale@1330,1760|Castleton Moor@1380,1760|"
+        "Danby@1430,1760|Lealholm@1480,1760|Glaisdale@1530,1760|"
+        "Egton@1580,1760|Grosmont@1630,1760|Sleights@1680,1760|"
+        "Ruswarp@1730,1760|Whitby@1780,1760",
         "limited",
     )
 
@@ -173,9 +173,9 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "TS",
         "Bishop Auckland@520,1080|Shildon@570,1130|Newton Aycliffe@620,1180|"
         "Heighington@670,1230|North Road@715,1275|Darlington|"
-        "Dinsdale@860,1320|Allens West@980,1320|Eaglescliffe@1100,1320|"
-        "Thornaby|Middlesbrough|South Bank@1315,1320|Redcar Central@1375,1320|"
-        "Redcar East@1435,1320|Longbeck@1495,1320|Marske@1555,1320|Saltburn@1615,1320",
+        "Dinsdale@850,1320|Allens West@940,1320|Eaglescliffe@1030,1320|"
+        "Thornaby|Middlesbrough|South Bank@1265,1320|Redcar Central@1330,1320|"
+        "Redcar East@1395,1320|Longbeck@1460,1320|Marske@1525,1320|Saltburn@1590,1320",
     )
 
     # Rare Sunday through trains: Hartlepool - Stockton - Eaglescliffe - Darlington
@@ -185,11 +185,11 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "limited",
     )
 
-    # 6. Grand Central (dedicated Sunderland GC terminus O-O port -> London) & Teesside-York
+    # 6. Grand Central (dedicated Sunderland GC terminus O-O port -> London) & TransPennine Express
     section(
         "GC",
         "Sunderland GC@1350,935|+1350,970|Seaham|~Horden|Hartlepool|"
-        "~Seaton Carew|~Billingham|~Stockton|Eaglescliffe|~Yarm@1020,1400|Northallerton|York and London",
+        "~Seaton Carew|~Billingham|~Stockton|Eaglescliffe|~Yarm@950,1400|Northallerton|York and London",
     )
     section(
         "NY",
@@ -199,14 +199,14 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     # 7. Heritage Railways: North Yorkshire Moors Railway (Pickering - Grosmont - Whitby) & Wensleydale Railway
     section(
         "NYMR",
-        "Pickering@1520,1975|Levisham@1520,1925|Newtondale Halt@1520,1875|"
-        "Goathland@1520,1825|Grosmont|~Sleights|~Ruswarp|Whitby",
+        "Pickering@1630,1970|Levisham@1630,1920|Newtondale Halt@1630,1870|"
+        "Goathland@1630,1820|Grosmont|~Sleights|~Ruswarp|Whitby",
         "limited",
     )
     section(
         "WR",
-        "Northallerton|+710,1610|Scruton@660,1610|Leeming Bar@600,1610|Bedale@540,1610|"
-        "Finghall Lane@480,1610|Leyburn@420,1610|Redmire@360,1610",
+        "Northallerton|+710,1540|Scruton@660,1540|Leeming Bar@600,1540|Bedale@540,1540|"
+        "Finghall Lane@480,1540|Leyburn@420,1540|Redmire@360,1540",
         "limited",
     )
 
@@ -292,6 +292,7 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Darlington",
         "Northallerton",
         "Nunthorpe",
+        "Nunthorpe Esk",
         "Grosmont",
         "Whitby",
         "Washington South",
@@ -357,6 +358,7 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     update("Northumberland Park Metro", name="")
     update("Sunderland", name="")
     update("Sunderland GC", name="Sunderland")
+    update("Nunthorpe Esk", name="")
     update("Durham Leamside", name="Durham (Leamside)")
 
     # Curated label placements
@@ -481,13 +483,13 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Allens West": "S",
         "Eaglescliffe": "SE",
         "Yarm": "SE",
-        "James Cook": "E",
-        "Marton": "W",
-        "Gypsy Lane": "E",
+        "James Cook": "W",
+        "Marton": "E",
+        "Gypsy Lane": "W",
         "Nunthorpe": "E",
-        "Great Ayton": "NW",
-        "Battersby": "NW",
-        "Kildale": "W",
+        "Great Ayton": "W",
+        "Battersby": "W",
+        "Kildale": "S",
         "Commondale": "N",
         "Castleton Moor": "S",
         "Danby": "N",
@@ -524,6 +526,7 @@ def build_tyne_wear_tees() -> dict[str, Any]:
             ("Heworth Rail", "Heworth Metro", "internal"),
             ("Northumberland Park Rail", "Northumberland Park Metro", "internal"),
             ("Sunderland", "Sunderland GC", "internal"),
+            ("Nunthorpe", "Nunthorpe Esk", "internal"),
             ("Manors Rail", "Manors Metro", "walk"),
         ]
     ]
@@ -568,12 +571,12 @@ def build_tyne_wear_tees() -> dict[str, Any]:
             "radius": 38,
             "points": [
                 [620, 1365],
-                [975, 1365],
-                [1072, 1268],
+                [905, 1365],
+                [1002, 1268],
                 [1400, 1268],
                 [1450, 1218],
             ],
-            "label": {"text": "River Tees", "x": 885, "y": 1365, "angle": 0, "size": 12},
+            "label": {"text": "River Tees", "x": 830, "y": 1365, "angle": 0, "size": 12},
         },
     ]
 

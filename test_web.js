@@ -81,14 +81,17 @@ function runTests() {
   assert.ok(!twt.lines.ST && !twtSvg.includes('Stillington'), 'Stillington diversionary branch removed');
   assert.ok(!twt.routes.some(r => r.line === 'NY' && r.status === 'limited'), 'Darlington–Yarm diversionary chord removed');
   assert.ok(twtSvg.includes('Grand Central'), 'Grand Central route in legend');
+  assert.ok(twtSvg.includes('TransPennine Express'), 'TransPennine Express branded in legend');
+  assert.equal(twt.lines.NY.color, '#c2185b', 'TransPennine Express uses distinct magenta/cerise hue');
   assert.ok(twtSvg.includes('North Yorkshire Moors Railway'), 'NYMR heritage line rendered');
   assert.ok(twtSvg.includes('Wensleydale Railway'), 'Wensleydale Railway heritage line rendered');
   assert.ok(twt.stations.wetheral, 'Wetheral stop on Tyne Valley included');
   assert.ok(
     twt.stations.nunthorpe && twt.stations.nunthorpe.kind === 'ring' &&
+    twt.stations['nunthorpe-esk'] && twt.links.some(([a, b, k]) => a === 'nunthorpe' && b === 'nunthorpe-esk' && k === 'internal') &&
     twt.routes.some(r => r.line === 'DC' && r.status === 'open' && r.stops.at(-1) === 'nunthorpe') &&
-    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops[0] === 'nunthorpe' && r.stops.at(-1) === 'whitby' && r.stops.length === 14),
-    'Nunthorpe acts as DC semi-terminus with piped continuation through all 14 Esk Valley stops to Whitby'
+    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops[0] === 'nunthorpe-esk' && r.stops.at(-1) === 'whitby' && r.stops.filter(s => twt.stations[s].kind !== 'via').length === 14),
+    'Nunthorpe acts as linked O-O semi-terminus with piped continuation through all 14 Esk Valley stops to Whitby'
   );
   assert.ok(
     twt.stations['sunderland-gc'] && twt.links.some(([a, b, k]) => a === 'sunderland' && b === 'sunderland-gc' && k === 'internal'),

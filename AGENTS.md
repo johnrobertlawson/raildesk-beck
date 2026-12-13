@@ -26,8 +26,9 @@ Guidelines and lessons learned for working on **Raildesk** (`web/map.js`, `web/s
 
 These rules apply to `web/map.js` and **every** schematic network:
 
-1. **Strict octilinearity & fillet clearance**:
+1. **Strict octilinearity, pure Beck clean sweeps & fillet clearance**:
    - Every edge between consecutive stops/bends must be strictly `0°`, `45°`, or `90°`.
+   - Avoid unnecessary S-bends or zig-zags on single branches (e.g. bending SE → S → SW → S → E): use clean single-axis stems and minimal monotonic bends (e.g. a single 45° peel into a straight vertical/horizontal stem and one clean radiused corner).
    - Keep `>= 30–35` schematic units between consecutive non-collinear corners so `cornerRadius = 25` fillets never collapse into `< 4.5`-unit micro-kinks (`assertNoMicroKinks` in `test_web.js`).
 2. **Same-edge parity on shared corridors**:
    - Whenever multiple routes share a physical corridor, **every** route on that corridor must list the same intermediate station IDs (prefixing non-stopping calls with `~passthrough`). Omitting an intermediate stop creates a separate unbundled edge that crosses the parallel tracks.
@@ -44,14 +45,15 @@ These rules apply to `web/map.js` and **every** schematic network:
    - **Termini**: Single-line dead-end termini automatically render with classic Beck **flat "T" end-bars** extending symmetrically on both sides of the track end. Shared termini (e.g. `Saltburn`, `Whitby`) use an `O` interchange, and a service terminating on a shared corridor (e.g. Grand Central at `Sunderland`) should use a dedicated linked `O–O` port so the terminus is visually unmistakable.
    - Single-node stations spanning 2+ parallel lanes render as a standard-thickness rounded stadium capsule across the bundle.
    - Multi-port interchanges (`internal` links) support 2-port `O–O`, 3-port straight `O–O–O`, or 3-port triangle complexes using uniform `O` ports.
-   - **Semi-termini**: When a regular full-colour service terminates where a lower-frequency through service continues, use an `O` semi-terminus (solid line ending at the `O`, piped `limited` through-service continuing from it).
+   - **Semi-termini**: When a regular full-colour service terminates where a lower-frequency through service on the same corridor continues (e.g. `Nunthorpe` on `DC`), use a linked **`O–O` semi-terminus** (solid line ending at the main `O`, piped `limited` through-service continuing collinearly from the linked `O`) so both termination of regular trains and through-running continuity are unmistakable without introducing a kink.
    - **Walk links (`walk`)**: Both ends of an out-of-station walk must be named and placed clear of unrelated crossing tracks.
-6. **Four-way Tube-map line style taxonomy (`line.style` + `route.status`)**:
+6. **Four-way Tube-map line style taxonomy (`line.style` + `route.status`) & corridor-vs-operator colouring**:
    - Line style (`style: "solid" | "double"` on `lines[lid]`) is orthogonal to service status (`status: "open" | "limited" | "proposal"` on `routes`):
      - **Solid (`open`, `solid`)**: Regular heavy rail.
      - **Double parallel line (`open`, `double`)**: Metro / DLR / light rail (hollow white core, Tube DLR/Overground convention).
      - **Piped / chequered (`limited`)**: Restricted, infrequent, Sunday-only, or heritage schedule (classic Tube Aldwych / Woodford–Hainault motif).
      - **Dashed (`proposal`)**: Indicative proposed or under-construction corridor (Tube Jubilee Line Extension convention — single dashed for heavy rail, dashed double-line when `style: "double"`).
+   - **Service-corridor colours + unmistakable operator branding**: Colour by **through-service corridor / line family** (classic Beck / Strathclyde / Tyne–Tees Metro convention) so passengers can trace through-journeys across junctions even when one franchise (e.g. ScotRail or Northern) operates multiple corridors. Reserve distinct, high-contrast brand-aligned colours and explicit operator names for separate inter-regional, open-access, metro, and heritage operators (e.g. LNER/ECML red, Grand Central charcoal, TransPennine Express vivid magenta/cerise `#c2185b`, Metro double-line green/yellow) so different operators never share confusingly similar hues.
 7. **Ticks, uniform continuation arrows & canvas orientation (`web/map.js`)**:
    - Stations placed on rounded 45°/90° bends anchor their ticks to the quadratic Bezier curve midpoint `M` with perpendicular normal `N` (`cornerPts`), never to the unfilleted vertex.
    - On multi-track bundles where only one line calls, keep both the tick and its station label on the calling line's outer side so ticks never cross non-stopping tracks.
@@ -71,7 +73,8 @@ These rules apply to `web/map.js` and **every** schematic network:
 - **Negotiable limits**: `Berwick and Edinburgh`, `Carlisle`, `York and London`, `Saltburn`, `Whitby†`, `Pickering†`, and `Redmire†`.
 - **Real-world service geography**:
   - **No diversionary-only chords**: Do not depict the Stillington/Ferryhill branch diversion or the Northallerton northbound diversionary wye chord (`Darlington`–`Yarm`).
-  - `DC` (`Durham Coast, Tyne Valley & Esk Valley`): extends west from `Newcastle` along the Tyne Valley (`open` through `Hexham`, `limited` piped beyond `Hexham` via `Wetheral` to `Carlisle` alongside `TV`), terminates south as an `open` service at **`Nunthorpe`** (`O` semi-terminus), and continues `limited` piped through all 14 Esk Valley stops (`Great Ayton`, `Battersby`, `Kildale`, `Commondale`, `Castleton Moor`, `Danby`, `Lealholm`, `Glaisdale`, `Egton`, `Grosmont`, `Sleights`, `Ruswarp`, `Whitby`).
+  - `DC` (`Durham Coast, Tyne Valley & Esk Valley`): extends west from `Newcastle` along the Tyne Valley (`open` through `Hexham`, `limited` piped beyond `Hexham` via `Wetheral` to `Carlisle` alongside `TV`), peels 45° SE out of `Middlesbrough` onto a straight vertical stem terminating regular `open` service at a linked **`O–O` semi-terminus at `Nunthorpe`** (`Nunthorpe` ↔ `Nunthorpe Esk`), and continues `limited` piped straight south to `Battersby` then through a single clean Beck corner east across all 14 Esk Valley stops to `Whitby†`.
+  - `NY` (`TransPennine Express · Saltburn – York`, vivid magenta/cerise `#c2185b`): clearly differentiated from Northern blues/purples/browns, running `Saltburn` → `Redcar Central` → `Middlesbrough` → `Thornaby` → `Eaglescliffe` → `Yarm` → `Northallerton` → `York and London`.
   - `GC` (`Grand Central`): terminates at a dedicated linked `O–O` port at **`Sunderland`** (`Sunderland` ↔ `Sunderland GC`) so its terminus is visually unmistakable, continuing via `Seaham` → `Hartlepool` → `Eaglescliffe` → `Northallerton` → `York and London`.
   - `SD` (`Hartlepool – Darlington (Sundays)`, `limited` piped): `Hartlepool` → `Stockton` → `Eaglescliffe` → `Darlington`.
   - **Heritage railways**: `NYMR` (`North Yorkshire Moors Railway`, `limited` piped) runs `Pickering†` → `Levisham†` → `Newtondale Halt†` → `Goathland†` → `Grosmont†` (`O` interchange) → `Whitby†` (`O` shared terminus, skipping `Sleights`/`Ruswarp`); `WR` (`Wensleydale Railway`, `limited` piped) branches west from `Northallerton` (`O` interchange) via `Scruton†` → `Leeming Bar†` → `Bedale†` → `Finghall Lane†` → `Leyburn†` → `Redmire†`.

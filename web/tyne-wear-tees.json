@@ -9,7 +9,7 @@
       "kind": "arrow",
       "label": "S",
       "x": 760,
-      "y": 1800
+      "y": 1740
     },
     "northallerton": {
       "id": "northallerton",
@@ -17,7 +17,7 @@
       "kind": "ring",
       "label": "SE",
       "x": 760,
-      "y": 1660,
+      "y": 1590,
       "badges": [
         "rail"
       ]
@@ -490,7 +490,7 @@
       "name": "Stockton",
       "kind": "ring",
       "label": "NW",
-      "x": 1180,
+      "x": 1110,
       "y": 1240
     },
     "thornaby": {
@@ -498,7 +498,7 @@
       "name": "Thornaby",
       "kind": "ring",
       "label": "SE",
-      "x": 1180,
+      "x": 1110,
       "y": 1320
     },
     "middlesbrough": {
@@ -506,69 +506,93 @@
       "name": "Middlesbrough",
       "kind": "ring",
       "label": "N",
-      "x": 1260,
+      "x": 1190,
       "y": 1320,
       "badges": [
         "rail"
       ]
     },
+    "bend-1230-1360": {
+      "id": "bend-1230-1360",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1230,
+      "y": 1360
+    },
     "james-cook": {
       "id": "james-cook",
       "name": "James Cook",
       "kind": "auto",
-      "label": "E",
-      "x": 1305,
-      "y": 1365
+      "label": "W",
+      "x": 1230,
+      "y": 1405
     },
     "marton": {
       "id": "marton",
       "name": "Marton",
       "kind": "auto",
-      "label": "W",
-      "x": 1305,
-      "y": 1420
+      "label": "E",
+      "x": 1230,
+      "y": 1450
     },
     "gypsy-lane": {
       "id": "gypsy-lane",
       "name": "Gypsy Lane",
       "kind": "auto",
-      "label": "E",
-      "x": 1305,
-      "y": 1475
+      "label": "W",
+      "x": 1230,
+      "y": 1495
     },
     "nunthorpe": {
       "id": "nunthorpe",
       "name": "Nunthorpe",
       "kind": "ring",
       "label": "E",
-      "x": 1305,
-      "y": 1530
+      "x": 1230,
+      "y": 1545
+    },
+    "nunthorpe-esk": {
+      "id": "nunthorpe-esk",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1230,
+      "y": 1580
     },
     "great-ayton": {
       "id": "great-ayton",
       "name": "Great Ayton",
       "kind": "auto",
-      "label": "NW",
-      "x": 1220,
-      "y": 1615,
+      "label": "W",
+      "x": 1230,
+      "y": 1640,
       "limited": true
     },
     "battersby": {
       "id": "battersby",
       "name": "Battersby",
       "kind": "auto",
-      "label": "NW",
-      "x": 1135,
+      "label": "W",
+      "x": 1230,
       "y": 1700,
       "limited": true
+    },
+    "bend-1230-1760": {
+      "id": "bend-1230-1760",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1230,
+      "y": 1760
     },
     "kildale": {
       "id": "kildale",
       "name": "Kildale",
       "kind": "auto",
-      "label": "W",
-      "x": 1135,
-      "y": 1765,
+      "label": "S",
+      "x": 1280,
+      "y": 1760,
       "limited": true
     },
     "commondale": {
@@ -576,8 +600,8 @@
       "name": "Commondale",
       "kind": "auto",
       "label": "N",
-      "x": 1190,
-      "y": 1765,
+      "x": 1330,
+      "y": 1760,
       "limited": true
     },
     "castleton-moor": {
@@ -585,8 +609,8 @@
       "name": "Castleton Moor",
       "kind": "auto",
       "label": "S",
-      "x": 1245,
-      "y": 1765,
+      "x": 1380,
+      "y": 1760,
       "limited": true
     },
     "danby": {
@@ -594,8 +618,8 @@
       "name": "Danby",
       "kind": "auto",
       "label": "N",
-      "x": 1300,
-      "y": 1765,
+      "x": 1430,
+      "y": 1760,
       "limited": true
     },
     "lealholm": {
@@ -603,8 +627,8 @@
       "name": "Lealholm",
       "kind": "auto",
       "label": "S",
-      "x": 1355,
-      "y": 1765,
+      "x": 1480,
+      "y": 1760,
       "limited": true
     },
     "glaisdale": {
@@ -612,8 +636,8 @@
       "name": "Glaisdale",
       "kind": "auto",
       "label": "N",
-      "x": 1410,
-      "y": 1765,
+      "x": 1530,
+      "y": 1760,
       "limited": true
     },
     "egton": {
@@ -621,8 +645,8 @@
       "name": "Egton",
       "kind": "auto",
       "label": "S",
-      "x": 1465,
-      "y": 1765,
+      "x": 1580,
+      "y": 1760,
       "limited": true
     },
     "grosmont": {
@@ -630,8 +654,8 @@
       "name": "Grosmont",
       "kind": "ring",
       "label": "N",
-      "x": 1520,
-      "y": 1765,
+      "x": 1630,
+      "y": 1760,
       "limited": true
     },
     "sleights": {
@@ -639,8 +663,8 @@
       "name": "Sleights",
       "kind": "auto",
       "label": "S",
-      "x": 1575,
-      "y": 1765,
+      "x": 1680,
+      "y": 1760,
       "limited": true
     },
     "ruswarp": {
@@ -648,8 +672,8 @@
       "name": "Ruswarp",
       "kind": "auto",
       "label": "N",
-      "x": 1630,
-      "y": 1765,
+      "x": 1730,
+      "y": 1760,
       "limited": true
     },
     "whitby": {
@@ -657,8 +681,8 @@
       "name": "Whitby",
       "kind": "ring",
       "label": "E",
-      "x": 1685,
-      "y": 1765,
+      "x": 1780,
+      "y": 1760,
       "limited": true
     },
     "bishop-auckland": {
@@ -706,7 +730,7 @@
       "name": "Dinsdale",
       "kind": "auto",
       "label": "N",
-      "x": 860,
+      "x": 850,
       "y": 1320
     },
     "allens-west": {
@@ -714,7 +738,7 @@
       "name": "Allens West",
       "kind": "auto",
       "label": "S",
-      "x": 980,
+      "x": 940,
       "y": 1320
     },
     "eaglescliffe": {
@@ -722,7 +746,7 @@
       "name": "Eaglescliffe",
       "kind": "ring",
       "label": "SE",
-      "x": 1100,
+      "x": 1030,
       "y": 1320
     },
     "south-bank": {
@@ -730,7 +754,7 @@
       "name": "South Bank",
       "kind": "auto",
       "label": "S",
-      "x": 1315,
+      "x": 1265,
       "y": 1320
     },
     "redcar-central": {
@@ -738,7 +762,7 @@
       "name": "Redcar Central",
       "kind": "auto",
       "label": "N",
-      "x": 1375,
+      "x": 1330,
       "y": 1320
     },
     "redcar-east": {
@@ -746,7 +770,7 @@
       "name": "Redcar East",
       "kind": "auto",
       "label": "S",
-      "x": 1435,
+      "x": 1395,
       "y": 1320
     },
     "longbeck": {
@@ -754,7 +778,7 @@
       "name": "Longbeck",
       "kind": "auto",
       "label": "N",
-      "x": 1495,
+      "x": 1460,
       "y": 1320
     },
     "marske": {
@@ -762,7 +786,7 @@
       "name": "Marske",
       "kind": "auto",
       "label": "S",
-      "x": 1555,
+      "x": 1525,
       "y": 1320
     },
     "saltburn": {
@@ -770,7 +794,7 @@
       "name": "Saltburn",
       "kind": "ring",
       "label": "E",
-      "x": 1615,
+      "x": 1590,
       "y": 1320
     },
     "sunderland-gc": {
@@ -798,7 +822,7 @@
       "name": "Yarm",
       "kind": "auto",
       "label": "SE",
-      "x": 1020,
+      "x": 950,
       "y": 1400
     },
     "pickering": {
@@ -806,8 +830,8 @@
       "name": "Pickering",
       "kind": "auto",
       "label": "E",
-      "x": 1520,
-      "y": 1975,
+      "x": 1630,
+      "y": 1970,
       "limited": true
     },
     "levisham": {
@@ -815,8 +839,8 @@
       "name": "Levisham",
       "kind": "auto",
       "label": "E",
-      "x": 1520,
-      "y": 1925,
+      "x": 1630,
+      "y": 1920,
       "limited": true
     },
     "newtondale-halt": {
@@ -824,8 +848,8 @@
       "name": "Newtondale Halt",
       "kind": "auto",
       "label": "E",
-      "x": 1520,
-      "y": 1875,
+      "x": 1630,
+      "y": 1870,
       "limited": true
     },
     "goathland": {
@@ -833,17 +857,17 @@
       "name": "Goathland",
       "kind": "auto",
       "label": "E",
-      "x": 1520,
-      "y": 1825,
+      "x": 1630,
+      "y": 1820,
       "limited": true
     },
-    "bend-710-1610": {
-      "id": "bend-710-1610",
+    "bend-710-1540": {
+      "id": "bend-710-1540",
       "name": "",
       "kind": "via",
       "label": "auto",
       "x": 710,
-      "y": 1610
+      "y": 1540
     },
     "scruton": {
       "id": "scruton",
@@ -851,7 +875,7 @@
       "kind": "auto",
       "label": "N",
       "x": 660,
-      "y": 1610,
+      "y": 1540,
       "limited": true
     },
     "leeming-bar": {
@@ -860,7 +884,7 @@
       "kind": "auto",
       "label": "S",
       "x": 600,
-      "y": 1610,
+      "y": 1540,
       "limited": true
     },
     "bedale": {
@@ -869,7 +893,7 @@
       "kind": "auto",
       "label": "N",
       "x": 540,
-      "y": 1610,
+      "y": 1540,
       "limited": true
     },
     "finghall-lane": {
@@ -878,7 +902,7 @@
       "kind": "auto",
       "label": "S",
       "x": 480,
-      "y": 1610,
+      "y": 1540,
       "limited": true
     },
     "leyburn": {
@@ -887,7 +911,7 @@
       "kind": "auto",
       "label": "N",
       "x": 420,
-      "y": 1610,
+      "y": 1540,
       "limited": true
     },
     "redmire": {
@@ -896,7 +920,7 @@
       "kind": "auto",
       "label": "W",
       "x": 360,
-      "y": 1610,
+      "y": 1540,
       "limited": true
     },
     "newcastle-airport": {
@@ -1411,8 +1435,8 @@
       "color": "#994409"
     },
     "NY": {
-      "name": "Teesside – Northallerton & York",
-      "color": "#4260a3"
+      "name": "TransPennine Express · Saltburn – York",
+      "color": "#c2185b"
     },
     "MG": {
       "name": "Metro · Green Line",
@@ -1578,6 +1602,7 @@
         "stockton",
         "thornaby",
         "middlesbrough",
+        "bend-1230-1360",
         "james-cook",
         "marton",
         "gypsy-lane",
@@ -1597,9 +1622,10 @@
     {
       "line": "DC",
       "stops": [
-        "nunthorpe",
+        "nunthorpe-esk",
         "great-ayton",
         "battersby",
+        "bend-1230-1760",
         "kildale",
         "commondale",
         "castleton-moor",
@@ -1725,7 +1751,7 @@
       "line": "WR",
       "stops": [
         "northallerton",
-        "bend-710-1610",
+        "bend-710-1540",
         "scruton",
         "leeming-bar",
         "bedale",
@@ -1884,6 +1910,11 @@
       "internal"
     ],
     [
+      "nunthorpe",
+      "nunthorpe-esk",
+      "internal"
+    ],
+    [
       "manors-rail",
       "manors-metro",
       "walk"
@@ -1975,11 +2006,11 @@
           1365
         ],
         [
-          975,
+          905,
           1365
         ],
         [
-          1072,
+          1002,
           1268
         ],
         [
@@ -1993,7 +2024,7 @@
       ],
       "label": {
         "text": "River Tees",
-        "x": 885,
+        "x": 830,
         "y": 1365,
         "angle": 0,
         "size": 12
