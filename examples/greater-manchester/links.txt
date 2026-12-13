@@ -1,0 +1,10 @@
+manchester-piccadilly > piccadilly-metrolink | internal
+manchester-victoria > victoria-metrolink | internal
+deansgate > deansgate-castlefield | internal
+rochdale > rochdale-railway-station | internal
+manchester-airport > manchester-airport-metrolink | internal
+wigan-wallgate > wigan-north-western | walk
+new-mills-central > new-mills-newtown | walk
+ashton-under-lyne > ashton-under-lyne-metrolink | walk
+eccles > eccles-metrolink | walk
+east-didsbury > east-didsbury-metrolink | walk

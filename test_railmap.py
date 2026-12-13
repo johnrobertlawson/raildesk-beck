@@ -22,8 +22,15 @@ class ProjectTests(unittest.TestCase):
             rebuilt = build(tmp)
         self.assertEqual(project, rebuilt)
 
+    def test_roundtrip_greater_manchester(self):
+        project = load(ROOT / "web/greater-manchester.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            unpack(project, tmp)
+            rebuilt = build(tmp)
+        self.assertEqual(project, rebuilt)
+
     def test_examples_strictly_octilinear(self):
-        for rel in ("web/strathclyde.json", "web/tyne-wear-tees.json"):
+        for rel in ("web/strathclyde.json", "web/tyne-wear-tees.json", "web/greater-manchester.json"):
             project = load(ROOT / rel)
             stations = project["stations"]
             for route in project["routes"]:

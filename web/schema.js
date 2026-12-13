@@ -25,6 +25,8 @@
   const VALID_KINDS = new Set(['auto', 'ring', 'arrow', 'via']);
   const VALID_LABELS = new Set(['auto', 'NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S']);
   const VALID_STATUSES = new Set(['open', 'limited', 'proposal']);
+  const VALID_LINE_STYLES = new Set(['solid', 'double']);
+  const VALID_ORIENTATIONS = new Set(['landscape', 'portrait', 'auto']);
   const VALID_LINKS = new Set(['internal', 'walk']);
   const VALID_BADGES = new Set(['airport', 'ferry', 'rail', 'subway']);
   const HEX_RE = /^#[0-9a-f]{6}$/i;
@@ -89,6 +91,27 @@
       }
       line.color = line.color.toLowerCase();
       line.name = String(line.name || lid);
+      const st = (line.style || 'solid').trim().toLowerCase();
+      if (!VALID_LINE_STYLES.has(st)) {
+        throw new Error('Invalid line style for ' + lid + ': ' + line.style);
+      }
+      if (st === 'double') {
+        line.style = 'double';
+      } else {
+        delete line.style;
+      }
+    }
+
+    if (p.orientation != null) {
+      const ori = String(p.orientation).trim().toLowerCase();
+      if (!VALID_ORIENTATIONS.has(ori)) {
+        throw new Error('Invalid page orientation: ' + p.orientation);
+      }
+      if (ori === 'landscape') {
+        delete p.orientation;
+      } else {
+        p.orientation = ori;
+      }
     }
 
     for (const r of p.routes) {
@@ -192,7 +215,9 @@
 
     const routeRows = p.routes.map(r => {
       const line = p.lines[r.line];
-      const header = [r.line, line.name, line.color, r.status || 'open'].join(' | ');
+      const parts = [r.line, line.name, line.color, r.status || 'open'];
+      if (line.style === 'double') parts.push('double');
+      const header = parts.join(' | ');
       const stops = r.stops.map(k => (r.skip?.includes(k) ? '~' : '') + k).join(' > ');
       return header + ' : ' + stops;
     });
@@ -255,19 +280,28 @@
         .slice(0, sep)
         .split('|')
         .map(v => v.trim());
-      const [lineId, name, colorRaw, status] =
-        spec.length === 4
+      const [lineId, name, colorRaw, status, styleRaw] =
+        spec.length === 5
           ? spec
-          : [spec[0], spec[0], spec[1] || '#17678a', spec[2] || 'open'];
+          : spec.length === 4
+          ? [...spec, 'solid']
+          : [spec[0], spec[0], spec[1] || '#17678a', spec[2] || 'open', 'solid'];
       const color = (colorRaw || '').toLowerCase();
+      const style = (styleRaw || 'solid').toLowerCase();
 
-      if (!lineId || !HEX_RE.test(color) || !VALID_STATUSES.has(status)) {
-        throw new Error('Check line family, #rrggbb colour, and status (open/limited/proposal): ' + raw);
+      if (!lineId || !HEX_RE.test(color) || !VALID_STATUSES.has(status) || !VALID_LINE_STYLES.has(style)) {
+        throw new Error('Check line family, #rrggbb colour, status (open/limited/proposal), and style (solid/double): ' + raw);
       }
-      if (lines[lineId] && (lines[lineId].color !== color || lines[lineId].name !== name)) {
+      const lineDef = style === 'double' ? { name, color, style } : { name, color };
+      if (
+        lines[lineId] &&
+        (lines[lineId].color !== lineDef.color ||
+          lines[lineId].name !== lineDef.name ||
+          (lines[lineId].style || 'solid') !== (lineDef.style || 'solid'))
+      ) {
         throw new Error('Inconsistent line family definition: ' + lineId);
       }
-      lines[lineId] = { name, color };
+      lines[lineId] = lineDef;
 
       const skip = [];
       const stops = raw
@@ -356,6 +390,9 @@
     };
     if (Array.isArray(meta.water) && meta.water.length) {
       assembled.water = cloneProject(meta.water);
+    }
+    if (meta.orientation) {
+      assembled.orientation = meta.orientation;
     }
     return validateProject(assembled);
   }
@@ -531,6 +568,8 @@
     VALID_KINDS,
     VALID_LABELS,
     VALID_STATUSES,
+    VALID_LINE_STYLES,
+    VALID_ORIENTATIONS,
     VALID_LINKS,
     VALID_BADGES,
     cloneProject,

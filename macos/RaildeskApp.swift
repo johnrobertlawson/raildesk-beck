@@ -3,9 +3,9 @@ import Foundation
 import UniformTypeIdentifiers
 import WebKit
 
-// Exact ISO A3 landscape dimensions in PostScript points (72 pt / 25.4 mm)
-private let A3_WIDTH_PT: CGFloat = 420.0 * 72.0 / 25.4   // 1190.5512 pt
-private let A3_HEIGHT_PT: CGFloat = 297.0 * 72.0 / 25.4  // 841.8898 pt
+// Exact ISO A3 dimensions in PostScript points (72 pt / 25.4 mm)
+private let A3_LONG_PT: CGFloat = 420.0 * 72.0 / 25.4   // 1190.5512 pt
+private let A3_SHORT_PT: CGFloat = 297.0 * 72.0 / 25.4  // 841.8898 pt
 
 // MARK: - Embedded Web Bundle URL Scheme (raildesk://app/...)
 
@@ -97,11 +97,31 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
 final class VectorPDFExporter: NSObject, WKNavigationDelegate {
     private var printWebView: WKWebView?
     private var completion: ((Result<Data, Error>) -> Void)?
+    private var pageWidthPt: CGFloat = A3_LONG_PT
+    private var pageHeightPt: CGFloat = A3_SHORT_PT
+
+    private static func isPortraitSVG(_ svgMarkup: String) -> Bool {
+        guard let range = svgMarkup.range(of: #"viewBox="[^"]+""#, options: .regularExpression) else {
+            return false
+        }
+        let attr = svgMarkup[range]
+        let nums = attr
+            .replacingOccurrences(of: "viewBox=\"", with: "")
+            .replacingOccurrences(of: "\"", with: "")
+            .split(whereSeparator: { $0 == " " || $0 == "," })
+            .compactMap { Double($0) }
+        return nums.count == 4 && nums[3] > nums[2]
+    }
 
     func renderSVGToA3PDF(svgMarkup: String, completion: @escaping (Result<Data, Error>) -> Void) {
         self.completion = completion
+        let portrait = Self.isPortraitSVG(svgMarkup)
+        self.pageWidthPt = portrait ? A3_SHORT_PT : A3_LONG_PT
+        self.pageHeightPt = portrait ? A3_LONG_PT : A3_SHORT_PT
+        let pageSizeCSS = portrait ? "297mm 420mm" : "420mm 297mm"
+
         let config = WKWebViewConfiguration()
-        let rect = CGRect(x: 0, y: 0, width: A3_WIDTH_PT, height: A3_HEIGHT_PT)
+        let rect = CGRect(x: 0, y: 0, width: pageWidthPt, height: pageHeightPt)
         let wv = WKWebView(frame: rect, configuration: config)
         wv.navigationDelegate = self
         self.printWebView = wv
@@ -114,18 +134,18 @@ final class VectorPDFExporter: NSObject, WKNavigationDelegate {
         <head>
         <meta charset="utf-8">
         <style>
-          @page { size: 420mm 297mm; margin: 0; }
+          @page { size: \(pageSizeCSS); margin: 0; }
           html, body {
             margin: 0;
             padding: 0;
-            width: \(A3_WIDTH_PT)px;
-            height: \(A3_HEIGHT_PT)px;
+            width: \(pageWidthPt)px;
+            height: \(pageHeightPt)px;
             overflow: hidden;
             background: #ffffff;
           }
           .sheet {
-            width: \(A3_WIDTH_PT)px;
-            height: \(A3_HEIGHT_PT)px;
+            width: \(pageWidthPt)px;
+            height: \(pageHeightPt)px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -150,7 +170,7 @@ final class VectorPDFExporter: NSObject, WKNavigationDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
             guard let self = self else { return }
             let pdfConfig = WKPDFConfiguration()
-            pdfConfig.rect = CGRect(x: 0, y: 0, width: A3_WIDTH_PT, height: A3_HEIGHT_PT)
+            pdfConfig.rect = CGRect(x: 0, y: 0, width: self.pageWidthPt, height: self.pageHeightPt)
             webView.createPDF(configuration: pdfConfig) { result in
                 let cb = self.completion
                 self.completion = nil
@@ -535,7 +555,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
     // MARK: Native Menu Bar
 
     private func sendMenuAction(_ cmd: String) {
-        if cmd == "new" || cmd == "strathclyde" || cmd == "tyne-wear-tees" || cmd == "junction" {
+        if cmd == "new" || cmd == "greater-manchester" || cmd == "strathclyde" || cmd == "tyne-wear-tees" || cmd == "junction" {
             currentFileURL = nil
         }
         webView.evaluateJavaScript("window.railAPI && window.railAPI.menuAction('\(cmd)');")
@@ -573,6 +593,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
         fileMenu.addItem(makeItem("New Custom Network", cmd: "new", key: "n"))
         fileMenu.addItem(makeItem("Open Project JSON…", cmd: "open", key: "o"))
         fileMenu.addItem(.separator())
+        fileMenu.addItem(makeItem("Load Greater Manchester Rail & Metrolink", cmd: "greater-manchester"))
         fileMenu.addItem(makeItem("Load Strathclyde Rail Starter", cmd: "strathclyde"))
         fileMenu.addItem(makeItem("Load Tyne-Wear-Tees Rail & Metro", cmd: "tyne-wear-tees"))
         fileMenu.addItem(makeItem("Load Exchange Junction Study", cmd: "junction"))

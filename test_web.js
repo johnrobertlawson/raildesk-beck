@@ -77,15 +77,28 @@ function runTests() {
   assert.ok(twtSvg.includes('River Wear'), 'River Wear rendered');
   assert.ok(twtSvg.includes('River Tees'), 'River Tees rendered');
   assert.ok(twtSvg.includes('†</tspan>'), 'Tyne-Wear-Tees limited service daggers rendered');
-  assert.ok(twtSvg.includes('stroke-dasharray='), 'Tyne-Wear-Tees piped wye/limited tracks rendered');
-  assert.ok(twtSvg.includes('Stillington'), 'Stillington diversionary branch in legend');
+  assert.ok(twtSvg.includes('stroke-dasharray='), 'Tyne-Wear-Tees piped/dashed tracks rendered');
+  assert.ok(!twt.lines.ST && !twtSvg.includes('Stillington'), 'Stillington diversionary branch removed');
+  assert.ok(!twt.routes.some(r => r.line === 'NY' && r.status === 'limited'), 'Darlington–Yarm diversionary chord removed');
   assert.ok(twtSvg.includes('Grand Central'), 'Grand Central route in legend');
+  assert.ok(twtSvg.includes('North Yorkshire Moors Railway'), 'NYMR heritage line rendered');
+  assert.ok(twtSvg.includes('Wensleydale Railway'), 'Wensleydale Railway heritage line rendered');
+  assert.ok(twt.stations.wetheral, 'Wetheral stop on Tyne Valley included');
   assert.ok(
     twt.stations.nunthorpe && twt.stations.nunthorpe.kind === 'ring' &&
     twt.routes.some(r => r.line === 'DC' && r.status === 'open' && r.stops.at(-1) === 'nunthorpe') &&
-    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops[0] === 'nunthorpe' && r.stops.at(-1) === 'whitby'),
-    'Nunthorpe acts as DC semi-terminus with piped continuation to Whitby'
+    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops[0] === 'nunthorpe' && r.stops.at(-1) === 'whitby' && r.stops.length === 14),
+    'Nunthorpe acts as DC semi-terminus with piped continuation through all 14 Esk Valley stops to Whitby'
   );
+  assert.ok(
+    twt.stations['sunderland-gc'] && twt.links.some(([a, b, k]) => a === 'sunderland' && b === 'sunderland-gc' && k === 'internal'),
+    'Grand Central terminates at dedicated Sunderland O-O port'
+  );
+  assert.equal(twt.stations.morpeth.kind, 'auto', 'Morpeth is a standard tick, not a ring interchange');
+  assert.equal(twt.lines.MG.style, 'double', 'Metro Green uses double parallel line style');
+  assert.equal(twt.lines.MY.style, 'double', 'Metro Yellow uses double parallel line style');
+  assert.equal(twt.lines.WM.style, 'double', 'Washington Metro Loop uses double line style');
+  assert.equal(twt.orientation, 'portrait', 'Tyne-Wear-Tees uses portrait A3 orientation');
   assert.ok(
     twt.routes.some(r => r.line === 'NL' && r.status === 'proposal' && r.stops.includes('newbiggin-by-the-sea')),
     'Northumberland Line Phase 2 proposal to Woodhorn & Newbiggin-by-the-Sea included'
@@ -95,10 +108,11 @@ function runTests() {
     twt.stations['manors-metro'] && twt.stations['manors-metro'].name === 'Manors (Metro)',
     'Manors (Metro) interchange port is named'
   );
-  // Multi-track arrow termini (Carlisle: TV+DC, York: EC+GC+NY) draw compact chevron per lane
-  assert.ok(twtSvg.includes('M -8.8 -3.4 L 0.5 0 L -8.8 3.4'), 'Multi-track continuation arrows draw per-lane chevrons');
-  // Corner tick at Gateshead (1265,775) should anchor onto the rounded corner curve (~1271.25,768.75), not raw vertex
-  assert.ok(!twtSvg.includes('x1="1265.00" y1="775.00"'), 'Corner tick anchors to rounded curve midpoint');
+  // Uniform full-size continuation arrows across single- and multi-track termini
+  assert.ok(twtSvg.includes('M -13.5 -8.2 L 0.5 0 L -13.5 8.2'), 'Uniform full-size continuation arrows rendered');
+  assert.ok(!twtSvg.includes('M -8.8 -3.4 L 0.5 0 L -8.8 3.4'), 'Legacy small multi-track arrows removed');
+  // Corner tick at Gateshead (705,775) should anchor onto the rounded corner curve, not raw vertex
+  assert.ok(!twtSvg.includes('x1="705.00" y1="775.00"'), 'Corner tick anchors to rounded curve midpoint');
 
   // 6. Regression guard: no micro-kink fillets on straight trunks in curated maps or synthetic branch merges
   const assertNoMicroKinks = (svgText, label) => {
@@ -124,6 +138,34 @@ function runTests() {
   };
   assertNoMicroKinks(makeMap(strath, true), 'strathclyde');
   assertNoMicroKinks(twtSvg, 'tyne-wear-tees');
+
+  // 7. Verify Greater Manchester roundtrip, all 99 Metrolink stops, wye junctions & Beck features
+  const gmRaw = JSON.parse(fs.readFileSync(path.join(__dirname, 'web/greater-manchester.json'), 'utf8'));
+  const gm = Schema.validateProject(Schema.cloneProject(gmRaw));
+  const gmSer = Schema.serializeFiles(gm);
+  const gmRebuilt = Schema.parseProject(gm.title, gmSer.csv, gmSer.routes, gmSer.links, gm);
+  assert.deepEqual(gmRebuilt.stations, gm.stations, 'Greater Manchester stations roundtrip cleanly');
+  assert.deepEqual(gmRebuilt.routes, gm.routes, 'Greater Manchester routes roundtrip cleanly');
+  assert.deepEqual(gmRebuilt.links, gm.links, 'Greater Manchester links roundtrip cleanly');
+
+  const mlLines = new Set(['MB', 'MA', 'MR', 'MN', 'MY', 'MT']);
+  const mlStopIds = new Set();
+  for (const r of gm.routes) {
+    if (!mlLines.has(r.line)) continue;
+    for (const sid of r.stops) {
+      if (gm.stations[sid].kind !== 'via' && !(r.skip || []).includes(sid)) mlStopIds.add(sid);
+    }
+  }
+  assert.equal(mlStopIds.size, 99, 'All 99 operational Manchester Metrolink stops are depicted');
+
+  const gmSvg = makeMap(gm, { proposals: true, water: true });
+  assert.ok(gmSvg.includes('Manchester Ship Canal'), 'Manchester Ship Canal rendered');
+  assert.ok(gmSvg.includes('River Irwell'), 'River Irwell rendered');
+  assert.ok(gmSvg.includes('River Mersey'), 'River Mersey rendered');
+  assert.ok(gmSvg.includes('†</tspan>'), 'Greater Manchester restricted-call daggers rendered');
+  assert.ok(gmSvg.includes('Reddish South'), 'Saturday parliamentary stop Reddish South depicted');
+  assert.ok(gmSvg.includes('Exchange Square'), 'Second City Crossing stop Exchange Square depicted');
+  assertNoMicroKinks(gmSvg, 'greater-manchester');
 
   const trunkMerge = Schema.parseProject(
     'Trunk Merge',

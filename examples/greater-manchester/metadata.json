@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "title": "Greater Manchester Rail & Metrolink",
+  "subtitle": "Regional rail, Bee Network & Metrolink  ·  Beck schematic edition",
+  "water": [
+    {
+      "id": "manchester-ship-canal-irwell",
+      "name": "Manchester Ship Canal & River Irwell",
+      "kind": "river",
+      "width": 16,
+      "radius": 40,
+      "points": [
+        [
+          210,
+          1115
+        ],
+        [
+          480,
+          1115
+        ],
+        [
+          585,
+          1010
+        ],
+        [
+          990,
+          1010
+        ],
+        [
+          1190,
+          1010
+        ],
+        [
+          1190,
+          675
+        ],
+        [
+          1045,
+          530
+        ],
+        [
+          1045,
+          210
+        ]
+      ],
+      "label": {
+        "text": "Manchester Ship Canal",
+        "x": 780,
+        "y": 1010,
+        "angle": 0,
+        "size": 12.0
+      }
+    },
+    {
+      "id": "river-irwell-label",
+      "name": "River Irwell",
+      "kind": "river",
+      "width": 14,
+      "radius": 36,
+      "points": [
+        [
+          1045,
+          530
+        ],
+        [
+          1045,
+          210
+        ]
+      ],
+      "label": {
+        "text": "River Irwell",
+        "x": 1045,
+        "y": 365,
+        "angle": -90,
+        "size": 11.5
+      }
+    },
+    {
+      "id": "river-mersey",
+      "name": "River Mersey",
+      "kind": "river",
+      "width": 13,
+      "radius": 38,
+      "points": [
+        [
+          1670,
+          1472
+        ],
+        [
+          945,
+          1472
+        ],
+        [
+          735,
+          1262
+        ],
+        [
+          535,
+          1262
+        ],
+        [
+          480,
+          1115
+        ]
+      ],
+      "label": {
+        "text": "River Mersey",
+        "x": 1190,
+        "y": 1472,
+        "angle": 0,
+        "size": 11.5
+      }
+    }
+  ],
+  "sources": [
+    [
+      "Transport for Greater Manchester — Bee Network Rail & Metrolink maps",
+      "https://tfgm.com/public-transport/maps"
+    ],
+    [
+      "Manchester Metrolink network & 99 tram stops guide",
+      "https://tfgm.com/tram"
+    ],
+    [
+      "Greater Manchester Railzone stations & Bee Network Rail integration",
+      "https://tfgm.com/tickets-and-passes/railzone"
+    ],
+    [
+      "Northern Trains North West regional timetables",
+      "https://www.northernrailway.co.uk/travel/timetables"
+    ],
+    [
+      "TransPennine Express North & Scottish corridor routes",
+      "https://www.tpexpress.co.uk/travel-updates/timetables"
+    ],
+    [
+      "Golborne new railway station & Stockport / Heywood Bee Network pipeline",
+      "https://tfgm.com/projects"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": [
+    "Scope: Greater Manchester Bee Network Rail / National Rail commuter and regional corridors plus all 99 operational Manchester Metrolink tram stops across both city-centre crossings (First City Crossing via Market Street and Second City Crossing via Exchange Square).",
+    "Junction & wye conventions: unidirectional branches peel off at 45° in the true direction of travel (Ordsall Chord, Windsor Link, Guide Bridge, Romiley, Hazel Grove Chord, St Werburgh's Road, Cornbrook); true triangular junctions are drawn as explicit wye triangles at Dinting–Glossop–Hadfield, Todmorden Curve, and Harbour City–MediaCityUK–Broadway.",
+    "Parliamentary & limited services: piped (chequered) tracks mark the Saturday-only Stockport–Reddish South†–Denton†–Guide Bridge–Stalybridge parliamentary service, Hazel Grove–Hope Valley express chord, early/late direct chords at Dinting–Hadfield and Harbour City–Broadway, and Todmorden east curve; restricted-call stations carry the † superscript (Ardwick†, Clifton†, Entwistle†, Reddish South†, Denton†, Dove Holes†).",
+    "Interchange vocabulary: uniform white O–O stadiums join internal rail–tram hubs (Piccadilly, Victoria, Deansgate / Deansgate-Castlefield, Manchester Airport, Rochdale) while parallel capsules mark shared rail–tram platforms (Navigation Road, Altrincham) and pecked connectors mark named street walks (Wigan Wallgate ↔ Wigan North Western, New Mills Central ↔ New Mills Newtown, Ashton-under-Lyne, Eccles, East Didsbury).",
+    "Proposed Bee Network corridors: hollow cased strokes depict Golborne station on the Wigan–Chat Moss corridor, the Stockport Metrolink extension via Heaton Mersey & Cheadle, and the Bury–Heywood–Castleton–Rochdale Tram-Train pathfinder."
+  ]
+}

@@ -1,7 +1,8 @@
 {
   "version": 1,
   "title": "Tyne-Wear-Tees Rail",
-  "subtitle": "Regional rail, Tyne & Wear Metro & indicative corridors  ·  Beck schematic edition",
+  "subtitle": "Regional rail, Tyne & Wear Metro & heritage connections  ·  Beck schematic edition",
+  "orientation": "portrait",
   "water": [
     {
       "id": "river-tyne",
@@ -11,29 +12,29 @@
       "radius": 38,
       "points": [
         [
-          350,
+          140,
           668
         ],
         [
-          1240,
+          680,
           668
         ],
         [
-          1280,
+          720,
           668
         ],
         [
-          1960,
+          1400,
           668
         ],
         [
-          2020,
+          1460,
           608
         ]
       ],
       "label": {
         "text": "River Tyne",
-        "x": 860,
+        "x": 420,
         "y": 668,
         "angle": 0,
         "size": 12.5
@@ -47,29 +48,29 @@
       "radius": 35,
       "points": [
         [
-          1190,
+          630,
           930
         ],
         [
-          1250,
+          690,
           990
         ],
         [
-          1390,
+          830,
           990
         ],
         [
-          1468,
+          908,
           912
         ],
         [
-          1980,
+          1420,
           912
         ]
       ],
       "label": {
         "text": "River Wear",
-        "x": 1690,
+        "x": 1130,
         "y": 912,
         "angle": 0,
         "size": 11.5
@@ -83,29 +84,29 @@
       "radius": 38,
       "points": [
         [
-          1180,
+          620,
           1365
         ],
         [
-          1535,
+          975,
           1365
         ],
         [
-          1632,
+          1072,
           1268
         ],
         [
-          1960,
+          1400,
           1268
         ],
         [
-          2010,
+          1450,
           1218
         ]
       ],
       "label": {
         "text": "River Tees",
-        "x": 1445,
+        "x": 885,
         "y": 1365,
         "angle": 0,
         "size": 12
@@ -134,12 +135,16 @@
       "https://www.grandcentralrail.com/"
     ],
     [
-      "Esk Valley Railway (Middlesbrough–Whitby & Sunday through trains)",
+      "Esk Valley Railway (Middlesbrough–Whitby & all 14 stations)",
       "https://www.eskvalleyrailway.co.uk/"
     ],
     [
-      "Stillington Branch (ECML Ferryhill–Norton/Stockton diversions)",
-      "https://www.railfuture.org.uk/"
+      "North Yorkshire Moors Railway (Pickering–Grosmont–Whitby)",
+      "https://www.nymr.co.uk/"
+    ],
+    [
+      "Wensleydale Railway (Northallerton–Leeming Bar–Leyburn–Redmire)",
+      "https://wensleydale-railway.co.uk/"
     ],
     [
       "Washington Metro Loop & Leamside Line proposals",
@@ -151,10 +156,10 @@
     ]
   ],
   "notes": [
-    "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central, and Tees/Esk Valley corridors, with negotiable limits (Berwick/Edinburgh, Carlisle, York/London, Saltburn, and Whitby).",
-    "Junction conventions: T-like junctions sweep at 45° in the primary direction of travel (Benton North Jct, Darlington, Pelaw, South Gosforth, Middlesbrough); two-way triangles form wye junctions in Teesside (Stockton–Eaglescliffe–Thornaby) and at Northallerton (with rare/diversionary chords piped).",
-    "Nunthorpe semi-terminus: regular Northern Durham Coast services terminate at the Nunthorpe O interchange while lower-frequency piped/dashed services on the same line continue south to Great Ayton, Battersby, and Whitby.",
-    "Limited & diversionary services: piped (chequered) tracks mark Chathill locals north of Morpeth, occasional Carlisle–Durham Coast through trains west of Hexham, Esk Valley services beyond Nunthorpe to Whitby, Sunday Hartlepool–Darlington services via Stockton, the Stillington ECML diversionary branch (merging onto the ECML south of Durham without a stop), and rare wye chords.",
-    "Proposed corridors: hollow strokes show the Northumberland Line Phase 2 extension (Ashington–Woodhorn–Newbiggin-by-the-Sea), Washington Metro Loop (Pelaw–Washington–South Hylton), and wider Leamside Line heavy-rail corridor."
+    "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central, Tees/Esk Valley corridors, and connecting heritage lines (North Yorkshire Moors Railway at Grosmont/Whitby; Wensleydale Railway from Northallerton), framed in A3 portrait.",
+    "Line styles: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro (DLR/Tube convention); piped chequered strokes mark limited/heritage schedules; dashed strokes show proposed corridors (dashed double-line for Washington Metro Loop, dashed single-line for Leamside and Northumberland Line Phase 2).",
+    "Termini & interchanges: single-line termini carry flat T end-bars; shared termini (Saltburn, Whitby) and Grand Central's Sunderland terminus (dedicated linked O–O port) use O-interchange symbols.",
+    "Beck geographic poetic licence: the Tyne Valley corridor sweeps 45° SW west of Hexham toward Carlisle (including Wetheral), and the Esk Valley branch runs south to Nunthorpe/Battersby then east across the bottom-right with all 14 operational stops to Whitby.",
+    "Heritage connections: North Yorkshire Moors Railway interchanges directly with National Rail at Grosmont and runs through to Whitby (skipping Sleights/Ruswarp); Wensleydale Railway connects west from Northallerton via Scruton and Leeming Bar to Redmire (seasonal/heritage timetable)."
   ]
 }

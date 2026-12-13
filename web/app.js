@@ -315,7 +315,11 @@ function refresh() {
 
 async function loadPreset(id) {
   let proj;
-  if (id === 'strathclyde') {
+  if (id === 'greater-manchester') {
+    const resp = await fetch('greater-manchester.json');
+    if (!resp.ok) throw new Error('Could not load greater-manchester.json');
+    proj = await resp.json();
+  } else if (id === 'strathclyde') {
     const resp = await fetch('strathclyde.json');
     if (!resp.ok) throw new Error('Could not load strathclyde.json');
     proj = await resp.json();
@@ -333,7 +337,9 @@ async function loadPreset(id) {
   P = validateProject(proj);
   highlightLine = null;
   selected =
-    id === 'strathclyde' && P.stations['partick']
+    id === 'greater-manchester' && P.stations['manchester-piccadilly']
+      ? 'manchester-piccadilly'
+      : id === 'strathclyde' && P.stations['partick']
       ? 'partick'
       : id === 'tyne-wear-tees' && P.stations['newcastle']
       ? 'newcastle'
@@ -525,13 +531,16 @@ async function exportPDF(download = true) {
   try {
     const elem = holder.querySelector('svg');
     const [, , w, h] = elem.getAttribute('viewBox').split(' ').map(Number);
+    const isPortrait = h > w;
+    const pageW = isPortrait ? 297 : 420;
+    const pageH = isPortrait ? 420 : 297;
     const pdf = new jspdf.jsPDF({
-      orientation: 'landscape',
+      orientation: isPortrait ? 'portrait' : 'landscape',
       unit: 'mm',
       format: 'a3',
       compress: true,
     });
-    const scale = Math.min(410 / w, 289 / h);
+    const scale = Math.min((pageW - 10) / w, (pageH - 8) / h);
     pdf.setProperties({
       title: P.title,
       author: 'Raildesk',
@@ -539,8 +548,8 @@ async function exportPDF(download = true) {
       creator: 'Raildesk Schematic Editor',
     });
     await pdf.svg(elem, {
-      x: (420 - w * scale) / 2,
-      y: (297 - h * scale) / 2,
+      x: (pageW - w * scale) / 2,
+      y: (pageH - h * scale) / 2,
       width: w * scale,
       height: h * scale,
     });
@@ -1013,6 +1022,7 @@ window.railAPI = {
   },
   menuAction(cmd) {
     if (cmd === 'new') loadPreset('blank');
+    else if (cmd === 'greater-manchester') loadPreset('greater-manchester');
     else if (cmd === 'strathclyde') loadPreset('strathclyde');
     else if (cmd === 'tyne-wear-tees') loadPreset('tyne-wear-tees');
     else if (cmd === 'junction') loadPreset('junction');
@@ -1050,7 +1060,7 @@ window.railAPI = {
 };
 
 window.ready = guard(async () => {
-  await loadPreset('strathclyde');
+  await loadPreset('greater-manchester');
   const projectParam = new URLSearchParams(location.search).get('project');
   if (projectParam === 'local') {
     const response = await fetch('local-project.json');

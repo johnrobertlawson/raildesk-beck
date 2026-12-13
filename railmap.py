@@ -38,6 +38,8 @@ CSV_FIELDS = [
 VALID_KINDS = {"auto", "ring", "arrow", "via"}
 VALID_LABELS = {"auto", "N", "S", "E", "W", "NE", "NW", "SE", "SW"}
 VALID_STATUSES = {"open", "limited", "proposal"}
+VALID_LINE_STYLES = {"solid", "double"}
+VALID_ORIENTATIONS = {"landscape", "portrait", "auto"}
 VALID_LINKS = {"internal", "walk"}
 VALID_BADGES = {"airport", "ferry", "rail", "subway"}
 HEX_COLOR_RE = re.compile(r"^#[\da-fA-F]{6}$")
@@ -140,7 +142,13 @@ def normalize_project(project: dict[str, Any]) -> dict[str, Any]:
         color = str(lraw.get("color") or "").strip()
         if not HEX_COLOR_RE.fullmatch(color):
             raise ValueError(f"Invalid #rrggbb colour {color!r} on line {lid!r}")
-        lines[lid] = {"name": str(lraw.get("name") or lid), "color": color.lower()}
+        style = str(lraw.get("style") or "solid").strip().lower()
+        if style not in VALID_LINE_STYLES:
+            raise ValueError(f"Invalid line style {style!r} on line {lid!r}")
+        entry: dict[str, str] = {"name": str(lraw.get("name") or lid), "color": color.lower()}
+        if style == "double":
+            entry["style"] = "double"
+        lines[lid] = entry
 
     routes: list[dict[str, Any]] = []
     for r in routes_in:
@@ -177,11 +185,17 @@ def normalize_project(project: dict[str, Any]) -> dict[str, Any]:
         "routes": routes,
         "links": links,
     }
+    if "orientation" in project and project["orientation"] is not None:
+        ori = str(project["orientation"]).strip().lower()
+        if ori not in VALID_ORIENTATIONS:
+            raise ValueError(f"Invalid page orientation: {ori!r}")
+        if ori != "landscape":
+            result["orientation"] = ori
     for extra_key in ("water", "sources", "notes"):
         if extra_key in project and project[extra_key] is not None:
             result[extra_key] = project[extra_key]
     for key, val in project.items():
-        if key not in result:
+        if key not in result and key != "orientation":
             result[key] = val
     return result
 
@@ -213,7 +227,10 @@ def unpack(project: dict[str, Any], folder: str | Path) -> None:
     route_lines: list[str] = []
     for route in project["routes"]:
         line = project["lines"][route["line"]]
-        header = " | ".join([route["line"], line["name"], line["color"], route.get("status", "open")])
+        parts = [route["line"], line["name"], line["color"], route.get("status", "open")]
+        if line.get("style") == "double":
+            parts.append("double")
+        header = " | ".join(parts)
         skip_set = set(route.get("skip") or [])
         stops_str = " > ".join(("~" if sid in skip_set else "") + sid for sid in route["stops"])
         route_lines.append(f"{header} : {stops_str}")
@@ -275,21 +292,29 @@ def build(folder: str | Path) -> dict[str, Any]:
             raise ValueError(f"Missing ':' separator in route: {raw_line}")
         header, body = stripped.split(":", 1)
         spec = [part.strip() for part in header.split("|")]
-        if len(spec) == 4:
+        if len(spec) == 5:
+            lid, name, color, status, style = spec
+        elif len(spec) == 4:
             lid, name, color, status = spec
+            style = "solid"
         elif 1 <= len(spec) <= 3:
             lid = name = spec[0]
             color = spec[1] if len(spec) > 1 else "#17678a"
             status = spec[2] if len(spec) > 2 else "open"
+            style = "solid"
         else:
             raise ValueError(f"Bad route header: {header}")
 
         color = color.lower()
-        if not lid or not HEX_COLOR_RE.fullmatch(color) or status not in VALID_STATUSES:
-            raise ValueError(f"Bad colour or status in route header: {header}")
-        if lid in lines and lines[lid] != {"name": name, "color": color}:
+        style = style.lower()
+        if not lid or not HEX_COLOR_RE.fullmatch(color) or status not in VALID_STATUSES or style not in VALID_LINE_STYLES:
+            raise ValueError(f"Bad colour, status, or style in route header: {header}")
+        line_def: dict[str, str] = {"name": name, "color": color}
+        if style == "double":
+            line_def["style"] = "double"
+        if lid in lines and lines[lid] != line_def:
             raise ValueError(f"Inconsistent line family definition for {lid!r}")
-        lines[lid] = {"name": name, "color": color}
+        lines[lid] = line_def
 
         stop_ids: list[str] = []
         skip_ids: list[str] = []

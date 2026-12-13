@@ -2,7 +2,7 @@
 
 A local Beck-style octilinear schematic editor and single-sheet A3 vector cartography engine for real and imaginary railways. Runs completely offline with zero npm build step, zero external map tiles, and both a native macOS desktop app (`Raildesk.app` / `Raildesk.dmg`) and a standard-library Python 3.10+ CLI (`railmap.py`).
 
-The February 2000 London Underground pocket map serves as the graphic touchstone for angles, Gill Sans humanist typography, fused white stadium interchanges, line-coloured ticks, Aldwych/Woodford-style piped limited-service lines, `†` restricted-call superscripts, transport mode badges, and pale-blue schematic water ribbons. All Strathclyde and Tyne-Wear-Tees geometry, palettes, and source data here are original.
+The February 2000 London Underground pocket map serves as the graphic touchstone for angles, Gill Sans humanist typography, fused white stadium interchanges, line-coloured ticks, Aldwych/Woodford-style piped limited-service lines, `†` restricted-call superscripts, transport mode badges, and pale-blue schematic water ribbons. All Greater Manchester, Strathclyde, and Tyne-Wear-Tees geometry, palettes, and source data here are original.
 
 ## Build & Install on macOS
 
@@ -70,6 +70,7 @@ python3 railmap.py render web/strathclyde.json reference/strathclyde.svg --no-pr
 - `railmap.py` — CLI server, CSV/text unpacker & compiler, octilinear snapper, and headless renderer.
 - `build_starter.py` — Authoritative compiler generating `web/strathclyde.json` and syncing `examples/strathclyde/`.
 - `build_tyne_wear_tees.py` — Curated regional compiler generating `web/tyne-wear-tees.json` and syncing `examples/tyne-wear-tees/`.
+- `build_greater_manchester.py` — Curated regional compiler generating `web/greater-manchester.json` and syncing `examples/greater-manchester/`.
 - `web/schema.js` — Shared project validator, CSV/route/link compiler, octilinear layout engine, and Exchange Junction preset.
 - `web/map.js` — Beck SVG cartographic renderer.
 - `web/app.js`, `web/index.html`, `web/style.css` — Interactive Drawing Office UI and native macOS bridge.
