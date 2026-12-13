@@ -251,18 +251,18 @@ function makeMap(P, opts = true) {
   const activeStops = Object.values(S).filter(s => seen.has(s.id));
   if (!activeStops.length) throw new Error('At least one visible route is required.');
 
-  // Compute drawing bounding box
-  let rawMinX = Math.min(...activeStops.map(s => s.x)) - 145;
-  let rawMaxX = Math.max(...activeStops.map(s => s.x)) + 175;
-  let rawMinY = Math.min(...activeStops.map(s => s.y)) - 85;
-  let rawMaxY = Math.max(...activeStops.map(s => s.y)) + 85;
+  // Compute drawing bounding box (tight initial padding; later expanded to fit placed labels)
+  let rawMinX = Math.min(...activeStops.map(s => s.x)) - 80;
+  let rawMaxX = Math.max(...activeStops.map(s => s.x)) + 90;
+  let rawMinY = Math.min(...activeStops.map(s => s.y)) - 55;
+  let rawMaxY = Math.max(...activeStops.map(s => s.y)) + 55;
 
   const baseSpanW = Math.max(880, rawMaxX - rawMinX);
-  const scale = Math.max(0.62, Math.min(1.0, baseSpanW / 2400));
-  const f = 14.8 * scale;
-  const w = 6.0 * scale;
-  const R = 7.4 * scale;
-  const gap = w + 1.35 * scale;
+  const scale = Math.max(0.65, Math.min(1.05, baseSpanW / 2250));
+  const f = 15.0 * scale;
+  const w = 7.2 * scale;
+  const R = 8.4 * scale;
+  const gap = w + 1.45 * scale;
   const cornerRadius = 25 * scale;
 
   const txt = (x, y, text, size = f, bold = false, anchor = 'start', fill = '#13293d', extra = '') =>
@@ -718,8 +718,8 @@ function makeMap(P, opts = true) {
         )
       );
     } else {
-      stadiumBlackSvg.push(strokeLine(pa, pb, '#141920', 10.4 * scale, 'stroke-linecap="round"'));
-      stadiumWhiteSvg.push(strokeLine(pa, pb, '#ffffff', 5.0 * scale, 'stroke-linecap="round"'));
+      stadiumBlackSvg.push(strokeLine(pa, pb, '#141920', 11.8 * scale, 'stroke-linecap="round"'));
+      stadiumWhiteSvg.push(strokeLine(pa, pb, '#ffffff', 5.6 * scale, 'stroke-linecap="round"'));
     }
   }
 
@@ -799,10 +799,10 @@ function makeMap(P, opts = true) {
       markSvg += `<path d="${dStr}" transform="translate(${ax.toFixed(2)} ${ay.toFixed(2)}) rotate(${ang.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${arrowColor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
       occupiedZones.push([ax - R - 4, ay - R - 4, ax + R + 4, ay + R + 4]);
     } else if (effKind === 'ring') {
-      // Uniform standard O-interchange ring size across the whole map;
-      // parallel multi-track stations render as a standard-thickness stadium capsule spanning the bundle.
+      // Uniform standard O-interchange ring size across the whole map:
+      // 1-2 parallel tracks share a single standard O; 3+ parallel tracks render as a Beck O-O dumbbell.
       const rInner = R * 0.72;
-      const rOuter = rInner + 2.75 * scale;
+      const rOuter = rInner + 3.0 * scale;
 
       if (linkedIds.has(id) || !ent.length || ent[0].bundle < 2) {
         stadiumBlackSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
@@ -832,21 +832,34 @@ function makeMap(P, opts = true) {
         }
         const pMin = [origin[0] + axisN[0] * minP, origin[1] + axisN[1] * minP];
         const pMax = [origin[0] + axisN[0] * maxP, origin[1] + axisN[1] * maxP];
+        const pMid = [(pMin[0] + pMax[0]) / 2, (pMin[1] + pMax[1]) / 2];
         const span = Math.hypot(pMax[0] - pMin[0], pMax[1] - pMin[1]);
-        if (span < 0.3) {
-          stadiumBlackSvg.push(`<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
-          stadiumWhiteSvg.push(`<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+        if (span <= gap * 1.15) {
+          // Single standard O centered cleanly over 1-2 parallel tracks (no stretched pill)
+          stadiumBlackSvg.push(`<circle cx="${pMid[0].toFixed(2)}" cy="${pMid[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
+          stadiumWhiteSvg.push(`<circle cx="${pMid[0].toFixed(2)}" cy="${pMid[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+          hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
+          occupiedZones.push([pMid[0] - rOuter - 2, pMid[1] - rOuter - 2, pMid[0] + rOuter + 2, pMid[1] + rOuter + 2]);
         } else {
-          stadiumBlackSvg.push(strokeLine(pMin, pMax, '#141920', rOuter * 2, 'stroke-linecap="round"'));
-          stadiumWhiteSvg.push(strokeLine(pMin, pMax, '#ffffff', rInner * 2, 'stroke-linecap="round"'));
+          // 3+ parallel tracks: consistent Beck O-O dumbbell matching explicit internal links
+          stadiumBlackSvg.push(
+            strokeLine(pMin, pMax, '#141920', 11.8 * scale, 'stroke-linecap="round"'),
+            `<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`,
+            `<circle cx="${pMax[0].toFixed(2)}" cy="${pMax[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`
+          );
+          stadiumWhiteSvg.push(
+            strokeLine(pMin, pMax, '#ffffff', 5.6 * scale, 'stroke-linecap="round"'),
+            `<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`,
+            `<circle cx="${pMax[0].toFixed(2)}" cy="${pMax[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`
+          );
+          hitRadius = Math.max(hitRadius, rOuter + span / 2 + 2 * scale);
+          occupiedZones.push([
+            Math.min(pMin[0], pMax[0]) - rOuter - 2,
+            Math.min(pMin[1], pMax[1]) - rOuter - 2,
+            Math.max(pMin[0], pMax[0]) + rOuter + 2,
+            Math.max(pMin[1], pMax[1]) + rOuter + 2,
+          ]);
         }
-        hitRadius = Math.max(hitRadius, rOuter + span / 2 + 2 * scale);
-        occupiedZones.push([
-          Math.min(pMin[0], pMax[0]) - rOuter - 2,
-          Math.min(pMin[1], pMax[1]) - rOuter - 2,
-          Math.max(pMin[0], pMax[0]) + rOuter + 2,
-          Math.max(pMin[1], pMax[1]) + rOuter + 2,
-        ]);
       }
     } else if (stationCalls.size && ent.length) {
       // Beck line-coloured ticks (squared flat butt ends, pointing toward the station name)
@@ -876,8 +889,8 @@ function makeMap(P, opts = true) {
           .sort((a, b) => a.off - b.off);
       }
 
-      const tickProtrusion = w * 0.5 + 4.8 * scale;
-      const tickW = 3.7 * scale;
+      const tickProtrusion = w * 0.5 + 5.2 * scale;
+      const tickW = 4.2 * scale;
 
       for (let i = 0; i < lanes.length; i++) {
         if (!stationCalls.has(lanes[i].l)) continue;
@@ -893,8 +906,8 @@ function makeMap(P, opts = true) {
 
         if (isSingleTerminus) {
           // Classic Beck flat "T" terminus end-bar extending symmetrically on both sides of the track
-          const barHalf = w * 0.5 + 4.6 * scale;
-          const barW = 4.1 * scale;
+          const barHalf = w * 0.5 + 5.0 * scale;
+          const barW = 4.6 * scale;
           const n = tickN;
           markSvg += strokeLine(
             [tickOrigin[0] + n[0] * (lo - barHalf), tickOrigin[1] + n[1] * (lo - barHalf)],
@@ -1042,7 +1055,7 @@ function makeMap(P, opts = true) {
 
     const choice = s.label || 'auto';
     const candidateDirs = choice === 'auto' ? ['NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S'] : [choice];
-    const dists = (effKind === 'ring' ? [13.5, 20, 28, 40] : [11, 18, 26, 38]).map(d => d * scale);
+    const dists = (effKind === 'ring' ? [15, 22, 30, 42] : [12.5, 19.5, 27.5, 40]).map(d => d * scale);
 
     let best = null;
     for (const dist of dists) {
@@ -1198,12 +1211,32 @@ function makeMap(P, opts = true) {
   const symCols = 2;
   const symRows = Math.ceil(symItems.length / symCols);
 
-  const colW = (lineCols === 3 ? 235 : 250) * scale;
-  const keyPad = 18 * scale;
-  const keyW = lineCols * colW + keyPad * 2;
-  const rowStep = 23 * scale;
-  const keyTitleBand = 58 * scale;
-  const keyH = keyTitleBand + 22 * scale + lineRows * rowStep + 18 * scale + symRows * rowStep + keyPad;
+  const keyPad = 15 * scale;
+  const lineFontSz = 12.2 * scale;
+  const symFontSz = 11.8 * scale;
+  const swatchW = 36 * scale;
+  const colGutter = 14 * scale;
+
+  // Size legend columns dynamically to content so no labels clip and no horizontal space is wasted
+  const lineColWidths = Array.from({ length: lineCols }, () => 170 * scale);
+  activeLineIds.forEach((lid, idx) => {
+    const col = idx % lineCols;
+    const itemW = swatchW + estimateTextWidth(L[lid].name, lineFontSz, false) + colGutter;
+    if (itemW > lineColWidths[col]) lineColWidths[col] = itemW;
+  });
+  const totalLineColsW = lineColWidths.reduce((a, b) => a + b, 0) - colGutter;
+  const maxSymW = Math.max(
+    ...symItems.map(item => 35 * scale + estimateTextWidth(item.label, symFontSz, false))
+  );
+  const minTitleW = Math.max(
+    estimateTextWidth(P.title, 23 * scale, true),
+    estimateTextWidth(P.subtitle || 'Schematic diagram  ·  not to scale', 11.4 * scale, false)
+  );
+  const innerKeyW = Math.max(totalLineColsW, maxSymW * symCols + colGutter, minTitleW);
+  const keyW = innerKeyW + keyPad * 2;
+  const rowStep = 20.5 * scale;
+  const keyTitleBand = 52 * scale;
+  const keyH = keyTitleBand + 20 * scale + lineRows * rowStep + 22 * scale + symRows * rowStep + keyPad;
 
   // Test whether the Key Cartouche fits cleanly inside an open corner of the map (preferring bottom-right, like London Tube)
   let drawW = Math.max(880, rawMaxX - rawMinX);
@@ -1284,18 +1317,25 @@ function makeMap(P, opts = true) {
   cartouche.push(
     `<rect x="${kx.toFixed(1)}" y="${ky.toFixed(1)}" width="${keyW.toFixed(1)}" height="${keyH.toFixed(1)}" fill="#ffffff" fill-opacity="0.97" stroke="#142f4b" stroke-width="${(2.2 * scale).toFixed(2)}"/>`,
     `<rect x="${kx.toFixed(1)}" y="${ky.toFixed(1)}" width="${keyW.toFixed(1)}" height="${keyTitleBand.toFixed(1)}" fill="#142f4b"/>`,
-    txt(kx + keyPad, ky + 30 * scale, P.title, 25 * scale, true, 'start', '#ffffff'),
-    txt(kx + keyPad, ky + 48 * scale, P.subtitle || 'Schematic diagram  ·  not to scale', 12 * scale, false, 'start', '#c9dfec')
+    txt(kx + keyPad, ky + 27 * scale, P.title, 23 * scale, true, 'start', '#ffffff'),
+    txt(kx + keyPad, ky + 43 * scale, P.subtitle || 'Schematic diagram  ·  not to scale', 11.4 * scale, false, 'start', '#c9dfec')
   );
 
-  let cyCursor = ky + keyTitleBand + 19 * scale;
-  cartouche.push(txt(kx + keyPad, cyCursor, 'Key to lines', 13.5 * scale, true, 'start', '#142f4b'));
-  cyCursor += 8 * scale;
+  let cyCursor = ky + keyTitleBand + 17 * scale;
+  cartouche.push(txt(kx + keyPad, cyCursor, 'Key to lines', 13.0 * scale, true, 'start', '#142f4b'));
+  cyCursor += 6 * scale;
+
+  const lineColOffsets = [];
+  let accX = 0;
+  for (let c = 0; c < lineCols; c++) {
+    lineColOffsets.push(accX);
+    accX += lineColWidths[c];
+  }
 
   activeLineIds.forEach((lid, idx) => {
     const col = idx % lineCols;
     const row = Math.floor(idx / lineCols);
-    const lx = kx + keyPad + col * colW;
+    const lx = kx + keyPad + lineColOffsets[col];
     const ly = cyCursor + (row + 0.72) * rowStep;
     const routesForLine = activeRoutes.filter(r => r.line === lid);
     const swatchStatus = routesForLine.every(r => r.status === 'proposal')
@@ -1303,63 +1343,63 @@ function makeMap(P, opts = true) {
       : routesForLine.every(r => r.status === 'limited')
       ? 'limited'
       : 'open';
-    const swD = `M${lx.toFixed(1)},${(ly - 4 * scale).toFixed(1)} L${(lx + 32 * scale).toFixed(1)},${(ly - 4 * scale).toFixed(1)}`;
+    const swD = `M${lx.toFixed(1)},${(ly - 4 * scale).toFixed(1)} L${(lx + 29 * scale).toFixed(1)},${(ly - 4 * scale).toFixed(1)}`;
     cartouche.push(
-      drawStatusTrack(swD, lineColor(lid), w * 0.92, swatchStatus, '', lineStyle(lid)),
-      txt(lx + 40 * scale, ly, L[lid].name, 12.6 * scale, false, 'start', '#13293d')
+      drawStatusTrack(swD, lineColor(lid), w * 0.86, swatchStatus, '', lineStyle(lid)),
+      txt(lx + swatchW, ly, L[lid].name, lineFontSz, false, 'start', '#13293d')
     );
   });
 
-  cyCursor += lineRows * rowStep + 10 * scale;
+  cyCursor += lineRows * rowStep + 9 * scale;
   cartouche.push(
     strokeLine([kx + keyPad, cyCursor], [kx + keyW - keyPad, cyCursor], '#bfd0dc', 1 * scale),
-    txt(kx + keyPad, cyCursor + 15 * scale, 'Key to symbols', 13 * scale, true, 'start', '#142f4b')
+    txt(kx + keyPad, cyCursor + 14 * scale, 'Key to symbols', 12.6 * scale, true, 'start', '#142f4b')
   );
-  cyCursor += 20 * scale;
+  cyCursor += 18 * scale;
 
-  const symColW = (keyW - keyPad * 2) / symCols;
+  const symColW = innerKeyW / symCols;
   symItems.forEach((item, idx) => {
     const col = idx % symCols;
     const row = Math.floor(idx / symCols);
     const sx = kx + keyPad + col * symColW;
     const sy = cyCursor + (row + 0.72) * rowStep;
-    const midY = sy - 4.2 * scale;
+    const midY = sy - 4.0 * scale;
     let icon = '';
 
     if (item.kind === 'interchange') {
       icon =
-        strokeLine([sx + 5 * scale, midY], [sx + 25 * scale, midY], '#141920', 7.4 * scale, 'stroke-linecap="round"') +
+        strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#141920', 7.2 * scale, 'stroke-linecap="round"') +
         `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(5.4 * scale).toFixed(2)}" fill="#141920"/>` +
-        `<circle cx="${(sx + 25 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(5.4 * scale).toFixed(2)}" fill="#141920"/>` +
-        strokeLine([sx + 5 * scale, midY], [sx + 25 * scale, midY], '#ffffff', 3.4 * scale, 'stroke-linecap="round"') +
+        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(5.4 * scale).toFixed(2)}" fill="#141920"/>` +
+        strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#ffffff', 3.4 * scale, 'stroke-linecap="round"') +
         `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.4 * scale).toFixed(2)}" fill="#ffffff"/>` +
-        `<circle cx="${(sx + 25 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.4 * scale).toFixed(2)}" fill="#ffffff"/>`;
+        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.4 * scale).toFixed(2)}" fill="#ffffff"/>`;
     } else if (item.kind === 'walk') {
       icon =
-        strokeLine([sx + 5 * scale, midY], [sx + 25 * scale, midY], '#182028', 2.0 * scale, `stroke-dasharray="${(3.5 * scale).toFixed(1)} ${(2.6 * scale).toFixed(1)}"`) +
+        strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#182028', 2.0 * scale, `stroke-dasharray="${(3.5 * scale).toFixed(1)} ${(2.6 * scale).toFixed(1)}"`) +
         `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.4 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.8 * scale).toFixed(2)}"/>` +
-        `<circle cx="${(sx + 25 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.4 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.8 * scale).toFixed(2)}"/>`;
+        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.4 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.8 * scale).toFixed(2)}"/>`;
     } else if (item.kind === 'metro') {
-      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 30 * scale).toFixed(1)},${midY.toFixed(1)}`;
-      icon = drawStatusTrack(d, '#009a44', w * 0.92, 'open', '', 'double');
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#009a44', w * 0.86, 'open', '', 'double');
     } else if (item.kind === 'limited') {
-      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 30 * scale).toFixed(1)},${midY.toFixed(1)}`;
-      icon = drawStatusTrack(d, '#1665ab', w * 0.92, 'limited');
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#1665ab', w * 0.86, 'limited');
     } else if (item.kind === 'proposal') {
-      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 30 * scale).toFixed(1)},${midY.toFixed(1)}`;
-      icon = drawStatusTrack(d, '#7b5aa6', w * 0.92, 'proposal');
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#7b5aa6', w * 0.86, 'proposal');
     } else if (item.kind === 'dagger') {
-      icon = txt(sx + 15 * scale, sy + 1 * scale, '†', 16 * scale, true, 'middle', '#13293d');
+      icon = txt(sx + 14 * scale, sy + 1 * scale, '†', 15.5 * scale, true, 'middle', '#13293d');
     } else if (item.kind === 'arrow') {
       icon =
-        strokeLine([sx + 2 * scale, midY], [sx + 27 * scale, midY], '#1665ab', 3.2 * scale, 'stroke-linecap="round"') +
-        `<path d="M ${(sx + 20 * scale).toFixed(1)} ${(midY - 5 * scale).toFixed(1)} L ${(sx + 28 * scale).toFixed(1)} ${midY.toFixed(1)} L ${(sx + 20 * scale).toFixed(1)} ${(midY + 5 * scale).toFixed(1)}" fill="none" stroke="#1665ab" stroke-width="${(3.0 * scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        strokeLine([sx + 2 * scale, midY], [sx + 25 * scale, midY], '#1665ab', 3.2 * scale, 'stroke-linecap="round"') +
+        `<path d="M ${(sx + 18 * scale).toFixed(1)} ${(midY - 5 * scale).toFixed(1)} L ${(sx + 26 * scale).toFixed(1)} ${midY.toFixed(1)} L ${(sx + 18 * scale).toFixed(1)} ${(midY + 5 * scale).toFixed(1)}" fill="none" stroke="#1665ab" stroke-width="${(3.0 * scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`;
     } else if (['airport', 'ferry', 'subway', 'rail'].includes(item.kind)) {
-      const bSz = 14 * scale;
-      icon = renderBadgeGlyph(item.kind, sx + 8 * scale, midY - bSz / 2, bSz);
+      const bSz = 13.5 * scale;
+      icon = renderBadgeGlyph(item.kind, sx + 7 * scale, midY - bSz / 2, bSz);
     }
 
-    cartouche.push(icon, txt(sx + 37 * scale, sy, item.label, 12.2 * scale, false, 'start', '#13293d'));
+    cartouche.push(icon, txt(sx + 35 * scale, sy, item.label, symFontSz, false, 'start', '#13293d'));
   });
 
   // Outer classic sheet border rule (no grid)

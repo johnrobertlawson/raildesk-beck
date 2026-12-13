@@ -88,10 +88,29 @@ function runTests() {
   assert.ok(twt.stations.wetheral, 'Wetheral stop on Tyne Valley included');
   assert.ok(
     twt.stations.nunthorpe && twt.stations.nunthorpe.kind === 'ring' &&
-    twt.stations['nunthorpe-esk'] && twt.links.some(([a, b, k]) => a === 'nunthorpe' && b === 'nunthorpe-esk' && k === 'internal') &&
+    twt.stations['nunthorpe-esk'] && twt.stations.nunthorpe.y === twt.stations['nunthorpe-esk'].y &&
+    twt.links.some(([a, b, k]) => ((a === 'nunthorpe' && b === 'nunthorpe-esk') || (a === 'nunthorpe-esk' && b === 'nunthorpe')) && k === 'internal') &&
     twt.routes.some(r => r.line === 'DC' && r.status === 'open' && r.stops.at(-1) === 'nunthorpe') &&
-    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops[0] === 'nunthorpe-esk' && r.stops.at(-1) === 'whitby' && r.stops.filter(s => twt.stations[s].kind !== 'via').length === 14),
-    'Nunthorpe acts as linked O-O semi-terminus with piped continuation through all 14 Esk Valley stops to Whitby'
+    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops.includes('nunthorpe-esk') && r.stops.at(-1) === 'whitby' && r.stops.slice(r.stops.indexOf('nunthorpe-esk')).filter(s => twt.stations[s].kind !== 'via').length === 14),
+    'Nunthorpe acts as horizontal linked O-O semi-terminus with piped continuation straight through all 14 Esk Valley stops to Whitby'
+  );
+  assert.ok(
+    twt.stations['newcastle-tyne'] &&
+    twt.links.some(([a, b, k]) => a === 'central-station' && b === 'newcastle-tyne' && k === 'internal') &&
+    twt.links.some(([a, b, k]) => a === 'newcastle-tyne' && b === 'newcastle' && k === 'internal'),
+    'Newcastle / Central Station renders as a 3-O linked complex'
+  );
+  assert.ok(
+    twt.stations['eaglescliffe-south'] &&
+    twt.links.some(([a, b, k]) => a === 'eaglescliffe' && b === 'eaglescliffe-south' && k === 'internal') &&
+    twt.stations['middlesbrough-esk'] &&
+    twt.links.some(([a, b, k]) => a === 'middlesbrough' && b === 'middlesbrough-esk' && k === 'internal'),
+    'Eaglescliffe and Middlesbrough use 2-O linked complexes'
+  );
+  assert.ok(
+    twt.stations['northallerton-west'] &&
+    twt.links.some(([a, b, k]) => a === 'northallerton' && b === 'northallerton-west' && k === 'walk'),
+    'Wensleydale Railway terminates at Northallerton West with a walking interchange to Northallerton'
   );
   assert.ok(
     twt.stations['sunderland-gc'] && twt.links.some(([a, b, k]) => a === 'sunderland' && b === 'sunderland-gc' && k === 'internal'),

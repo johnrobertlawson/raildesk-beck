@@ -84,30 +84,30 @@
       "radius": 38,
       "points": [
         [
-          620,
-          1365
+          630,
+          1380
         ],
         [
-          905,
-          1365
+          998,
+          1380
         ],
         [
-          1002,
-          1268
+          1106,
+          1272
         ],
         [
-          1400,
-          1268
+          1380,
+          1272
         ],
         [
-          1450,
-          1218
+          1430,
+          1222
         ]
       ],
       "label": {
         "text": "River Tees",
-        "x": 830,
-        "y": 1365,
+        "x": 850,
+        "y": 1380,
         "angle": 0,
         "size": 12
       }
@@ -160,6 +160,6 @@
     "Line styles: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro (DLR/Tube convention); piped chequered strokes mark limited/heritage schedules; dashed strokes show proposed corridors (dashed double-line for Washington Metro Loop, dashed single-line for Leamside and Northumberland Line Phase 2).",
     "Termini & interchanges: single-line termini carry flat T end-bars; shared termini (Saltburn, Whitby) and Grand Central's Sunderland terminus (dedicated linked O–O port) use O-interchange symbols.",
     "Beck geographic poetic licence: the Tyne Valley corridor sweeps 45° SW west of Hexham toward Carlisle (including Wetheral), and the Esk Valley branch runs south to Nunthorpe/Battersby then east across the bottom-right with all 14 operational stops to Whitby.",
-    "Heritage connections: North Yorkshire Moors Railway interchanges directly with National Rail at Grosmont and runs through to Whitby (skipping Sleights/Ruswarp); Wensleydale Railway connects west from Northallerton via Scruton and Leeming Bar to Redmire (seasonal/heritage timetable)."
+    "Heritage connections: North Yorkshire Moors Railway interchanges directly with National Rail at Grosmont and runs through to Whitby (skipping Sleights/Ruswarp); Wensleydale Railway terminates at Northallerton West with an out-of-station walking interchange to main-line Northallerton (seasonal/heritage timetable)."
   ]
 }
