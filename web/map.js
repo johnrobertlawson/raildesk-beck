@@ -695,29 +695,25 @@ function makeMap(P, opts = true) {
   // 3. Stations, Fused White "Barbell / Stadium" Interchanges, Ticks & Continuation Arrows
   const activeLinks = (P.links || []).filter(([a, b]) => seen.has(a) && seen.has(b));
   const linkedIds = new Set();
-  for (const [a, b] of activeLinks) {
+  const internalLinkedIds = new Set();
+  for (const [a, b, kind] of activeLinks) {
     linkedIds.add(a);
     linkedIds.add(b);
+    if (kind !== 'walk') {
+      internalLinkedIds.add(a);
+      internalLinkedIds.add(b);
+    }
   }
 
   const walkLinkSvg = [];
   const stadiumBlackSvg = [];
   const stadiumWhiteSvg = [];
+  const ringAnchors = new Map();
 
   for (const [a, b, kind] of activeLinks) {
-    const pa = pos(a);
-    const pb = pos(b);
-    if (kind === 'walk') {
-      walkLinkSvg.push(
-        strokeLine(
-          pa,
-          pb,
-          '#182028',
-          2.4 * scale,
-          `stroke-dasharray="${(4.4 * scale).toFixed(2)} ${(3.2 * scale).toFixed(2)}" stroke-linecap="round"`
-        )
-      );
-    } else {
+    if (kind !== 'walk') {
+      const pa = pos(a);
+      const pb = pos(b);
       stadiumBlackSvg.push(strokeLine(pa, pb, '#141920', 11.8 * scale, 'stroke-linecap="round"'));
       stadiumWhiteSvg.push(strokeLine(pa, pb, '#ffffff', 5.6 * scale, 'stroke-linecap="round"'));
     }
@@ -804,24 +800,26 @@ function makeMap(P, opts = true) {
       const rInner = R * 0.72;
       const rOuter = rInner + 3.0 * scale;
 
-      if (linkedIds.has(id) || !ent.length || ent[0].bundle < 2) {
+      if (internalLinkedIds.has(id) || !ent.length || ent[0].bundle < 2) {
         stadiumBlackSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
         stadiumWhiteSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+        ringAnchors.set(id, [[x, y]]);
         hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
         occupiedZones.push([x - rOuter - 2, y - rOuter - 2, x + rOuter + 2, y + rOuter + 2]);
       } else {
-        const ref = ent[0];
+        const maxBundle = ent[0].bundle;
         const cpMap = cornerPts.get(id);
+        const ref = ent.find(e => e.bundle === maxBundle && !cpMap?.has(e.l)) || ent[0];
         const refCp = cpMap?.get(ref.l);
         const axisN = refCp ? refCp.N : ref.n;
         const origin = refCp ? refCp.M : [x, y];
-        const sameBundle = ent.filter(
-          e => Math.abs(e.n[0] * ref.n[0] + e.n[1] * ref.n[1]) > 0.99 || (cpMap && cpMap.has(e.l))
-        );
+        const sameBundle = refCp
+          ? ent.filter(e => Math.abs(e.n[0] * ref.n[0] + e.n[1] * ref.n[1]) > 0.99 || cpMap.has(e.l))
+          : ent.filter(e => Math.abs(e.n[0] * ref.n[0] + e.n[1] * ref.n[1]) > 0.99);
         let minP = Infinity;
         let maxP = -Infinity;
         for (const e of sameBundle) {
-          const pt = cpMap?.get(e.l)?.M || e.v;
+          const pt = refCp ? (cpMap?.get(e.l)?.M || e.v) : e.v;
           const proj = (pt[0] - origin[0]) * axisN[0] + (pt[1] - origin[1]) * axisN[1];
           if (proj < minP) minP = proj;
           if (proj > maxP) maxP = proj;
@@ -838,6 +836,7 @@ function makeMap(P, opts = true) {
           // Single standard O centered cleanly over 1-2 parallel tracks (no stretched pill)
           stadiumBlackSvg.push(`<circle cx="${pMid[0].toFixed(2)}" cy="${pMid[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
           stadiumWhiteSvg.push(`<circle cx="${pMid[0].toFixed(2)}" cy="${pMid[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+          ringAnchors.set(id, [pMid]);
           hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
           occupiedZones.push([pMid[0] - rOuter - 2, pMid[1] - rOuter - 2, pMid[0] + rOuter + 2, pMid[1] + rOuter + 2]);
         } else {
@@ -852,6 +851,7 @@ function makeMap(P, opts = true) {
             `<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`,
             `<circle cx="${pMax[0].toFixed(2)}" cy="${pMax[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`
           );
+          ringAnchors.set(id, [pMin, pMax]);
           hitRadius = Math.max(hitRadius, rOuter + span / 2 + 2 * scale);
           occupiedZones.push([
             Math.min(pMin[0], pMax[0]) - rOuter - 2,
@@ -987,6 +987,35 @@ function makeMap(P, opts = true) {
       `<g data-station="${esc(id)}" class="${isSelected ? 'selected' : ''}" style="cursor:grab">` +
       `<title>${esc(s.name || s.id)}</title>${halo}` +
       `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${hitRadius.toFixed(2)}" fill="transparent" stroke="none"/></g>`
+    );
+  }
+
+  // Anchor out-of-station walk links to the closest interchange circle center on each end
+  for (const [a, b, kind] of activeLinks) {
+    if (kind !== 'walk') continue;
+    const ptsA = ringAnchors.get(a) || [pos(a)];
+    const ptsB = ringAnchors.get(b) || [pos(b)];
+    let bestPa = ptsA[0];
+    let bestPb = ptsB[0];
+    let bestDist = Infinity;
+    for (const pa of ptsA) {
+      for (const pb of ptsB) {
+        const d = Math.hypot(pa[0] - pb[0], pa[1] - pb[1]);
+        if (d < bestDist) {
+          bestDist = d;
+          bestPa = pa;
+          bestPb = pb;
+        }
+      }
+    }
+    walkLinkSvg.push(
+      strokeLine(
+        bestPa,
+        bestPb,
+        '#182028',
+        2.4 * scale,
+        `stroke-dasharray="${(4.4 * scale).toFixed(2)} ${(3.2 * scale).toFixed(2)}" stroke-linecap="round"`
+      )
     );
   }
 

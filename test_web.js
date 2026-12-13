@@ -112,6 +112,27 @@ function runTests() {
     twt.links.some(([a, b, k]) => a === 'northallerton' && b === 'northallerton-west' && k === 'walk'),
     'Wensleydale Railway terminates at Northallerton West with a walking interchange to Northallerton'
   );
+  // Walk link at Northallerton must NOT suppress its multi-track O-O dumbbell across EC + GC + NY
+  const northallertonRings = [...twtSvg.matchAll(/<circle cx="([\d.]+)" cy="1570\.00" r="[\d.]+" fill="#ffffff"\/>/g)]
+    .map(m => parseFloat(m[1]))
+    .filter(cx => cx >= 760 && cx <= 800);
+  assert.ok(
+    northallertonRings.length >= 2 && Math.max(...northallertonRings) - Math.min(...northallertonRings) > 8,
+    `Northallerton should render a multi-track O-O dumbbell spanning EC/GC/NY despite its walk link (got circles at x=${northallertonRings.join(',')})`
+  );
+  // Integrated rail+metro maps must only carry off-map modal badges (airport/ferry), never redundant rail/subway badges
+  for (const [label, proj, svg] of [
+    ['strathclyde', strath, makeMap(strath, { proposals: true, water: true })],
+    ['tyne-wear-tees', twt, twtSvg],
+  ]) {
+    for (const s of Object.values(proj.stations)) {
+      for (const b of s.badges || []) {
+        assert.ok(b !== 'rail' && b !== 'subway', `${label} station ${s.id} should not carry redundant ${b} badge`);
+      }
+    }
+    assert.ok(!svg.includes('National Rail connection'), `${label} legend omits redundant National Rail icon`);
+    assert.ok(!svg.includes('Subway connection'), `${label} legend omits redundant Subway icon`);
+  }
   assert.ok(
     twt.stations['sunderland-gc'] && twt.links.some(([a, b, k]) => a === 'sunderland' && b === 'sunderland-gc' && k === 'internal'),
     'Grand Central terminates at dedicated Sunderland O-O port'
@@ -187,6 +208,13 @@ function runTests() {
   assert.ok(gmSvg.includes('†</tspan>'), 'Greater Manchester restricted-call daggers rendered');
   assert.ok(gmSvg.includes('Reddish South'), 'Saturday parliamentary stop Reddish South depicted');
   assert.ok(gmSvg.includes('Exchange Square'), 'Second City Crossing stop Exchange Square depicted');
+  for (const s of Object.values(gm.stations)) {
+    for (const b of s.badges || []) {
+      assert.ok(b !== 'rail' && b !== 'subway', `greater-manchester station ${s.id} should not carry redundant ${b} badge`);
+    }
+  }
+  assert.ok(!gmSvg.includes('National Rail connection'), 'greater-manchester legend omits redundant National Rail icon');
+  assert.ok(!gmSvg.includes('Subway connection'), 'greater-manchester legend omits redundant Subway icon');
   assertNoMicroKinks(gmSvg, 'greater-manchester');
 
   const trunkMerge = Schema.parseProject(

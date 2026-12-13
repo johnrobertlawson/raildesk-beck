@@ -161,10 +161,7 @@
       "kind": "ring",
       "label": "W",
       "x": 1180,
-      "y": 560,
-      "badges": [
-        "subway"
-      ]
+      "y": 560
     },
     "clydebank": {
       "id": "clydebank",
@@ -460,10 +457,7 @@
       "kind": "ring",
       "label": "W",
       "x": 1620,
-      "y": 500,
-      "badges": [
-        "rail"
-      ]
+      "y": 500
     },
     "bend-1120-380": {
       "id": "bend-1120-380",
@@ -883,10 +877,7 @@
       "kind": "ring",
       "label": "W",
       "x": 1560,
-      "y": 855,
-      "badges": [
-        "rail"
-      ]
+      "y": 855
     },
     "bend-1685-855": {
       "id": "bend-1685-855",
@@ -1087,10 +1078,7 @@
       "kind": "ring",
       "label": "E",
       "x": 1680,
-      "y": 510,
-      "badges": [
-        "subway"
-      ]
+      "y": 510
     },
     "st-enoch": {
       "id": "st-enoch",
@@ -1098,10 +1086,7 @@
       "kind": "ring",
       "label": "E",
       "x": 1680,
-      "y": 720,
-      "badges": [
-        "subway"
-      ]
+      "y": 720
     },
     "bend-1680-930": {
       "id": "bend-1680-930",
@@ -1189,10 +1174,7 @@
       "kind": "ring",
       "label": "E",
       "x": 1120,
-      "y": 660,
-      "badges": [
-        "subway"
-      ]
+      "y": 660
     },
     "bend-1120-620": {
       "id": "bend-1120-620",

@@ -508,16 +508,8 @@ def build_greater_manchester() -> dict[str, Any]:
     ):
         update(name, limited=True)
 
-    # Transport mode badges
-    update("Manchester Airport", badges=["airport", "rail"])
-    update("Manchester Piccadilly", badges=["rail", "subway"])
-    update("Manchester Victoria", badges=["rail", "subway"])
-    update("Altrincham", badges=["rail", "subway"])
-    update("Stockport", badges=["rail"])
-    update("Bolton", badges=["rail"])
-    update("Wigan North Western", badges=["rail"])
-    update("Rochdale", badges=["rail"])
-    update("Stalybridge", badges=["rail"])
+    # External off-map transport mode badges only (rail & Metrolink are drawn explicitly on the map)
+    update("Manchester Airport", badges=["airport"])
 
     # Clean complex port names for fused internal O-O stadiums & named out-of-station walks
     update("Piccadilly Metrolink", name="")

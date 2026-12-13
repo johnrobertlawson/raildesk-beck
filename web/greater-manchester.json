@@ -9,11 +9,7 @@
       "kind": "ring",
       "label": "SW",
       "x": 1605,
-      "y": 1170,
-      "badges": [
-        "rail",
-        "subway"
-      ]
+      "y": 1170
     },
     "manchester-oxford-road": {
       "id": "manchester-oxford-road",
@@ -77,11 +73,7 @@
       "kind": "ring",
       "label": "N",
       "x": 1400,
-      "y": 720,
-      "badges": [
-        "rail",
-        "subway"
-      ]
+      "y": 720
     },
     "ashton-under-lyne": {
       "id": "ashton-under-lyne",
@@ -97,10 +89,7 @@
       "kind": "ring",
       "label": "SE",
       "x": 2420,
-      "y": 720,
-      "badges": [
-        "rail"
-      ]
+      "y": 720
     },
     "mossley": {
       "id": "mossley",
@@ -237,10 +226,7 @@
       "kind": "ring",
       "label": "NW",
       "x": 1795,
-      "y": 400,
-      "badges": [
-        "rail"
-      ]
+      "y": 400
     },
     "bend-1795-335": {
       "id": "bend-1795-335",
@@ -369,10 +355,7 @@
       "kind": "ring",
       "label": "NE",
       "x": 715,
-      "y": 520,
-      "badges": [
-        "rail"
-      ]
+      "y": 520
     },
     "bend-715-435": {
       "id": "bend-715-435",
@@ -493,10 +476,7 @@
       "kind": "ring",
       "label": "SE",
       "x": 290,
-      "y": 580,
-      "badges": [
-        "rail"
-      ]
+      "y": 580
     },
     "bend-925-780": {
       "id": "bend-925-780",
@@ -866,8 +846,7 @@
       "x": 1410,
       "y": 1740,
       "badges": [
-        "airport",
-        "rail"
+        "airport"
       ]
     },
     "styal": {
@@ -924,10 +903,7 @@
       "kind": "ring",
       "label": "NW",
       "x": 1695,
-      "y": 1445,
-      "badges": [
-        "rail"
-      ]
+      "y": 1445
     },
     "cheadle-hulme": {
       "id": "cheadle-hulme",
@@ -1015,11 +991,7 @@
       "kind": "ring",
       "label": "W",
       "x": 685,
-      "y": 1685,
-      "badges": [
-        "rail",
-        "subway"
-      ]
+      "y": 1685
     },
     "hale": {
       "id": "hale",

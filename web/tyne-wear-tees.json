@@ -17,10 +17,7 @@
       "kind": "ring",
       "label": "E",
       "x": 765,
-      "y": 1570,
-      "badges": [
-        "rail"
-      ]
+      "y": 1570
     },
     "darlington": {
       "id": "darlington",
@@ -28,10 +25,7 @@
       "kind": "ring",
       "label": "W",
       "x": 765,
-      "y": 1320,
-      "badges": [
-        "rail"
-      ]
+      "y": 1320
     },
     "bend-765-1130": {
       "id": "bend-765-1130",
@@ -47,10 +41,7 @@
       "kind": "auto",
       "label": "W",
       "x": 765,
-      "y": 960,
-      "badges": [
-        "rail"
-      ]
+      "y": 960
     },
     "chester-le-street": {
       "id": "chester-le-street",
@@ -66,11 +57,7 @@
       "kind": "ring",
       "label": "E",
       "x": 765,
-      "y": 610,
-      "badges": [
-        "rail",
-        "subway"
-      ]
+      "y": 610
     },
     "manors-rail": {
       "id": "manors-rail",
@@ -162,11 +149,7 @@
       "kind": "ring",
       "label": "SE",
       "x": 1010,
-      "y": 240,
-      "badges": [
-        "rail",
-        "subway"
-      ]
+      "y": 240
     },
     "seaton-delaval": {
       "id": "seaton-delaval",
@@ -230,10 +213,7 @@
       "kind": "arrow",
       "label": "SW",
       "x": 50,
-      "y": 935,
-      "badges": [
-        "rail"
-      ]
+      "y": 935
     },
     "wetheral": {
       "id": "wetheral",
@@ -388,11 +368,7 @@
       "kind": "ring",
       "label": "NW",
       "x": 950,
-      "y": 725,
-      "badges": [
-        "rail",
-        "subway"
-      ]
+      "y": 725
     },
     "pelaw": {
       "id": "pelaw",
@@ -488,10 +464,7 @@
       "kind": "ring",
       "label": "E",
       "x": 1310,
-      "y": 1140,
-      "badges": [
-        "rail"
-      ]
+      "y": 1140
     },
     "seaton-carew": {
       "id": "seaton-carew",
@@ -784,10 +757,7 @@
       "kind": "ring",
       "label": "NE",
       "x": 1195,
-      "y": 1320,
-      "badges": [
-        "rail"
-      ]
+      "y": 1320
     },
     "south-bank": {
       "id": "south-bank",
@@ -851,11 +821,7 @@
       "kind": "ring",
       "label": "E",
       "x": 1350,
-      "y": 935,
-      "badges": [
-        "rail",
-        "subway"
-      ]
+      "y": 935
     },
     "bend-1350-970": {
       "id": "bend-1350-970",

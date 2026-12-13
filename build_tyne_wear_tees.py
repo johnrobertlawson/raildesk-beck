@@ -342,20 +342,10 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     ):
         update(name, limited=True)
 
-    # Transport mode badges
+    # External off-map transport mode badges only (rail & Metro are drawn explicitly on the map)
     update("Newcastle Airport", badges=["airport"])
     update("North Shields", badges=["ferry"])
     update("South Shields", badges=["ferry"])
-    update("Newcastle", badges=["rail", "subway"])
-    update("Sunderland GC", badges=["rail", "subway"])
-    update("Heworth Rail", badges=["rail", "subway"])
-    update("Northumberland Park Rail", badges=["rail", "subway"])
-    update("Durham", badges=["rail"])
-    update("Darlington", badges=["rail"])
-    update("Middlesbrough", badges=["rail"])
-    update("Northallerton", badges=["rail"])
-    update("Hartlepool", badges=["rail"])
-    update("Carlisle", badges=["rail"])
 
     # Clean complex port names for fused white O-O stadiums & walk complexes
     update("Newcastle Tyne", name="")

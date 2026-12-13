@@ -278,19 +278,13 @@ def build_strathclyde() -> dict[str, Any]:
     for name in limited_stations:
         update(name, limited=True)
 
-    # Transport mode badges (2000s Tube style)
+    # External off-map transport mode badges only (rail & Subway are drawn explicitly on the map)
     update("Prestwick International Airport", badges=["airport"])
     update("Glasgow Airport", badges=["airport"])
     update("Gourock", badges=["ferry"])
     update("Wemyss Bay", badges=["ferry"])
     update("Largs", badges=["ferry"])
     update("Ardrossan Harbour", badges=["ferry"])
-    update("Partick", badges=["subway"])
-    update("Buchanan Street", badges=["subway"])
-    update("St Enoch", badges=["subway"])
-    update("Govan", badges=["subway"])
-    update("Central HL", badges=["rail"])
-    update("Queen Street HL", badges=["rail"])
 
     # Curated label placements for clean, zero-collision typography
     label_sides = {
