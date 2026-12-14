@@ -47,11 +47,11 @@ class ProjectTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             (folder / "stations.csv").write_text(
-                "station_id,name,lat,lon,x,y,kind,label,limited,badges\n"
-                'a,"Quay, West",55,-4,,,ring,W,,ferry\n'
-                "b,Airport Junction,55,-3,,,ring,N,,airport|rail\n"
-                "c,Harbour,54,-3,,,auto,E,true,ferry\n"
-                "d,Dunes,54,-4,,,auto,S,true,\n",
+                "station_id,name,lat,lon,x,y,kind,label,limited,closed,badges\n"
+                'a,"Quay, West",55,-4,,,ring,W,,,ferry\n'
+                "b,Airport Junction,55,-3,,,ring,N,,,airport|rail\n"
+                "c,Harbour,54,-3,,,auto,E,true,,ferry\n"
+                "d,Dunes,54,-4,,,auto,S,,true,\n",
                 encoding="utf-8",
             )
             (folder / "routes.txt").write_text(
@@ -63,6 +63,7 @@ class ProjectTests(unittest.TestCase):
             (folder / "metadata.json").write_text(
                 json.dumps({
                     "title": "Coast Study",
+                    "orientation": "square",
                     "water": [{"id": "bay", "kind": "river", "width": 20, "points": [[0, 0], [100, 0]]}],
                 }),
                 encoding="utf-8",
@@ -73,6 +74,8 @@ class ProjectTests(unittest.TestCase):
             self.assertEqual(project["stations"]["a"]["name"], "Quay, West")
             self.assertEqual(project["stations"]["b"]["badges"], ["airport", "rail"])
             self.assertTrue(project["stations"]["c"].get("limited"))
+            self.assertTrue(project["stations"]["d"].get("closed"))
+            self.assertEqual(project["orientation"], "square")
             self.assertEqual(project["links"], [["c", "d", "walk"]])
             self.assertEqual(len(project["water"]), 1)
 

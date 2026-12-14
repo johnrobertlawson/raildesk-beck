@@ -19,6 +19,7 @@
     'kind',
     'label',
     'limited',
+    'closed',
     'badges',
   ];
 
@@ -26,7 +27,7 @@
   const VALID_LABELS = new Set(['auto', 'NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S']);
   const VALID_STATUSES = new Set(['open', 'limited', 'proposal']);
   const VALID_LINE_STYLES = new Set(['solid', 'double']);
-  const VALID_ORIENTATIONS = new Set(['landscape', 'portrait', 'auto']);
+  const VALID_ORIENTATIONS = new Set(['landscape', 'portrait', 'square', 'auto']);
   const VALID_LINKS = new Set(['internal', 'walk']);
   const VALID_BADGES = new Set(['airport', 'ferry', 'rail', 'subway']);
   const HEX_RE = /^#[0-9a-f]{6}$/i;
@@ -76,6 +77,11 @@
         s.limited = true;
       } else {
         delete s.limited;
+      }
+      if (parseBool(s.closed)) {
+        s.closed = true;
+      } else {
+        delete s.closed;
       }
       const badges = parseBadges(s.badges);
       if (badges.length) {
@@ -206,6 +212,7 @@
           s.kind || 'auto',
           s.label || 'auto',
           s.limited ? 'true' : '',
+          s.closed ? 'true' : '',
           (s.badges || []).join('|'),
         ]
           .map(csvCell)
@@ -253,6 +260,7 @@
         label: rec.label || 'auto',
       };
       if (parseBool(rec.limited)) station.limited = true;
+      if (parseBool(rec.closed)) station.closed = true;
       const badges = parseBadges(rec.badges);
       if (badges.length) station.badges = badges;
 

@@ -532,12 +532,12 @@ async function exportPDF(download = true) {
     const elem = holder.querySelector('svg');
     const [, , w, h] = elem.getAttribute('viewBox').split(' ').map(Number);
     const isPortrait = h > w;
-    const pageW = isPortrait ? 297 : 420;
-    const pageH = isPortrait ? 420 : 297;
+    const pageW = isPortrait ? 297 : Math.min(420, Math.max(297, 297 * (w / h)));
+    const pageH = isPortrait ? Math.min(420, Math.max(297, 297 * (h / w))) : 297;
     const pdf = new jspdf.jsPDF({
-      orientation: isPortrait ? 'portrait' : 'landscape',
+      orientation: pageW >= pageH ? 'landscape' : 'portrait',
       unit: 'mm',
-      format: 'a3',
+      format: [pageW, pageH],
       compress: true,
     });
     const scale = Math.min((pageW - 10) / w, (pageH - 8) / h);

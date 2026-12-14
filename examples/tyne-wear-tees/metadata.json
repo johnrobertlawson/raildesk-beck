@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Tyne-Wear-Tees Rail",
   "subtitle": "Regional rail, Tyne & Wear Metro & heritage connections  ·  Beck schematic edition",
-  "orientation": "portrait",
+  "orientation": "square",
   "water": [
     {
       "id": "river-tyne",
@@ -12,30 +12,30 @@
       "radius": 38,
       "points": [
         [
-          140,
-          668
+          130,
+          792
         ],
         [
-          680,
-          668
+          775,
+          792
         ],
         [
-          720,
-          668
+          832,
+          735
         ],
         [
-          1400,
-          668
+          1365,
+          735
         ],
         [
-          1460,
-          608
+          1425,
+          675
         ]
       ],
       "label": {
         "text": "River Tyne",
         "x": 420,
-        "y": 668,
+        "y": 792,
         "angle": 0,
         "size": 12.5
       }
@@ -48,30 +48,30 @@
       "radius": 35,
       "points": [
         [
-          630,
-          930
+          650,
+          995
         ],
         [
-          690,
-          990
+          700,
+          1045
         ],
         [
-          830,
-          990
+          840,
+          1045
         ],
         [
-          908,
-          912
+          900,
+          985
         ],
         [
-          1420,
-          912
+          1450,
+          985
         ]
       ],
       "label": {
         "text": "River Wear",
-        "x": 1130,
-        "y": 912,
+        "x": 1150,
+        "y": 985,
         "angle": 0,
         "size": 11.5
       }
@@ -84,30 +84,30 @@
       "radius": 38,
       "points": [
         [
-          630,
-          1380
+          650,
+          1445
         ],
         [
-          998,
-          1380
+          1120,
+          1445
         ],
         [
-          1106,
-          1272
+          1240,
+          1325
         ],
         [
-          1380,
-          1272
+          1485,
+          1325
         ],
         [
-          1430,
-          1222
+          1535,
+          1275
         ]
       ],
       "label": {
         "text": "River Tees",
         "x": 850,
-        "y": 1380,
+        "y": 1445,
         "angle": 0,
         "size": 12
       }
@@ -131,8 +131,12 @@
       "https://www.lner.co.uk/the-east-coast-experience/our-route/"
     ],
     [
-      "Grand Central Sunderland–London route",
+      "Grand Central Sunderland–London route (incl. Seaham calls)",
       "https://www.grandcentralrail.com/"
+    ],
+    [
+      "TransPennine Express Redcar / Saltburn – York – Manchester Airport",
+      "https://www.tpexpress.co.uk/timetables"
     ],
     [
       "Esk Valley Railway (Middlesbrough–Whitby & all 14 stations)",
@@ -156,10 +160,9 @@
     ]
   ],
   "notes": [
-    "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central, Tees/Esk Valley corridors, and connecting heritage lines (North Yorkshire Moors Railway at Grosmont/Whitby; Wensleydale Railway from Northallerton), framed in A3 portrait.",
-    "Line styles: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro (DLR/Tube convention); piped chequered strokes mark limited/heritage schedules; dashed strokes show proposed corridors (dashed double-line for Washington Metro Loop, dashed single-line for Leamside and Northumberland Line Phase 2).",
-    "Termini & interchanges: single-line termini carry flat T end-bars; shared termini (Saltburn, Whitby) and Grand Central's Sunderland terminus (dedicated linked O–O port) use O-interchange symbols.",
-    "Beck geographic poetic licence: the Tyne Valley corridor sweeps 45° SW west of Hexham toward Carlisle (including Wetheral), and the Esk Valley branch runs south to Nunthorpe/Battersby then east across the bottom-right with all 14 operational stops to Whitby.",
-    "Heritage connections: North Yorkshire Moors Railway interchanges directly with National Rail at Grosmont and runs through to Whitby (skipping Sleights/Ruswarp); Wensleydale Railway terminates at Northallerton West with an out-of-station walking interchange to main-line Northallerton (seasonal/heritage timetable)."
+    "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central (incl. Seaham calls), TransPennine Express, Tees/Esk Valley corridors, and connecting heritage lines (North Yorkshire Moors Railway; Wensleydale Railway), composed on a balanced square sheet.",
+    "Line styles: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro (hollow white cores preserved through stations); piped chequered strokes mark limited/heritage schedules; dashed strokes show proposed corridors.",
+    "Interchanges & semi-termini: uniform Beck O-rings (~3x track width), explicit linked complexes at Newcastle/Central Station (3-O), Monument (offset 45° 2-O showing separate N–S and E–W Yellow platforms), Darlington (2-O with 45° Leamside arrival), Sunderland (2-O), and Eaglescliffe (2-O); consistent Woodford-style solid→O→piped semi-termini at Hexham, Nunthorpe, and Redcar Central.",
+    "Closed & restricted stations: Teesside Airport carries the classic Tube red × and struck-through label (temporarily closed since May 2022); South Bank† marks restricted calls (eastbound Platform 2 closure); Wensleydale Railway terminates at 45° NE into Northallerton West† with a perpendicular 45° SE walking interchange to Northallerton."
   ]
 }

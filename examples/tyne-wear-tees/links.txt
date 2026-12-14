@@ -1,10 +1,10 @@
 central-station > newcastle-tyne | internal
 newcastle-tyne > newcastle | internal
+monument > monument-ew | internal
 heworth-rail > heworth-metro | internal
 northumberland-park-rail > northumberland-park-metro | internal
 sunderland > sunderland-gc | internal
+darlington > darlington-east | internal
 eaglescliffe > eaglescliffe-south | internal
-middlesbrough > middlesbrough-esk | internal
-nunthorpe-esk > nunthorpe | internal
 manors-rail > manors-metro | walk
 northallerton > northallerton-west | walk

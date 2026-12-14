@@ -32,6 +32,7 @@ CSV_FIELDS = [
     "kind",
     "label",
     "limited",
+    "closed",
     "badges",
 ]
 
@@ -39,7 +40,7 @@ VALID_KINDS = {"auto", "ring", "arrow", "via"}
 VALID_LABELS = {"auto", "N", "S", "E", "W", "NE", "NW", "SE", "SW"}
 VALID_STATUSES = {"open", "limited", "proposal"}
 VALID_LINE_STYLES = {"solid", "double"}
-VALID_ORIENTATIONS = {"landscape", "portrait", "auto"}
+VALID_ORIENTATIONS = {"landscape", "portrait", "square", "auto"}
 VALID_LINKS = {"internal", "walk"}
 VALID_BADGES = {"airport", "ferry", "rail", "subway"}
 HEX_COLOR_RE = re.compile(r"^#[\da-fA-F]{6}$")
@@ -110,6 +111,9 @@ def normalize_station(station_id: str, raw: dict[str, Any]) -> dict[str, Any]:
 
     if parse_bool(raw.get("limited")):
         record["limited"] = True
+
+    if parse_bool(raw.get("closed")):
+        record["closed"] = True
 
     badges = parse_badges(raw.get("badges"))
     if badges:
@@ -220,6 +224,7 @@ def unpack(project: dict[str, Any], folder: str | Path) -> None:
                 station.get("kind", "auto"),
                 station.get("label", "auto"),
                 "true" if station.get("limited") else "",
+                "true" if station.get("closed") else "",
                 "|".join(station.get("badges", [])),
             ]
             writer.writerow(row)
@@ -272,6 +277,7 @@ def build(folder: str | Path) -> dict[str, Any]:
                     "kind": (row.get("kind") or "auto").strip(),
                     "label": (row.get("label") or "auto").strip(),
                     "limited": row.get("limited", ""),
+                    "closed": row.get("closed", ""),
                     "badges": row.get("badges", ""),
                 }
                 for coord in ("lat", "lon", "x", "y"):

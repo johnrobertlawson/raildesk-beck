@@ -5,6 +5,7 @@
 const FONT_STACK = "'Gill Sans','GillSans','Gill Sans MT','Johnston100','P22 Underground','Avenir Next','Helvetica Neue',sans-serif";
 const A3_ASPECT = 420 / 297; // Landscape A3 (sqrt(2) : 1)
 const A3_PORTRAIT_ASPECT = 297 / 420; // Portrait A3 (1 : sqrt(2))
+const SQUARE_ASPECT = 1.0; // Square sheet (1 : 1)
 
 function esc(val) {
   return String(val ?? '').replace(/[<>&"']/g, ch => ({
@@ -258,12 +259,18 @@ function makeMap(P, opts = true) {
   let rawMaxY = Math.max(...activeStops.map(s => s.y)) + 55;
 
   const baseSpanW = Math.max(880, rawMaxX - rawMinX);
-  const scale = Math.max(0.65, Math.min(1.05, baseSpanW / 2250));
+  const baseSpanH = Math.max(520, rawMaxY - rawMinY);
+  const geomSpan = Math.sqrt(baseSpanW * baseSpanH);
+  const scale = Math.max(0.74, Math.min(1.06, geomSpan / 1900));
   const f = 15.0 * scale;
   const w = 7.2 * scale;
   const R = 8.4 * scale;
   const gap = w + 1.45 * scale;
   const cornerRadius = 25 * scale;
+  const ringInner = R * 0.88; // ~2.05x track width inner white diameter (Feb 2000 Tube proportions)
+  const ringOuter = ringInner + 3.4 * scale; // ~3.0x track width outer diameter
+  const dumbbellBlack = 13.8 * scale; // Pinched Beck barbell waist
+  const dumbbellWhite = 7.0 * scale;
 
   const txt = (x, y, text, size = f, bold = false, anchor = 'start', fill = '#13293d', extra = '') =>
     `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="${anchor}" font-family="${FONT_STACK}" font-size="${size.toFixed(2)}" font-weight="${bold ? '600' : '400'}" fill="${fill}"${extra}>${esc(text)}</text>`;
@@ -714,8 +721,8 @@ function makeMap(P, opts = true) {
     if (kind !== 'walk') {
       const pa = pos(a);
       const pb = pos(b);
-      stadiumBlackSvg.push(strokeLine(pa, pb, '#141920', 11.8 * scale, 'stroke-linecap="round"'));
-      stadiumWhiteSvg.push(strokeLine(pa, pb, '#ffffff', 5.6 * scale, 'stroke-linecap="round"'));
+      stadiumBlackSvg.push(strokeLine(pa, pb, '#141920', dumbbellBlack, 'stroke-linecap="round"'));
+      stadiumWhiteSvg.push(strokeLine(pa, pb, '#ffffff', dumbbellWhite, 'stroke-linecap="round"'));
     }
   }
 
@@ -749,8 +756,8 @@ function makeMap(P, opts = true) {
     const pr = places.get(id) || [];
     const ent = pr.slice().sort((a, b) => b.bundle - a.bundle);
     const stationCalls = calls.get(id) || new Set();
-    const isRing = linkedIds.has(id) || s.kind === 'ring' || (s.kind === 'auto' && stationCalls.size > 1 && (ent[0]?.bundle || 1) < 2);
-    const effKind = s.kind === 'arrow' && !linkedIds.has(id) ? 'arrow' : isRing ? 'ring' : 'tick';
+    const isRing = !s.closed && (linkedIds.has(id) || s.kind === 'ring' || (s.kind === 'auto' && stationCalls.size > 1 && (ent[0]?.bundle || 1) < 2));
+    const effKind = s.closed ? 'closed' : s.kind === 'arrow' && !linkedIds.has(id) ? 'arrow' : isRing ? 'ring' : 'tick';
     effectiveKinds.set(id, effKind);
 
     let markSvg = '';
@@ -795,10 +802,10 @@ function makeMap(P, opts = true) {
       markSvg += `<path d="${dStr}" transform="translate(${ax.toFixed(2)} ${ay.toFixed(2)}) rotate(${ang.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${arrowColor}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
       occupiedZones.push([ax - R - 4, ay - R - 4, ax + R + 4, ay + R + 4]);
     } else if (effKind === 'ring') {
-      // Uniform standard O-interchange ring size across the whole map:
-      // 1-2 parallel tracks share a single standard O; 3+ parallel tracks render as a Beck O-O dumbbell.
-      const rInner = R * 0.72;
-      const rOuter = rInner + 3.0 * scale;
+      // Uniform standard O-interchange ring size across the whole map (~3.0x track width, Feb 2000 Tube proportions):
+      // 1-2 parallel tracks share a single standard O; 3+ parallel tracks render as a pinched Beck O-O dumbbell.
+      const rInner = ringInner;
+      const rOuter = ringOuter;
 
       if (internalLinkedIds.has(id) || !ent.length || ent[0].bundle < 2) {
         stadiumBlackSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
@@ -842,12 +849,12 @@ function makeMap(P, opts = true) {
         } else {
           // 3+ parallel tracks: consistent Beck O-O dumbbell matching explicit internal links
           stadiumBlackSvg.push(
-            strokeLine(pMin, pMax, '#141920', 11.8 * scale, 'stroke-linecap="round"'),
+            strokeLine(pMin, pMax, '#141920', dumbbellBlack, 'stroke-linecap="round"'),
             `<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`,
             `<circle cx="${pMax[0].toFixed(2)}" cy="${pMax[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`
           );
           stadiumWhiteSvg.push(
-            strokeLine(pMin, pMax, '#ffffff', 5.6 * scale, 'stroke-linecap="round"'),
+            strokeLine(pMin, pMax, '#ffffff', dumbbellWhite, 'stroke-linecap="round"'),
             `<circle cx="${pMin[0].toFixed(2)}" cy="${pMin[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`,
             `<circle cx="${pMax[0].toFixed(2)}" cy="${pMax[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`
           );
@@ -861,8 +868,29 @@ function makeMap(P, opts = true) {
           ]);
         }
       }
+    } else if (effKind === 'closed' && ent.length) {
+      // Classic TfL Tube temporarily-closed station marker: white-haloed bold red X across the track
+      const ref = ent[0];
+      const bundle = ent.filter(
+        e => e.bundle === ref.bundle && Math.abs(e.n[0] - ref.n[0]) < 0.001 && Math.abs(e.n[1] - ref.n[1]) < 0.001
+      );
+      const offs = bundle.map(e => e.off);
+      const midOff = offs.length ? (Math.min(...offs) + Math.max(...offs)) / 2 : 0;
+      const cx = x + ref.n[0] * midOff;
+      const cy = y + ref.n[1] * midOff;
+      const arm = Math.max(7.2 * scale, ((offs.length ? Math.max(...offs) - Math.min(...offs) : 0) * 0.45) + 5.2 * scale);
+      const d1a = [cx - arm, cy - arm];
+      const d1b = [cx + arm, cy + arm];
+      const d2a = [cx - arm, cy + arm];
+      const d2b = [cx + arm, cy - arm];
+      markSvg +=
+        strokeLine(d1a, d1b, '#ffffff', 6.8 * scale, 'stroke-linecap="round"') +
+        strokeLine(d2a, d2b, '#ffffff', 6.8 * scale, 'stroke-linecap="round"') +
+        strokeLine(d1a, d1b, '#c8102e', 3.2 * scale, 'stroke-linecap="round"') +
+        strokeLine(d2a, d2b, '#c8102e', 3.2 * scale, 'stroke-linecap="round"');
+      occupiedZones.push([cx - arm - 3, cy - arm - 3, cx + arm + 3, cy + arm + 3]);
     } else if (stationCalls.size && ent.length) {
-      // Beck line-coloured ticks (squared flat butt ends, pointing toward the station name)
+      // Classic Feb 2000 Beck / Tube map line-coloured ticks (never black bars; double-lines keep hollow white core unbroken)
       const ref = ent[0];
       const bundle = ent.filter(
         e => e.bundle === ref.bundle && Math.abs(e.n[0] - ref.n[0]) < 0.001 && Math.abs(e.n[1] - ref.n[1]) < 0.001
@@ -891,14 +919,22 @@ function makeMap(P, opts = true) {
 
       const tickProtrusion = w * 0.5 + 5.2 * scale;
       const tickW = 4.2 * scale;
+      const n = tickN;
+      const drawLaneTick = (fromOff, toOff, lid) =>
+        strokeLine(
+          [tickOrigin[0] + n[0] * fromOff, tickOrigin[1] + n[1] * fromOff],
+          [tickOrigin[0] + n[0] * toOff, tickOrigin[1] + n[1] * toOff],
+          lineColor(lid),
+          tickW,
+          'stroke-linecap="butt"'
+        );
+      const innerStart = (lane, dirSign) => lane.off + (lineStyle(lane.l) === 'double' ? dirSign * (w * 0.22) : 0);
 
       for (let i = 0; i < lanes.length; i++) {
         if (!stationCalls.has(lanes[i].l)) continue;
         let j = i;
         while (j + 1 < lanes.length && stationCalls.has(lanes[j + 1].l)) j++;
 
-        let lo = lanes[i].off;
-        let hi = lanes[j].off;
         const isSingleTerminus =
           lanes.length === 1 &&
           i === j &&
@@ -908,10 +944,10 @@ function makeMap(P, opts = true) {
           // Classic Beck flat "T" terminus end-bar extending symmetrically on both sides of the track
           const barHalf = w * 0.5 + 5.0 * scale;
           const barW = 4.6 * scale;
-          const n = tickN;
+          const lo = lanes[0].off;
           markSvg += strokeLine(
             [tickOrigin[0] + n[0] * (lo - barHalf), tickOrigin[1] + n[1] * (lo - barHalf)],
-            [tickOrigin[0] + n[0] * (hi + barHalf), tickOrigin[1] + n[1] * (hi + barHalf)],
+            [tickOrigin[0] + n[0] * (lo + barHalf), tickOrigin[1] + n[1] * (lo + barHalf)],
             lineColor(lanes[0].l),
             barW,
             'stroke-linecap="butt"'
@@ -938,7 +974,8 @@ function makeMap(P, opts = true) {
             x: tickOrigin[0],
             y: tickOrigin[1],
             n: tickN,
-            off: lo,
+            off: lanes[0].off,
+            innerOff: lineStyle(lanes[0].l) === 'double' ? w * 0.22 : 0,
             c: lineColor(lanes[0].l),
             protrusion: tickProtrusion,
             tickW,
@@ -949,31 +986,34 @@ function makeMap(P, opts = true) {
         }
 
         if (lanes.length === 1) {
-          if (towardNeg) lo -= tickProtrusion;
-          else hi += tickProtrusion;
+          const sg = towardNeg ? -1 : 1;
+          markSvg += drawLaneTick(innerStart(lanes[0], sg), lanes[0].off + sg * tickProtrusion, lanes[0].l);
+        } else if (i === 0 && j === lanes.length - 1) {
+          // All parallel lines call: classic Beck opposed outward line-coloured ticks (never black)
+          markSvg += drawLaneTick(innerStart(lanes[0], -1), lanes[0].off - tickProtrusion, lanes[0].l);
+          markSvg += drawLaneTick(innerStart(lanes[j], 1), lanes[j].off + tickProtrusion, lanes[j].l);
+          // For 3+ parallel calling lanes, add subtle in-lane colour bridge ticks for middle lanes
+          for (let k = 1; k < j; k++) {
+            markSvg += drawLaneTick(lanes[k].off - w * 0.45, lanes[k].off + w * 0.45, lanes[k].l);
+          }
         } else if (i === 0 && j < lanes.length - 1) {
-          lo -= tickProtrusion;
+          // Outer '-' subset calls: outermost lane protrudes '-', inner calling lanes bridge cleanly in their own colour
+          markSvg += drawLaneTick(innerStart(lanes[0], -1), lanes[0].off - tickProtrusion, lanes[0].l);
+          for (let k = 1; k <= j; k++) {
+            markSvg += drawLaneTick(innerStart(lanes[k], -1), lanes[k - 1].off + w * 0.46, lanes[k].l);
+          }
         } else if (j === lanes.length - 1 && i > 0) {
-          hi += tickProtrusion;
+          // Outer '+' subset calls: outermost lane protrudes '+', inner calling lanes bridge cleanly in their own colour
+          markSvg += drawLaneTick(innerStart(lanes[j], 1), lanes[j].off + tickProtrusion, lanes[j].l);
+          for (let k = i; k < j; k++) {
+            markSvg += drawLaneTick(innerStart(lanes[k], 1), lanes[k + 1].off - w * 0.46, lanes[k].l);
+          }
         } else {
-          // Spans entire bundle; project toward chosen label side
-          if (towardNeg) {
-            lo -= tickProtrusion;
-            hi += w * 0.25;
-          } else {
-            lo -= w * 0.25;
-            hi += tickProtrusion;
+          // Interior-only subset of 3+ bundle: mark each calling lane cleanly without crossing neighbours
+          for (let k = i; k <= j; k++) {
+            markSvg += drawLaneTick(lanes[k].off - w * 0.45, lanes[k].off + w * 0.45, lanes[k].l);
           }
         }
-        const n = tickN;
-        const tickColor = i === j ? lineColor(lanes[i].l) : '#14293d';
-        markSvg += strokeLine(
-          [tickOrigin[0] + n[0] * lo, tickOrigin[1] + n[1] * lo],
-          [tickOrigin[0] + n[0] * hi, tickOrigin[1] + n[1] * hi],
-          tickColor,
-          tickW,
-          'stroke-linecap="butt"'
-        );
         i = j;
       }
       occupiedZones.push([tickOrigin[0] - R - 2, tickOrigin[1] - R - 2, tickOrigin[0] + R + 2, tickOrigin[1] + R + 2]);
@@ -1019,10 +1059,11 @@ function makeMap(P, opts = true) {
     );
   }
 
-  // 4. Typography, Label Collision Solver, Dagger (†) Superscripts, and Mode Badges
+  // 4. Typography, Label Collision Solver, Dagger (†) Superscripts, Closed Markers & Mode Badges
   const labelLayer = [];
   const usedBadgesOnMap = new Set();
   let anyDaggerOnMap = false;
+  let anyClosedOnMap = false;
 
   // Place explicit-side labels first so auto labels route cleanly around pinned labels!
   const labelOrder = activeStops
@@ -1036,6 +1077,8 @@ function makeMap(P, opts = true) {
 
   for (const s of labelOrder) {
     const effKind = effectiveKinds.get(s.id) || s.kind;
+    const isClosed = effKind === 'closed';
+    if (isClosed) anyClosedOnMap = true;
     const bold = effKind === 'ring' || effKind === 'arrow';
     const sz = effKind === 'arrow' ? f * 0.92 : f;
     const lineH = sz * 1.07;
@@ -1043,7 +1086,7 @@ function makeMap(P, opts = true) {
     // Determine whether station receives the 2000s Tube limited-service cross/dagger (†)
     const stSet = callStatuses.get(s.id);
     const allCallsLimited = Boolean(stSet && stSet.size > 0 && [...stSet].every(st => st === 'limited'));
-    const hasDagger = effKind !== 'arrow' && (Boolean(s.limited) || allCallsLimited);
+    const hasDagger = !isClosed && effKind !== 'arrow' && (Boolean(s.limited) || allCallsLimited);
     if (hasDagger) anyDaggerOnMap = true;
 
     // Wrap long multi-word names cleanly into 2 balanced rows
@@ -1064,10 +1107,12 @@ function makeMap(P, opts = true) {
       rows = [words.slice(0, splitIdx).join(' '), words.slice(splitIdx).join(' ')];
     }
 
-    // Append dagger superscript glyph to final row for measurement
+    // Append dagger/closed glyph to final row for measurement
     const displayRows = rows.slice();
     if (hasDagger) {
       displayRows[displayRows.length - 1] += '†';
+    } else if (isClosed) {
+      displayRows[displayRows.length - 1] += ' ×';
     }
 
     const badges = Array.isArray(s.badges) ? s.badges : [];
@@ -1084,7 +1129,7 @@ function makeMap(P, opts = true) {
 
     const choice = s.label || 'auto';
     const candidateDirs = choice === 'auto' ? ['NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S'] : [choice];
-    const dists = (effKind === 'ring' ? [15, 22, 30, 42] : [12.5, 19.5, 27.5, 40]).map(d => d * scale);
+    const dists = (effKind === 'ring' ? [17.5, 24.5, 33, 45] : [13.5, 20.5, 28.5, 41]).map(d => d * scale);
 
     let best = null;
     for (const dist of dists) {
@@ -1136,10 +1181,11 @@ function makeMap(P, opts = true) {
       const cy = (best.box[1] + best.box[3]) / 2 - dt.y;
       const sg = cx * dt.n[0] + cy * dt.n[1] < 0 ? -1 : 1;
       const n = dt.n;
+      const startOff = dt.off + sg * (dt.innerOff || 0);
       symbolLayer[dt.idx] = symbolLayer[dt.idx].replace(
         '@@TICK@@',
         strokeLine(
-          [dt.x + n[0] * dt.off, dt.y + n[1] * dt.off],
+          [dt.x + n[0] * startOff, dt.y + n[1] * startOff],
           [dt.x + n[0] * (dt.off + sg * dt.protrusion), dt.y + n[1] * (dt.off + sg * dt.protrusion)],
           dt.c,
           dt.tickW,
@@ -1149,12 +1195,23 @@ function makeMap(P, opts = true) {
       deferredTicks.delete(s.id);
     }
 
-    // Render multi-line text + optional dagger superscript + transport badges
+    // Render multi-line text + optional dagger superscript / closed red cross + transport badges
     const textEls = rows.map((rowText, idx) => {
       const by = best.firstBaselineY + idx * lineH;
       const isLast = idx === rows.length - 1;
-      const italicAttr = effKind === 'arrow' ? ' font-style="italic"' : '';
-      const fill = effKind === 'arrow' ? '#23496d' : '#13293d';
+      const italicAttr = effKind === 'arrow' || isClosed ? ' font-style="italic"' : '';
+      const fill = effKind === 'arrow' ? '#23496d' : isClosed ? '#52657a' : '#13293d';
+      if (isClosed) {
+        const strikeAttr = ' text-decoration="line-through"';
+        const suffix = isLast
+          ? `<tspan dx="${(2.2 * scale).toFixed(2)}" fill="#c8102e" font-style="normal" font-weight="700" text-decoration="none">×</tspan>`
+          : '';
+        return (
+          `<text x="${best.anchorX.toFixed(2)}" y="${by.toFixed(2)}" text-anchor="${best.anchor}" ` +
+          `font-family="${FONT_STACK}" font-size="${sz.toFixed(2)}" font-weight="400" fill="${fill}"${italicAttr}>` +
+          `<tspan${strikeAttr}>${esc(rowText)}</tspan>${suffix}</text>`
+        );
+      }
       if (isLast && hasDagger) {
         return (
           `<text x="${best.anchorX.toFixed(2)}" y="${by.toFixed(2)}" text-anchor="${best.anchor}" ` +
@@ -1191,10 +1248,11 @@ function makeMap(P, opts = true) {
 
   for (const dt of deferredTicks.values()) {
     const n = dt.n;
+    const startOff = dt.off + (dt.innerOff || 0);
     symbolLayer[dt.idx] = symbolLayer[dt.idx].replace(
       '@@TICK@@',
       strokeLine(
-        [dt.x + n[0] * dt.off, dt.y + n[1] * dt.off],
+        [dt.x + n[0] * startOff, dt.y + n[1] * startOff],
         [dt.x + n[0] * (dt.off + dt.protrusion), dt.y + n[1] * (dt.off + dt.protrusion)],
         dt.c,
         dt.tickW,
@@ -1211,9 +1269,16 @@ function makeMap(P, opts = true) {
     rawMaxY = Math.max(rawMaxY, z[3] + 24 * scale);
   }
 
-  // 5. Boxed 2000s Tube Key / Legend Cartouche & Single-Page A3 Framing
+  // 5. Boxed 2000s Tube Key / Legend Cartouche & Proportional Sheet Framing
   const orient = P.orientation || 'landscape';
-  const targetAspect = orient === 'portrait' ? A3_PORTRAIT_ASPECT : orient === 'auto' ? null : A3_ASPECT;
+  const targetAspect =
+    orient === 'portrait'
+      ? A3_PORTRAIT_ASPECT
+      : orient === 'square'
+      ? SQUARE_ASPECT
+      : orient === 'auto'
+      ? null
+      : A3_ASPECT;
   const activeLineIds = Object.keys(L).filter(lid => activeRoutes.some(r => r.line === lid));
   const hasDoubleLine = activeLineIds.some(lid => lineStyle(lid) === 'double');
   const hasLimitedRoute = activeRoutes.some(r => r.status === 'limited');
@@ -1228,6 +1293,7 @@ function makeMap(P, opts = true) {
   if (hasDoubleLine) symItems.push({ kind: 'metro', label: 'Metro / light rail' });
   if (hasLimitedRoute) symItems.push({ kind: 'limited', label: 'Limited / restricted service' });
   if (anyDaggerOnMap) symItems.push({ kind: 'dagger', label: 'Restricted station calls' });
+  if (anyClosedOnMap) symItems.push({ kind: 'closed', label: 'Station temporarily closed' });
   if (hasProposalRoute) symItems.push({ kind: 'proposal', label: 'Indicative proposed corridor' });
   if (hasArrow) symItems.push({ kind: 'arrow', label: 'Continues beyond diagram' });
   if (usedBadgesOnMap.has('airport')) symItems.push({ kind: 'airport', label: 'Airport connection' });
@@ -1235,7 +1301,7 @@ function makeMap(P, opts = true) {
   if (usedBadgesOnMap.has('subway')) symItems.push({ kind: 'subway', label: 'Subway connection' });
   if (usedBadgesOnMap.has('rail')) symItems.push({ kind: 'rail', label: 'National Rail connection' });
 
-  const lineCols = orient !== 'portrait' && activeLineIds.length > 10 ? 3 : 2;
+  const lineCols = orient === 'landscape' && activeLineIds.length > 10 ? 3 : 2;
   const lineRows = Math.ceil(activeLineIds.length / lineCols);
   const symCols = 2;
   const symRows = Math.ceil(symItems.length / symCols);
@@ -1397,28 +1463,34 @@ function makeMap(P, opts = true) {
 
     if (item.kind === 'interchange') {
       icon =
-        strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#141920', 7.2 * scale, 'stroke-linecap="round"') +
-        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(5.4 * scale).toFixed(2)}" fill="#141920"/>` +
-        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(5.4 * scale).toFixed(2)}" fill="#141920"/>` +
-        strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#ffffff', 3.4 * scale, 'stroke-linecap="round"') +
-        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.4 * scale).toFixed(2)}" fill="#ffffff"/>` +
-        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.4 * scale).toFixed(2)}" fill="#ffffff"/>`;
+        strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#141920', 7.8 * scale, 'stroke-linecap="round"') +
+        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(6.0 * scale).toFixed(2)}" fill="#141920"/>` +
+        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(6.0 * scale).toFixed(2)}" fill="#141920"/>` +
+        strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#ffffff', 3.8 * scale, 'stroke-linecap="round"') +
+        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.8 * scale).toFixed(2)}" fill="#ffffff"/>` +
+        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(3.8 * scale).toFixed(2)}" fill="#ffffff"/>`;
     } else if (item.kind === 'walk') {
       icon =
         strokeLine([sx + 5 * scale, midY], [sx + 23 * scale, midY], '#182028', 2.0 * scale, `stroke-dasharray="${(3.5 * scale).toFixed(1)} ${(2.6 * scale).toFixed(1)}"`) +
-        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.4 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.8 * scale).toFixed(2)}"/>` +
-        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.4 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.8 * scale).toFixed(2)}"/>`;
+        `<circle cx="${(sx + 5 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.8 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.9 * scale).toFixed(2)}"/>` +
+        `<circle cx="${(sx + 23 * scale).toFixed(1)}" cy="${midY.toFixed(1)}" r="${(4.8 * scale).toFixed(2)}" fill="#ffffff" stroke="#141920" stroke-width="${(1.9 * scale).toFixed(2)}"/>`;
     } else if (item.kind === 'metro') {
       const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
       icon = drawStatusTrack(d, '#009a44', w * 0.86, 'open', '', 'double');
     } else if (item.kind === 'limited') {
       const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
-      icon = drawStatusTrack(d, '#1665ab', w * 0.86, 'limited');
+      icon = drawStatusTrack(d, '#1d4ed8', w * 0.86, 'limited');
     } else if (item.kind === 'proposal') {
       const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
-      icon = drawStatusTrack(d, '#7b5aa6', w * 0.86, 'proposal');
+      icon = drawStatusTrack(d, '#64748b', w * 0.86, 'proposal');
     } else if (item.kind === 'dagger') {
       icon = txt(sx + 14 * scale, sy + 1 * scale, '†', 15.5 * scale, true, 'middle', '#13293d');
+    } else if (item.kind === 'closed') {
+      const cx = sx + 14 * scale;
+      const arm = 5.2 * scale;
+      icon =
+        strokeLine([cx - arm, midY - arm], [cx + arm, midY + arm], '#c8102e', 2.8 * scale, 'stroke-linecap="round"') +
+        strokeLine([cx - arm, midY + arm], [cx + arm, midY - arm], '#c8102e', 2.8 * scale, 'stroke-linecap="round"');
     } else if (item.kind === 'arrow') {
       icon =
         strokeLine([sx + 2 * scale, midY], [sx + 25 * scale, midY], '#1665ab', 3.2 * scale, 'stroke-linecap="round"') +

@@ -100,9 +100,9 @@ final class VectorPDFExporter: NSObject, WKNavigationDelegate {
     private var pageWidthPt: CGFloat = A3_LONG_PT
     private var pageHeightPt: CGFloat = A3_SHORT_PT
 
-    private static func isPortraitSVG(_ svgMarkup: String) -> Bool {
+    private static func svgViewBoxSize(_ svgMarkup: String) -> (Double, Double)? {
         guard let range = svgMarkup.range(of: #"viewBox="[^"]+""#, options: .regularExpression) else {
-            return false
+            return nil
         }
         let attr = svgMarkup[range]
         let nums = attr
@@ -110,15 +110,30 @@ final class VectorPDFExporter: NSObject, WKNavigationDelegate {
             .replacingOccurrences(of: "\"", with: "")
             .split(whereSeparator: { $0 == " " || $0 == "," })
             .compactMap { Double($0) }
-        return nums.count == 4 && nums[3] > nums[2]
+        guard nums.count == 4, nums[2] > 0, nums[3] > 0 else { return nil }
+        return (nums[2], nums[3])
     }
 
     func renderSVGToA3PDF(svgMarkup: String, completion: @escaping (Result<Data, Error>) -> Void) {
         self.completion = completion
-        let portrait = Self.isPortraitSVG(svgMarkup)
-        self.pageWidthPt = portrait ? A3_SHORT_PT : A3_LONG_PT
-        self.pageHeightPt = portrait ? A3_LONG_PT : A3_SHORT_PT
-        let pageSizeCSS = portrait ? "297mm 420mm" : "420mm 297mm"
+        let mmToPt: Double = 72.0 / 25.4
+        let pageWMm: Double
+        let pageHMm: Double
+        if let (w, h) = Self.svgViewBoxSize(svgMarkup) {
+            if h > w {
+                pageWMm = 297.0
+                pageHMm = min(420.0, max(297.0, 297.0 * (h / w)))
+            } else {
+                pageHMm = 297.0
+                pageWMm = min(420.0, max(297.0, 297.0 * (w / h)))
+            }
+        } else {
+            pageWMm = 420.0
+            pageHMm = 297.0
+        }
+        self.pageWidthPt = CGFloat(pageWMm * mmToPt)
+        self.pageHeightPt = CGFloat(pageHMm * mmToPt)
+        let pageSizeCSS = String(format: "%.2fmm %.2fmm", pageWMm, pageHMm)
 
         let config = WKWebViewConfiguration()
         let rect = CGRect(x: 0, y: 0, width: pageWidthPt, height: pageHeightPt)

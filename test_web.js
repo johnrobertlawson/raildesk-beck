@@ -79,20 +79,29 @@ function runTests() {
   assert.ok(twtSvg.includes('†</tspan>'), 'Tyne-Wear-Tees limited service daggers rendered');
   assert.ok(twtSvg.includes('stroke-dasharray='), 'Tyne-Wear-Tees piped/dashed tracks rendered');
   assert.ok(!twt.lines.ST && !twtSvg.includes('Stillington'), 'Stillington diversionary branch removed');
-  assert.ok(!twt.routes.some(r => r.line === 'NY' && r.status === 'limited'), 'Darlington–Yarm diversionary chord removed');
+  assert.ok(!twt.routes.some(r => r.line === 'NY' && r.stops.includes('darlington')), 'Darlington–Yarm diversionary chord removed');
   assert.ok(twtSvg.includes('Grand Central'), 'Grand Central route in legend');
   assert.ok(twtSvg.includes('TransPennine Express'), 'TransPennine Express branded in legend');
-  assert.equal(twt.lines.NY.color, '#c2185b', 'TransPennine Express uses distinct magenta/cerise hue');
+  assert.equal(twt.lines.NY.color, '#0095d9', 'TransPennine Express uses distinct electric sky blue hue');
+  assert.equal(twt.lines.NL.color, '#e85d04', 'Northumberland Line uses high-contrast orange hue');
   assert.ok(twtSvg.includes('North Yorkshire Moors Railway'), 'NYMR heritage line rendered');
   assert.ok(twtSvg.includes('Wensleydale Railway'), 'Wensleydale Railway heritage line rendered');
   assert.ok(twt.stations.wetheral, 'Wetheral stop on Tyne Valley included');
   assert.ok(
-    twt.stations.nunthorpe && twt.stations.nunthorpe.kind === 'ring' &&
-    twt.stations['nunthorpe-esk'] && twt.stations.nunthorpe.y === twt.stations['nunthorpe-esk'].y &&
-    twt.links.some(([a, b, k]) => ((a === 'nunthorpe' && b === 'nunthorpe-esk') || (a === 'nunthorpe-esk' && b === 'nunthorpe')) && k === 'internal') &&
+    twt.stations['teesside-airport'] && twt.stations['teesside-airport'].closed === true &&
+    twtSvg.includes('Station temporarily closed') && twtSvg.includes('line-through'),
+    'Teesside Airport renders with classic Tube red cross and strikethrough temporarily closed marker'
+  );
+  // Consistent Woodford-style semi-termini (solid -> O -> piped) at Hexham, Nunthorpe, and Redcar Central
+  assert.ok(
+    twt.stations.hexham.kind === 'ring' &&
+    twt.stations.nunthorpe.kind === 'ring' &&
+    twt.stations['redcar-central'].kind === 'ring' &&
     twt.routes.some(r => r.line === 'DC' && r.status === 'open' && r.stops.at(-1) === 'nunthorpe') &&
-    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops.includes('nunthorpe-esk') && r.stops.at(-1) === 'whitby' && r.stops.slice(r.stops.indexOf('nunthorpe-esk')).filter(s => twt.stations[s].kind !== 'via').length === 14),
-    'Nunthorpe acts as horizontal linked O-O semi-terminus with piped continuation straight through all 14 Esk Valley stops to Whitby'
+    twt.routes.some(r => r.line === 'DC' && r.status === 'limited' && r.stops[0] === 'nunthorpe' && r.stops.at(-1) === 'whitby' && r.stops.filter(s => twt.stations[s].kind !== 'via').length === 14) &&
+    twt.routes.some(r => r.line === 'NY' && r.status === 'open' && r.stops[0] === 'redcar-central') &&
+    twt.routes.some(r => r.line === 'NY' && r.status === 'limited' && r.stops[0] === 'redcar-central' && r.stops.at(-1) === 'saltburn'),
+    'Woodford-style solid->O->piped semi-termini applied consistently at Hexham, Nunthorpe, and Redcar Central'
   );
   assert.ok(
     twt.stations['newcastle-tyne'] &&
@@ -101,25 +110,38 @@ function runTests() {
     'Newcastle / Central Station renders as a 3-O linked complex'
   );
   assert.ok(
+    twt.stations['monument-ew'] &&
+    twt.links.some(([a, b, k]) => a === 'monument' && b === 'monument-ew' && k === 'internal') &&
+    twt.stations['darlington-east'] &&
+    twt.links.some(([a, b, k]) => a === 'darlington' && b === 'darlington-east' && k === 'internal') &&
     twt.stations['eaglescliffe-south'] &&
-    twt.links.some(([a, b, k]) => a === 'eaglescliffe' && b === 'eaglescliffe-south' && k === 'internal') &&
-    twt.stations['middlesbrough-esk'] &&
-    twt.links.some(([a, b, k]) => a === 'middlesbrough' && b === 'middlesbrough-esk' && k === 'internal'),
-    'Eaglescliffe and Middlesbrough use 2-O linked complexes'
+    twt.links.some(([a, b, k]) => a === 'eaglescliffe' && b === 'eaglescliffe-south' && k === 'internal'),
+    'Monument (offset 45°), Darlington, and Eaglescliffe use 2-O linked complexes'
   );
+  // DC runs straight through Thornaby and Middlesbrough on the main E-W corridor
+  assert.ok(
+    twt.routes.some(r => r.line === 'DC' && r.status === 'open' && r.stops.includes('thornaby') && r.stops.includes('middlesbrough')),
+    'DC Northern service runs straight through Thornaby and Middlesbrough'
+  );
+  // Wensleydale Railway terminates at Northallerton West with a non-collinear (90° break) walking interchange
   assert.ok(
     twt.stations['northallerton-west'] &&
-    twt.links.some(([a, b, k]) => a === 'northallerton' && b === 'northallerton-west' && k === 'walk'),
-    'Wensleydale Railway terminates at Northallerton West with a walking interchange to Northallerton'
+    twt.links.some(([a, b, k]) => a === 'northallerton' && b === 'northallerton-west' && k === 'walk') &&
+    twt.stations['northallerton-west'].y !== twt.stations.northallerton.y,
+    'Wensleydale Railway terminates at Northallerton West with a non-collinear walking interchange to Northallerton'
   );
   // Walk link at Northallerton must NOT suppress its multi-track O-O dumbbell across EC + GC + NY
-  const northallertonRings = [...twtSvg.matchAll(/<circle cx="([\d.]+)" cy="1570\.00" r="[\d.]+" fill="#ffffff"\/>/g)]
+  const naY = twt.stations.northallerton.y.toFixed(2);
+  const northallertonRings = [...twtSvg.matchAll(new RegExp(`<circle cx="([\\d.]+)" cy="${naY}" r="[\\d.]+" fill="#ffffff"\\/>`, 'g'))]
     .map(m => parseFloat(m[1]))
-    .filter(cx => cx >= 760 && cx <= 800);
+    .filter(cx => cx >= 760 && cx <= 810);
   assert.ok(
     northallertonRings.length >= 2 && Math.max(...northallertonRings) - Math.min(...northallertonRings) > 8,
     `Northallerton should render a multi-track O-O dumbbell spanning EC/GC/NY despite its walk link (got circles at x=${northallertonRings.join(',')})`
   );
+  // No legacy black shared-platform ticks (#14293d) inside <g id="symbols"> across all curated maps
+  const twtSymbols = twtSvg.match(/<g id="symbols">([\s\S]*?)<\/g>/)[1];
+  assert.ok(!twtSymbols.includes('stroke="#14293d"'), 'Opposed line-coloured ticks replace black shared-platform bars');
   // Integrated rail+metro maps must only carry off-map modal badges (airport/ferry), never redundant rail/subway badges
   for (const [label, proj, svg] of [
     ['strathclyde', strath, makeMap(strath, { proposals: true, water: true })],
@@ -141,7 +163,7 @@ function runTests() {
   assert.equal(twt.lines.MG.style, 'double', 'Metro Green uses double parallel line style');
   assert.equal(twt.lines.MY.style, 'double', 'Metro Yellow uses double parallel line style');
   assert.equal(twt.lines.WM.style, 'double', 'Washington Metro Loop uses double line style');
-  assert.equal(twt.orientation, 'portrait', 'Tyne-Wear-Tees uses portrait A3 orientation');
+  assert.equal(twt.orientation, 'square', 'Tyne-Wear-Tees uses balanced square orientation');
   assert.ok(
     twt.routes.some(r => r.line === 'NL' && r.status === 'proposal' && r.stops.includes('newbiggin-by-the-sea')),
     'Northumberland Line Phase 2 proposal to Woodhorn & Newbiggin-by-the-Sea included'
@@ -154,8 +176,8 @@ function runTests() {
   // Uniform full-size continuation arrows across single- and multi-track termini
   assert.ok(twtSvg.includes('M -13.5 -8.2 L 0.5 0 L -13.5 8.2'), 'Uniform full-size continuation arrows rendered');
   assert.ok(!twtSvg.includes('M -8.8 -3.4 L 0.5 0 L -8.8 3.4'), 'Legacy small multi-track arrows removed');
-  // Corner tick at Gateshead (705,775) should anchor onto the rounded corner curve, not raw vertex
-  assert.ok(!twtSvg.includes('x1="705.00" y1="775.00"'), 'Corner tick anchors to rounded curve midpoint');
+  // Corner tick at Gateshead should anchor onto the rounded corner curve, not raw vertex
+  assert.ok(!twtSvg.includes(`x1="${twt.stations.gateshead.x.toFixed(2)}" y1="${twt.stations.gateshead.y.toFixed(2)}"`), 'Corner tick anchors to rounded curve midpoint');
 
   // 6. Regression guard: no micro-kink fillets on straight trunks in curated maps or synthetic branch merges
   const assertNoMicroKinks = (svgText, label) => {
