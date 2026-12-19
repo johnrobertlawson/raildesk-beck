@@ -20,34 +20,34 @@ SOURCES = [
     ["Tyne and Wear Metro network & stations", "https://www.nexus.org.uk/metro"],
     ["Northumberland Line stations & timetable", "https://www.northumberlandline.uk/"],
     ["Northern Rail North East & Tees Valley routes", "https://www.northernrailway.co.uk/travel/timetables"],
-    ["East Coast Main Line regional stations", "https://www.lner.co.uk/the-east-coast-experience/our-route/"],
+    ["LNER East Coast Main Line & direct Middlesbrough–London service", "https://www.lner.co.uk/the-east-coast-experience/our-route/"],
     ["Grand Central Sunderland–London route (incl. Seaham calls)", "https://www.grandcentralrail.com/"],
     ["TransPennine Express Redcar / Saltburn – York – Manchester Airport", "https://www.tpexpress.co.uk/timetables"],
     ["Esk Valley Railway (Middlesbrough–Whitby & all 14 stations)", "https://www.eskvalleyrailway.co.uk/"],
     ["North Yorkshire Moors Railway (Pickering–Grosmont–Whitby)", "https://www.nymr.co.uk/"],
-    ["Wensleydale Railway (Northallerton–Leeming Bar–Leyburn–Redmire)", "https://wensleydale-railway.co.uk/"],
-    ["Washington Metro Loop & Leamside Line proposals", "https://www.northeast-ca.gov.uk/"],
+    ["Wensleydale Railway (Northallerton–Leeming Bar–Leyburn–Redmire & Upper Wensleydale proposal)", "https://wensleydale-railway.co.uk/"],
+    ["Weardale Railway (Bishop Auckland West–Wolsingham–Stanhope & Eastgate extension)", "https://www.weardale-railway.org.uk/"],
+    ["Washington Metro Loop, Leamside South & Teesside Park station proposals", "https://www.northeast-ca.gov.uk/"],
     ["Design touchstone: February 2000 London Underground pocket map", "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"],
 ]
 
-# Tuple format: (display_name, hex_color, line_style)
-# line_style: "solid" (heavy rail) or "double" (Metro / DLR parallel track)
-# High-contrast Beck palette with every adjacent operator/corridor in a distinct hue family
-PALETTE = {
-    "EC": ("East Coast Main Line", "#c8102e", "solid"),
-    "TV": ("Tyne Valley", "#1d4ed8", "solid"),
-    "NL": ("Northumberland Line", "#e85d04", "solid"),
-    "SD": ("Hartlepool – Darlington (Sundays)", "#9a4b12", "solid"),
-    "DC": ("Durham Coast, Tyne Valley & Esk Valley", "#7b2cbf", "solid"),
-    "TS": ("Tees Valley & Bishop Line", "#9a4b12", "solid"),
-    "GC": ("Grand Central · Sunderland – London", "#1f2937", "solid"),
-    "NY": ("TransPennine Express · Redcar / Saltburn – York", "#0095d9", "solid"),
-    "MG": ("Metro · Green Line", "#009a44", "double"),
-    "MY": ("Metro · Yellow Line", "#e6a100", "double"),
-    "NYMR": ("North Yorkshire Moors Railway", "#4d7c0f", "solid"),
-    "WR": ("Wensleydale Railway", "#0f766e", "solid"),
-    "WM": ("Washington Metro Loop (proposed)", "#db2777", "double"),
-    "LR": ("Leamside Line (proposed)", "#64748b", "solid"),
+# Tuple format: (display_name, hex_color, line_style, optional_legend_note, optional_note_color)
+# Grouped so the 3 heritage railways sit together cleanly on one 3-column Key row with blue italic operating notes.
+PALETTE: dict[str, tuple[str, str, str, str | None, str | None]] = {
+    "EC": ("East Coast Main Line", "#c8102e", "solid", None, None),
+    "TV": ("Tyne Valley", "#1d4ed8", "solid", None, None),
+    "NL": ("Northumberland Line", "#e85d04", "solid", None, None),
+    "GC": ("Grand Central · Sunderland – London", "#1f2937", "solid", None, None),
+    "TS": ("Tees Valley & Bishop Line", "#9a4b12", "solid", None, None),
+    "DC": ("Durham Coast, Tyne Valley & Esk Valley", "#7b2cbf", "solid", None, None),
+    "NY": ("TransPennine Express · Redcar / Saltburn – York", "#0095d9", "solid", None, None),
+    "MG": ("Metro · Green Line", "#009a44", "double", None, None),
+    "MY": ("Metro · Yellow Line", "#e6a100", "double", None, None),
+    "NYMR": ("North Yorkshire Moors Railway", "#4d7c0f", "solid", "Heritage: open Mar–Nov & winter specials", "#1d4ed8"),
+    "WR": ("Wensleydale Railway", "#0f766e", "solid", "Heritage: open weekends & school holidays", "#1d4ed8"),
+    "WD": ("Weardale Railway", "#881337", "solid", "Heritage: open seasonal & weekends", "#1d4ed8"),
+    "WM": ("Washington Metro Loop (proposed)", "#db2777", "double", None, None),
+    "LR": ("Leamside Line (proposed)", "#64748b", "solid", None, None),
 }
 
 
@@ -102,48 +102,58 @@ def build_tyne_wear_tees() -> dict[str, Any]:
 
         routes.append({"line": line, "stops": stop_ids, "skip": skip_ids, "status": status})
 
-    # 1. East Coast Main Line (ECML) Spine & Northumberland Coast Local
+    # 1. East Coast Main Line (ECML) — dead-straight vertical spine at x=1005 from York to Berwick
+    #    - Chathill limited spur peels off cleanly NORTH of Alnmouth (+1005,68) with a true Beck rounded corner.
+    #    - LNER 1x/day weekday direct Middlesbrough–Thornaby–York–London piped spur branches at Northallerton,
+    #      gliding south of DC into Thornaby DC and terminating in Middlesbrough's dedicated 3rd O.
     section(
         "EC",
-        "York and London@765,1825|Northallerton@765,1700|Darlington@765,1370|"
-        "Durham@765,1030|Chester-le-Street@765,935|Newcastle@765,735|"
-        "Manors Rail@805,695|+805,605|Cramlington@805,470|Morpeth@805,270|"
-        "~Pegswood@805,225|~Widdrington@805,180|~Acklington@805,135|Alnmouth@805,90|"
-        "Berwick and Edinburgh@805,30",
+        "York and London@1005,2045|Northallerton@1005,1970|Darlington@1005,1625|"
+        "Durham@1005,1320|Chester-le-Street@1005,1140|Newcastle@1005,875|"
+        "Manors Rail@1005,829|+1005,697|Cramlington@1005,304|Morpeth@1005,252|"
+        "~Pegswood@1005,218|~Widdrington@1005,184|~Acklington@1005,150|Alnmouth@1005,114|"
+        "+1005,70|Berwick and Edinburgh@1005,20",
     )
     section(
         "EC",
-        "Morpeth|Pegswood|Widdrington|Acklington|Alnmouth|Chathill@850,45",
+        "Morpeth|Pegswood|Widdrington|Acklington|Alnmouth|+1005,70|Chathill@1055,20",
+        "limited",
+    )
+    section(
+        "EC",
+        "~York and London|~Northallerton|~Yarm@1225,1750|+1316,1659|+1466,1659|"
+        "Thornaby DC@1580,1659|+1695,1659|+1729,1693|Middlesbrough LNER@1775,1693",
         "limited",
     )
 
-    # 2. Northumberland Line (reopened corridor diverging 45° NE at Benton North Jct)
+    # 2. Northumberland Line (peels 45° NE off ECML at Benton North Jct +1005,697)
     #    plus Phase 2 proposed extension (Woodhorn & Newbiggin-by-the-Sea)
     section(
         "NL",
-        "Newcastle|Manors Rail|+805,605|Northumberland Park Rail@1005,405|"
-        "Seaton Delaval@1075,335|Newsham@1145,265|Blyth Bebside@1215,265|"
-        "Bedlington@1285,265|Ashington@1355,265",
+        "Newcastle|Manors Rail|+1005,697|Northumberland Park Rail@1207,495|"
+        "Seaton Delaval@1442,260|Newsham@1517,185|Blyth Bebside@1615,185|"
+        "Bedlington@1710,185|Ashington@1805,185",
     )
     section(
         "NL",
-        "Ashington|Woodhorn@1435,265|Newbiggin-by-the-Sea@1515,265",
+        "Ashington|Woodhorn@1905,185|Newbiggin-by-the-Sea@2005,185",
         "proposal",
     )
 
-    # 3. Tyne Valley Line (Carlisle - Hexham - Metrocentre - Newcastle)
-    #    Fast Carlisle services skip Dunston (served by hourly DC Hexham-Sunderland stopper)
+    # 3. Tyne Valley Line (Carlisle - Hexham - Metrocentre - Newcastle Tyne)
     section(
         "TV",
-        "Carlisle@10,1045|Wetheral@45,1010|Brampton@80,975|Haltwhistle@115,940|"
-        "Bardon Mill@150,905|Haydon Bridge@185,870|Hexham@220,835|Corbridge@270,835|"
-        "Riding Mill@320,835|Stocksfield@370,835|Prudhoe@420,835|Wylam@470,835|"
-        "Blaydon@520,835|Metrocentre@570,835|~Dunston@620,835|+665,835|Newcastle Tyne@730,770",
+        "Carlisle@25,1250|Wetheral@65,1210|Brampton@105,1170|Haltwhistle@145,1130|"
+        "Bardon Mill@185,1090|Haydon Bridge@225,1050|Hexham@265,1010|Corbridge@320,1010|"
+        "Riding Mill@375,1010|Stocksfield@430,1010|Prudhoe@485,1010|Wylam@540,1010|"
+        "Blaydon@595,1010|Metrocentre@650,1010|~Dunston@705,1010|+750,1010|+825,935|"
+        "Newcastle Tyne@945,935",
     )
 
     # 4. Durham Coast, Tyne Valley & Esk Valley Northern line:
-    #    Uniform Woodford-style semi-termini (solid -> O -> piped) at BOTH Hexham and Nunthorpe;
-    #    runs straight east through Thornaby and Middlesbrough O-O hubs before peeling SE at Guisborough Jct.
+    #    - Uniform Woodford semi-termini (solid -> O -> piped) at Hexham and Nunthorpe
+    #    - Symmetric 90° X-crossing between Heworth and Pelaw; dead-straight vertical pass through Sunderland 3-O
+    #    - Graceful Stockton south sweep across River Tees & TS+NY onto the south side of Thornaby & Middlesbrough
     section(
         "DC",
         "Carlisle|Wetheral|Brampton|Haltwhistle|Bardon Mill|Haydon Bridge|Hexham",
@@ -152,56 +162,63 @@ def build_tyne_wear_tees() -> dict[str, Any]:
     section(
         "DC",
         "Hexham|Corbridge|Riding Mill|Stocksfield|Prudhoe|Wylam|Blaydon|Metrocentre|Dunston|"
-        "+665,835|Newcastle Tyne|+765,770|+810,815|Heworth Rail@950,815|~Pelaw@1000,865|"
-        "~Fellgate@1050,915|~Brockley Whins@1110,915|~East Boldon@1175,915|~Seaburn@1235,915|"
-        "+1350,915|~Stadium of Light@1350,942|~St Peter's@1350,972|Sunderland@1350,1010|"
-        "+1350,1075|Seaham@1350,1110|Horden@1350,1148|Hartlepool@1350,1186|"
-        "Seaton Carew@1350,1228|+1350,1280|Billingham@1260,1280|Stockton@1185,1280|"
-        "+1275,1370|Thornaby@1318,1370|Middlesbrough@1395,1370|+1435,1370|+1475,1410|"
-        "James Cook@1475,1455|Marton@1475,1500|Gypsy Lane@1475,1545|Nunthorpe@1475,1590",
+        "+750,1010|+825,935|Newcastle Tyne|+1055,935|+1117,997|Heworth Rail@1175,997|"
+        "+1225,997|+1263,1035|Pelaw@1335,1035|~Fellgate@1485,1035|~Brockley Whins@1600,1035|"
+        "~East Boldon@1715,1035|~Seaburn@1830,1035|+1945,1035|~Stadium of Light@1945,1095|"
+        "~St Peter's@1945,1148|+1945,1198|Sunderland@1945,1258|+1945,1318|Seaham@1945,1344|"
+        "Horden@1945,1372|Hartlepool@1945,1404|+1945,1436|+1907,1474|Seaton Carew@1882,1499|"
+        "+1857,1524|Billingham@1675,1524|Stockton@1510,1524|+1466,1568|+1466,1659|"
+        "Thornaby DC|+1695,1659|Middlesbrough DC@1775,1659|+1875,1659|"
+        "James Cook@1875,1720|Marton@1875,1757|Gypsy Lane@1875,1794|Nunthorpe@1875,1831",
     )
     section(
         "DC",
-        "Nunthorpe|Great Ayton@1475,1635|Battersby@1475,1680|+1475,1730|"
-        "Kildale@1525,1730|Commondale@1575,1730|Castleton Moor@1625,1730|"
-        "Danby@1675,1730|Lealholm@1725,1730|Glaisdale@1775,1730|"
-        "Egton@1825,1730|Grosmont@1875,1730|Sleights@1938,1730|"
-        "Ruswarp@2006,1730|Whitby@2058,1730",
+        "Nunthorpe|Great Ayton@1875,1871|Battersby@1875,1911|+1875,1949|"
+        "Kildale@1930,1949|Commondale@1985,1949|Castleton Moor@2040,1949|"
+        "Danby@2095,1949|Lealholm@2150,1949|Glaisdale@2205,1949|"
+        "Egton@2260,1949|Grosmont@2315,1949|Sleights@2400,1949|"
+        "Ruswarp@2470,1949|Whitby@2535,1949",
         "limited",
     )
 
-    # 5. Bishop Line & Tees Valley Line (Darlington 2-O hub -> Teesside Airport closed -> Saltburn)
+    # 5. Bishop Line & Tees Valley Line (unified TS brown):
+    #    - Proposed Teesside Park station (hollow opening-soon tick) between Thornaby & Middlesbrough
+    #    - Piped Sunday Hartlepool service starts tangent from ~Allens West -> +1290,1625 (true Beck rounded corner!)
+    #      through Eaglescliffe North onto the north/NW lane of GC, terminating in dedicated Hartlepool TS O
+    #    - Occasional express Middlesbrough–Darlington–Durham–Newcastle piped service continues straight north from Darlington
     section(
         "TS",
-        "Bishop Auckland@515,1120|Shildon@565,1170|Newton Aycliffe@615,1220|"
-        "Heighington@665,1270|North Road@715,1320|Darlington|Darlington East@805,1370|"
-        "Dinsdale@860,1370|~Teesside Airport@920,1370|Allens West@988,1370|"
-        "Eaglescliffe@1055,1370|~Eaglescliffe South@1095,1370|+1275,1370|"
-        "Thornaby|Middlesbrough|+1435,1370|South Bank@1525,1370|"
-        "Redcar Central@1600,1370|Redcar East@1680,1370|Longbeck@1765,1370|"
-        "Marske@1850,1370|Saltburn@1920,1370",
+        "Bishop Auckland@695,1357|Shildon@745,1407|Newton Aycliffe@800,1462|"
+        "Heighington@855,1517|North Road@910,1572|+963,1625|Darlington|"
+        "Dinsdale@1085,1625|~Teesside Airport@1155,1625|Allens West@1225,1625|"
+        "+1290,1625|Eaglescliffe@1350,1625|Thornaby@1580,1625|Teesside Park@1660,1625|"
+        "Middlesbrough@1775,1625|South Bank@1875,1625|~British Steel Redcar@1965,1625|"
+        "Redcar Central@2075,1625|Redcar East@2165,1625|Longbeck@2255,1625|"
+        "Marske@2345,1625|Saltburn@2435,1625",
     )
-
-    # Rare Sunday through trains: Hartlepool - Stockton - Eaglescliffe - Darlington
     section(
-        "SD",
-        "Hartlepool|Seaton Carew|+1350,1280|Billingham|Stockton|+1145,1280|"
-        "Eaglescliffe|Allens West|~Teesside Airport|Dinsdale|Darlington East",
+        "TS",
+        "~Allens West|+1290,1625|Eaglescliffe North@1320,1595|+1391,1524|+1451,1524|Stockton|"
+        "Billingham|+1857,1524|Seaton Carew|+1907,1474|Hartlepool TS@1907,1404",
+        "limited",
+    )
+    section(
+        "TS",
+        "Darlington|Durham|Chester-le-Street|Newcastle",
         "limited",
     )
 
-    # 6. Grand Central (Sunderland GC dedicated O-O -> Seaham -> Hartlepool -> Eaglescliffe -> Northallerton -> London)
-    #    & TransPennine Express (Woodford semi-terminus: solid hourly to Redcar Central, piped limited to Saltburn)
+    # 6. Grand Central (Sunderland GC 3rd O -> perpendicular 45° SE merge) & TransPennine Express
     section(
         "GC",
-        "Sunderland GC@1395,1010|+1395,1030|+1350,1075|Seaham|~Horden|Hartlepool|"
-        "~Seaton Carew|+1350,1280|~Billingham|~Stockton|Eaglescliffe South|"
-        "~Yarm@995,1470|Northallerton|York and London",
+        "Sunderland GC@1915,1288|+1945,1318|Seaham|~Horden|Hartlepool|+1945,1436|+1907,1474|"
+        "~Seaton Carew|+1857,1524|~Billingham|~Stockton|+1451,1524|Eaglescliffe|"
+        "+1316,1659|~Yarm|Northallerton|York and London",
     )
     section(
         "NY",
-        "Redcar Central|~South Bank|+1435,1370|Middlesbrough|Thornaby|+1275,1370|"
-        "Eaglescliffe South|Yarm|Northallerton|York and London",
+        "Redcar Central|~British Steel Redcar|~South Bank|Middlesbrough|~Teesside Park|Thornaby|"
+        "Eaglescliffe|+1316,1659|Yarm|Northallerton|York and London",
     )
     section(
         "NY",
@@ -209,68 +226,91 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "limited",
     )
 
-    # 7. Heritage Railways: North Yorkshire Moors Railway (Pickering - Grosmont - Whitby)
-    #    & Wensleydale Railway (45° NE terminus at Northallerton West with perpendicular 45° SE walk link)
+    # 7. Heritage Railways (piped operational heritage + dashed proposed heritage extensions;
+    #    regular heritage stations omit †, while published request-stop halts retain †):
+    #    - North Yorkshire Moors Railway (Newtondale Halt† retains †)
+    #    - Wensleydale Railway (Finghall Lane† retains †; proposed Redmire -> Aysgarth -> Hawes -> Garsdale)
+    #    - Weardale Railway (Kingfisher Halt† retains †; Bishop Auckland <-> Bishop Auckland West footpath;
+    #      proposed Stanhope -> Eastgate)
     section(
         "NYMR",
-        "Pickering@1875,1890|Levisham@1875,1850|Newtondale Halt@1875,1810|"
-        "Goathland@1875,1770|Grosmont|~Sleights|~Ruswarp|Whitby",
+        "Pickering@2315,2089|Levisham@2315,2054|Newtondale Halt@2315,2019|"
+        "Goathland@2315,1984|Grosmont|~Sleights|~Ruswarp|Whitby",
         "limited",
     )
     section(
         "WR",
-        "Northallerton West@715,1650|+675,1690|Scruton@630,1690|Leeming Bar@565,1690|"
-        "Bedale@500,1690|Finghall Lane@435,1690|Leyburn@370,1690|Redmire@305,1690",
+        "Northallerton West@955,1920|+910,1965|Scruton@845,1965|Leeming Bar@760,1965|"
+        "Bedale@675,1965|Finghall Lane@590,1965|Leyburn@505,1965|Redmire@420,1965",
         "limited",
     )
-
-    # 8. Tyne & Wear Metro — Green Line (double-line Metro style)
     section(
-        "MG",
-        "Newcastle Airport@305,360|Callerton Parkway@360,360|Bank Foot@415,360|"
-        "Kingston Park@470,360|Fawdon@525,360|Wansbeck Road@580,360|"
-        "+635,360|Regent Centre@665,390|South Gosforth@695,420|"
-        "Ilford Road@695,460|West Jesmond@695,500|Jesmond@695,540|"
-        "Haymarket@695,578|Monument@695,615|Central Station@695,735|"
-        "Gateshead@695,865|Gateshead Stadium@840,865|Felling@895,865|"
-        "Heworth Metro@950,865|Pelaw|"
-        "Fellgate|Brockley Whins|East Boldon|Seaburn|+1350,915|"
-        "Stadium of Light|St Peter's|Sunderland|"
-        "Park Lane@1300,1060|University@1235,1060|Millfield@1170,1060|"
-        "Pallion@1105,1060|South Hylton@1040,1060",
+        "WR",
+        "Redmire|Aysgarth@320,1965|Hawes@220,1965|Garsdale@120,1965",
+        "proposal",
+    )
+    section(
+        "WD",
+        "Bishop Auckland West@650,1357|Witton-le-Wear@560,1357|Wolsingham@470,1357|"
+        "Kingfisher Halt@380,1357|Frosterley@290,1357|Stanhope@200,1357",
+        "limited",
+    )
+    section(
+        "WD",
+        "Stanhope|Eastgate@105,1357",
+        "proposal",
     )
 
-    # 9. Tyne & Wear Metro — Yellow Line (Monument offset 45° 2-O; compact equispaced coast; due-east South Shields)
+    # 8. Tyne & Wear Metro — Green Line (extended west Airport branch, spacious vertical central spine,
+    #    Gateshead Stadium west of ECML, and dedicated Sunderland Metro O catching the Green Line!)
+    section(
+        "MG",
+        "Newcastle Airport@165,445|Callerton Parkway@258,445|Bank Foot@351,445|"
+        "Kingston Park@444,445|Fawdon@537,445|Wansbeck Road@630,445|"
+        "+795,445|Regent Centre@840,490|South Gosforth@885,535|"
+        "Ilford Road@885,579|West Jesmond@885,623|Jesmond@885,667|"
+        "Haymarket@885,711|Monument@885,755|Central Station@885,875|"
+        "Gateshead@885,985|+885,1035|Gateshead Stadium@945,1035|Felling@1085,1035|"
+        "Heworth Metro@1175,1035|+1221,1035|+1263,1035|Pelaw|"
+        "Fellgate|Brockley Whins|East Boldon|Seaburn|+1945,1035|"
+        "Stadium of Light|St Peter's|+1945,1198|Sunderland Metro@1915,1228|"
+        "Park Lane@1835,1228|University@1745,1228|Millfield@1655,1228|"
+        "Pallion@1565,1228|South Hylton@1475,1228",
+    )
+
+    # 9. Tyne & Wear Metro — Yellow Line (spacious constant-radius coastal chamfers & vertical coast)
     section(
         "MY",
-        "St James@605,650|Monument EW@730,650|Manors Metro@868,650|Byker@913,650|"
-        "Chillingham Road@958,650|Walkergate@1003,650|Wallsend@1048,650|"
-        "Hadrian Road@1093,650|Howdon@1138,650|Percy Main@1184,650|"
-        "Meadow Well@1230,650|North Shields@1275,650|Tynemouth@1335,590|"
-        "Cullercoats@1335,512|Whitley Bay@1335,435|Monkseaton@1275,375|"
-        "West Monkseaton@1190,375|Shiremoor@1105,375|Northumberland Park Metro@1005,375|"
-        "Palmersville@958,375|Benton@910,375|Four Lane Ends@858,375|"
-        "Longbenton@760,375|+740,375|South Gosforth",
+        "St James@790,791|Monument EW@921,791|Manors Metro@1048,791|Byker@1140,791|"
+        "Chillingham Road@1220,791|Walkergate@1300,791|Wallsend@1380,791|"
+        "Hadrian Road@1460,791|Howdon@1540,791|Percy Main@1620,791|"
+        "Meadow Well@1700,791|North Shields@1785,791|+1865,791|+1915,741|"
+        "Tynemouth@1915,660|Cullercoats@1915,600|Whitley Bay@1915,540|"
+        "+1915,495|+1865,445|Monkseaton@1655,445|West Monkseaton@1505,445|"
+        "Shiremoor@1355,445|Northumberland Park Metro@1207,445|"
+        "Palmersville@1162,445|Benton@1115,445|Four Lane Ends@1065,445|"
+        "+975,445|Longbenton@945,475|South Gosforth",
     )
     section(
         "MY",
         "South Gosforth|Ilford Road|West Jesmond|Jesmond|Haymarket|Monument|Central Station|"
-        "Gateshead|Gateshead Stadium|Felling|Heworth Metro|Pelaw|"
-        "Hebburn@1050,815|Jarrow@1105,815|Bede@1160,815|Simonside@1215,815|"
-        "Tyne Dock@1270,815|Chichester@1325,815|South Shields@1380,815",
+        "Gateshead|+885,1035|Gateshead Stadium|Felling|Heworth Metro|+1221,1035|+1267,989|"
+        "Pelaw Yellow@1335,989|Hebburn@1435,989|Jarrow@1525,989|Bede@1615,989|"
+        "Simonside@1705,989|Tyne Dock@1795,989|Chichester@1885,989|South Shields@1975,989",
     )
 
-    # 10. Proposed Corridors (Washington Metro Loop dashed double-line; Leamside 45° SW into Darlington East O)
+    # 10. Proposed Corridors (Nexus 2026 Metro-to-Washington & NECA Leamside South)
     section(
         "WM",
-        "Pelaw|Follingsby@915,950|Washington North@915,990|Washington South@915,1030|"
-        "+945,1060|South Hylton",
+        "Pelaw Proposed@1298,1072|+1345,1072|Follingsby@1345,1106|Washington North@1345,1144|"
+        "Washington South@1345,1182|+1345,1228|South Hylton",
         "proposal",
     )
     section(
         "LR",
-        "Pelaw|Follingsby|Washington North|Washington South|Fencehouses@915,1125|"
-        "Durham Leamside@915,1215|+915,1260|Darlington East",
+        "Pelaw Proposed|+1345,1072|Follingsby|Washington North|Washington South|"
+        "+1345,1228|Fencehouses@1278,1295|Durham Belmont@1198,1375|Ferryhill@1118,1455|"
+        "+1048,1525|Darlington East@1048,1582",
         "proposal",
     )
 
@@ -298,32 +338,45 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Heworth Rail",
         "Heworth Metro",
         "Pelaw",
+        "Pelaw Yellow",
+        "Pelaw Proposed",
         "Sunderland",
+        "Sunderland Metro",
         "Sunderland GC",
         "South Hylton",
         "Hartlepool",
+        "Hartlepool TS",
         "Stockton",
         "Eaglescliffe",
-        "Eaglescliffe South",
+        "Eaglescliffe North",
         "Thornaby",
+        "Thornaby DC",
         "Middlesbrough",
+        "Middlesbrough DC",
+        "Middlesbrough LNER",
         "Redcar Central",
         "Saltburn",
         "Darlington",
         "Darlington East",
+        "Bishop Auckland",
+        "Bishop Auckland West",
+        "Stanhope",
         "Northallerton",
         "Northallerton West",
+        "Redmire",
         "Nunthorpe",
         "Grosmont",
         "Whitby",
-        "Washington South",
     ):
         update(name, kind="ring")
 
-    # Temporarily closed station (classic Tube red X + strikethrough)
+    # Temporarily closed / disused stations (red X + strikethrough) & Proposed opening-soon station (hollow tick)
     update("Teesside Airport", closed=True)
+    update("British Steel Redcar", closed=True)
+    update("Teesside Park", proposed=True)
 
-    # Restricted / infrequent / seasonal heritage service calls (†)
+    # Restricted / infrequent National Rail calls & published heritage request-stop halts (†)
+    # Regular heritage stops omit †; request halts (Finghall Lane†, Kingfisher Halt†, Newtondale Halt†) retain †.
     for name in (
         "Pegswood",
         "Widdrington",
@@ -346,55 +399,58 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Sleights",
         "Ruswarp",
         "Whitby",
-        "Goathland",
         "Newtondale Halt",
-        "Levisham",
-        "Pickering",
-        "Northallerton West",
-        "Scruton",
-        "Leeming Bar",
-        "Bedale",
         "Finghall Lane",
-        "Leyburn",
-        "Redmire",
+        "Kingfisher Halt",
     ):
         update(name, limited=True)
 
-    # External off-map transport mode badges only (rail & Metro are drawn explicitly on the map)
+    # External off-map transport mode badges only
     update("Newcastle Airport", badges=["airport"])
     update("North Shields", badges=["ferry"])
     update("South Shields", badges=["ferry"])
 
-    # Clean complex port names for fused white O-O stadiums & walk complexes
+    # Clean complex port names for fused white O-O / 3-O stadiums & walk complexes
     update("Newcastle Tyne", name="")
     update("Monument EW", name="")
     update("Manors Rail", name="Manors")
     update("Manors Metro", name="Manors (Metro)")
-    update("Heworth Rail", name="Heworth")
-    update("Heworth Metro", name="")
+    update("Heworth Rail", name="")
+    update("Heworth Metro", name="Heworth")
+    update("Pelaw", name="")
+    update("Pelaw Yellow", name="Pelaw")
+    update("Pelaw Proposed", name="")
     update("Northumberland Park Rail", name="Northumberland Park")
     update("Northumberland Park Metro", name="")
-    update("Sunderland", name="")
-    update("Sunderland GC", name="Sunderland")
+    update("Sunderland", name="Sunderland")
+    update("Sunderland Metro", name="")
+    update("Sunderland GC", name="")
+    update("Hartlepool", name="Hartlepool")
+    update("Hartlepool TS", name="")
+    update("Eaglescliffe", name="")
+    update("Eaglescliffe North", name="Eaglescliffe")
+    update("Thornaby", name="")
+    update("Thornaby DC", name="Thornaby")
+    update("Middlesbrough", name="Middlesbrough")
+    update("Middlesbrough DC", name="")
+    update("Middlesbrough LNER", name="")
     update("Darlington East", name="")
-    update("Eaglescliffe", name="Eaglescliffe")
-    update("Eaglescliffe South", name="")
-    update("Durham Leamside", name="Durham (Leamside)")
+    update("Durham Belmont", name="Durham (Belmont)")
 
-    # Curated label placements (strictly honoring calling-side parity on all partial-stop bundles)
+    # Curated label placements
     label_sides = {
         "York and London": "S",
         "Northallerton": "E",
         "Northallerton West": "NW",
-        "Darlington": "W",
+        "Darlington": "SW",
         "Durham": "W",
         "Chester-le-Street": "W",
         "Newcastle": "E",
         "Central Station": "W",
         "Monument": "W",
         "St James": "W",
-        "Manors Rail": "E",
-        "Manors Metro": "N",
+        "Manors Rail": "W",
+        "Manors Metro": "NE",
         "Cramlington": "W",
         "Morpeth": "W",
         "Pegswood": "W",
@@ -410,7 +466,7 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Bedlington": "S",
         "Ashington": "N",
         "Woodhorn": "S",
-        "Newbiggin-by-the-Sea": "E",
+        "Newbiggin-by-the-Sea": "N",
         "Carlisle": "SW",
         "Wetheral": "NW",
         "Brampton": "SE",
@@ -425,24 +481,24 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Wylam": "S",
         "Blaydon": "N",
         "Metrocentre": "S",
-        "Dunston": "S",
+        "Dunston": "N",
         "Newcastle Airport": "W",
-        "Callerton Parkway": "N",
+        "Callerton Parkway": "S",
         "Bank Foot": "S",
-        "Kingston Park": "N",
+        "Kingston Park": "S",
         "Fawdon": "S",
-        "Wansbeck Road": "N",
-        "Regent Centre": "SW",
+        "Wansbeck Road": "S",
+        "Regent Centre": "W",
         "South Gosforth": "W",
         "Ilford Road": "W",
         "West Jesmond": "W",
         "Jesmond": "W",
         "Haymarket": "W",
-        "Gateshead": "SW",
+        "Gateshead": "W",
         "Gateshead Stadium": "S",
         "Felling": "S",
-        "Heworth Rail": "NW",
-        "Pelaw": "S",
+        "Heworth Metro": "S",
+        "Pelaw Yellow": "N",
         "Byker": "S",
         "Chillingham Road": "N",
         "Walkergate": "S",
@@ -460,42 +516,51 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Shiremoor": "N",
         "Palmersville": "N",
         "Benton": "S",
-        "Four Lane Ends": "N",
+        "Four Lane Ends": "S",
         "Longbenton": "NW",
         "Hebburn": "N",
-        "Jarrow": "S",
+        "Jarrow": "N",
         "Bede": "N",
-        "Simonside": "S",
+        "Simonside": "N",
         "Tyne Dock": "N",
-        "Chichester": "S",
+        "Chichester": "N",
         "South Shields": "E",
-        "Fellgate": "SW",
+        "Fellgate": "S",
         "Brockley Whins": "S",
         "East Boldon": "S",
         "Seaburn": "S",
         "Stadium of Light": "W",
         "St Peter's": "W",
-        "Sunderland GC": "E",
+        "Sunderland": "E",
         "Park Lane": "S",
-        "University": "N",
+        "University": "S",
         "Millfield": "S",
-        "Pallion": "N",
+        "Pallion": "S",
         "South Hylton": "N",
         "Seaham": "E",
         "Horden": "E",
         "Hartlepool": "E",
-        "Seaton Carew": "W",
+        "Seaton Carew": "SE",
         "Billingham": "N",
         "Stockton": "N",
-        "Thornaby": "S",
+        "Thornaby DC": "S",
+        "Teesside Park": "N",
         "Middlesbrough": "N",
         "South Bank": "N",
+        "British Steel Redcar": "S",
         "Redcar Central": "S",
         "Redcar East": "N",
         "Longbeck": "N",
         "Marske": "N",
         "Saltburn": "E",
-        "Bishop Auckland": "W",
+        "Bishop Auckland": "NE",
+        "Bishop Auckland West": "SW",
+        "Witton-le-Wear": "N",
+        "Wolsingham": "S",
+        "Kingfisher Halt": "N",
+        "Frosterley": "S",
+        "Stanhope": "N",
+        "Eastgate": "W",
         "Shildon": "SW",
         "Newton Aycliffe": "SW",
         "Heighington": "SW",
@@ -503,7 +568,7 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Dinsdale": "S",
         "Teesside Airport": "N",
         "Allens West": "S",
-        "Eaglescliffe": "NW",
+        "Eaglescliffe North": "NW",
         "Yarm": "SE",
         "James Cook": "W",
         "Marton": "W",
@@ -531,12 +596,16 @@ def build_tyne_wear_tees() -> dict[str, Any]:
         "Bedale": "S",
         "Finghall Lane": "N",
         "Leyburn": "S",
-        "Redmire": "W",
+        "Redmire": "N",
+        "Aysgarth": "S",
+        "Hawes": "N",
+        "Garsdale": "W",
         "Follingsby": "W",
         "Washington North": "W",
         "Washington South": "W",
-        "Fencehouses": "W",
-        "Durham Leamside": "E",
+        "Fencehouses": "NW",
+        "Durham Belmont": "NW",
+        "Ferryhill": "NW",
     }
     for name, side in label_sides.items():
         update(name, label=side)
@@ -548,17 +617,52 @@ def build_tyne_wear_tees() -> dict[str, Any]:
             ("Newcastle Tyne", "Newcastle", "internal"),
             ("Monument", "Monument EW", "internal"),
             ("Heworth Rail", "Heworth Metro", "internal"),
+            ("Pelaw Yellow", "Pelaw", "internal"),
+            ("Pelaw", "Pelaw Proposed", "internal"),
             ("Northumberland Park Rail", "Northumberland Park Metro", "internal"),
+            ("Sunderland Metro", "Sunderland", "internal"),
             ("Sunderland", "Sunderland GC", "internal"),
+            ("Hartlepool", "Hartlepool TS", "internal"),
+            ("Eaglescliffe", "Eaglescliffe North", "internal"),
+            ("Thornaby", "Thornaby DC", "internal"),
+            ("Middlesbrough", "Middlesbrough DC", "internal"),
+            ("Middlesbrough DC", "Middlesbrough LNER", "internal"),
             ("Darlington", "Darlington East", "internal"),
-            ("Eaglescliffe", "Eaglescliffe South", "internal"),
             ("Manors Rail", "Manors Metro", "walk"),
+            ("Bishop Auckland", "Bishop Auckland West", "walk"),
             ("Northallerton", "Northallerton West", "walk"),
         ]
     ]
 
-    # Schematic River Tyne, River Wear & River Tees ribbons
+    # Schematic North Sea / Durham Coast motif seamlessly fused with River Tyne, River Wear & River Tees
     water = [
+        {
+            "id": "north-sea-durham-coast",
+            "name": "North Sea & Durham Coast",
+            "kind": "river",
+            "width": 32,
+            "radius": 44,
+            "points": [
+                [2120, 45],
+                [2120, 325],
+                [2080, 365],
+                [2080, 790],
+                [2155, 865],
+                [2155, 1025],
+                [2085, 1095],
+                [2085, 1470],
+                [2145, 1530],
+                [2515, 1530],
+                [2645, 1660],
+                [2645, 2055],
+            ],
+            "labels": [
+                {"text": "North Sea", "x": 2120, "y": 175, "angle": 90, "size": 13.0},
+                {"text": "Durham Coast", "x": 2085, "y": 1300, "angle": 90, "size": 12.5},
+                {"text": "Tees Bay", "x": 2305, "y": 1530, "angle": 0, "size": 12.0},
+                {"text": "North Sea", "x": 2645, "y": 1820, "angle": 90, "size": 13.0},
+            ],
+        },
         {
             "id": "river-tyne",
             "name": "River Tyne",
@@ -566,13 +670,14 @@ def build_tyne_wear_tees() -> dict[str, Any]:
             "width": 16,
             "radius": 38,
             "points": [
-                [130, 792],
-                [775, 792],
-                [832, 735],
-                [1365, 735],
-                [1425, 675],
+                [150, 940],
+                [740, 940],
+                [765, 965],
+                [1145, 965],
+                [1220, 890],
+                [2155, 890],
             ],
-            "label": {"text": "River Tyne", "x": 420, "y": 792, "angle": 0, "size": 12.5},
+            "label": {"text": "River Tyne", "x": 450, "y": 940, "angle": 0, "size": 12.0},
         },
         {
             "id": "river-wear",
@@ -581,13 +686,13 @@ def build_tyne_wear_tees() -> dict[str, Any]:
             "width": 13,
             "radius": 35,
             "points": [
-                [650, 995],
-                [700, 1045],
-                [840, 1045],
-                [900, 985],
-                [1450, 985],
+                [835, 1280],
+                [895, 1340],
+                [1080, 1340],
+                [1225, 1195],
+                [2085, 1195],
             ],
-            "label": {"text": "River Wear", "x": 1150, "y": 985, "angle": 0, "size": 11.5},
+            "label": {"text": "River Wear", "x": 1645, "y": 1195, "angle": 0, "size": 11.2},
         },
         {
             "id": "river-tees",
@@ -596,40 +701,125 @@ def build_tyne_wear_tees() -> dict[str, Any]:
             "width": 14,
             "radius": 38,
             "points": [
-                [650, 1445],
-                [1120, 1445],
-                [1240, 1325],
-                [1485, 1325],
-                [1535, 1275],
+                [835, 1695],
+                [1285, 1695],
+                [1416, 1564],
+                [2051, 1564],
+                [2085, 1530],
+                [2145, 1530],
             ],
-            "label": {"text": "River Tees", "x": 850, "y": 1445, "angle": 0, "size": 12},
+            "label": {"text": "River Tees", "x": 1075, "y": 1695, "angle": 0, "size": 11.8},
+        },
+    ]
+
+    # Simplified schematic county / combined-authority boundaries
+    boundaries = [
+        {
+            "id": "cumbria-northumberland",
+            "points": [
+                [115, 910],
+                [115, 1100],
+                [168, 1153],
+                [168, 1275],
+            ],
+            "radius": 36,
+            "labels": [
+                {"text": "CUMBRIA", "x": 58, "y": 1055, "angle": 0, "size": 11.0},
+            ],
+        },
+        {
+            "id": "northumberland-tyne-wear",
+            "points": [
+                [565, 1105],
+                [565, 910],
+                [115, 460],
+                [115, 415],
+                [145, 385],
+                [960, 385],
+                [980, 365],
+                [2080, 365],
+            ],
+            "radius": 38,
+            "labels": [
+                {"text": "NORTHUMBERLAND", "x": 1245, "y": 120, "angle": 0, "size": 12.4},
+                {"text": "TYNE AND WEAR", "x": 1575, "y": 595, "angle": 0, "size": 12.4},
+            ],
+        },
+        {
+            "id": "tyne-wear-county-durham",
+            "points": [
+                [565, 1105],
+                [1135, 1105],
+                [1280, 1250],
+                [1280, 1280],
+                [1315, 1315],
+                [2085, 1315],
+            ],
+            "radius": 36,
+            "labels": [
+                {"text": "COUNTY DURHAM", "x": 460, "y": 1205, "angle": 0, "size": 12.2},
+            ],
+        },
+        {
+            "id": "county-durham-tees-valley",
+            "points": [
+                [565, 1495],
+                [1055, 1495],
+                [1080, 1520],
+                [1182, 1520],
+                [1314, 1388],
+                [2085, 1388],
+            ],
+            "radius": 36,
+            "labels": [
+                {"text": "TEES VALLEY", "x": 2155, "y": 1745, "angle": 0, "size": 12.2},
+            ],
+        },
+        {
+            "id": "tees-valley-north-yorkshire",
+            "points": [
+                [120, 1810],
+                [1185, 1810],
+                [1225, 1850],
+                [2645, 1850],
+            ],
+            "radius": 38,
+            "labels": [
+                {"text": "NORTH YORKSHIRE", "x": 1495, "y": 1925, "angle": 0, "size": 12.4},
+            ],
         },
     ]
 
     notes = [
-        "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central (incl. Seaham calls), TransPennine Express, Tees/Esk Valley corridors, and connecting heritage lines (North Yorkshire Moors Railway; Wensleydale Railway), composed on a balanced square sheet.",
-        "Line styles: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro (hollow white cores preserved through stations); piped chequered strokes mark limited/heritage schedules; dashed strokes show proposed corridors.",
-        "Interchanges & semi-termini: uniform Beck O-rings (~3x track width), explicit linked complexes at Newcastle/Central Station (3-O), Monument (offset 45° 2-O showing separate N–S and E–W Yellow platforms), Darlington (2-O with 45° Leamside arrival), Sunderland (2-O), and Eaglescliffe (2-O); consistent Woodford-style solid→O→piped semi-termini at Hexham, Nunthorpe, and Redcar Central.",
-        "Closed & restricted stations: Teesside Airport carries the classic Tube red × and struck-through label (temporarily closed since May 2022); South Bank† marks restricted calls (eastbound Platform 2 closure); Wensleydale Railway terminates at 45° NE into Northallerton West† with a perpendicular 45° SE walking interchange to Northallerton.",
+        "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, LNER (incl. weekday Middlesbrough–London direct), Grand Central (incl. Seaham), TransPennine Express, Northern (incl. express Middlesbrough–Darlington–Durham–Newcastle & Sunday Tees Valley Hartlepool), and connecting heritage railways (NYMR, Wensleydale, and Weardale + proposed extensions).",
+        "Line styles, ticks & junctions: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro; piped strokes show limited/heritage services; dashed strokes show proposed corridors. Rounded tangent junctions branch cleanly at Alnmouth (+1005,70) and west of Eaglescliffe (+1290,1625); Teesside Park uses the classic Tube hollow proposed-station tick; Teesside Airport and British Steel Redcar carry the closed red ×.",
+        "Interchanges: centered O-rings ensure terminating lines (Tyne Valley, Northumberland Line, Middlesbrough LNER, Hartlepool Sunday TS) end strictly inside their O symbols. 3-O complexes at Newcastle/Central Station, Pelaw, Sunderland (catching Green, DC & GC), and Middlesbrough (TS+NY, DC, and LNER London terminus); 2-O complexes at Monument, Heworth, Hartlepool, Eaglescliffe, Thornaby, and Darlington.",
+        "Heritage railways & daggers: NYMR, Wensleydale Railway, and Weardale Railway carry blue italic seasonal operating notes in the Key; regular heritage stations omit † while published request-stop halts (Newtondale Halt†, Finghall Lane†, Kingfisher Halt†) retain †.",
     ]
 
-    lines_dict = {}
-    for k, (name, color, style) in PALETTE.items():
+    lines_dict: dict[str, dict[str, str]] = {}
+    for k, (name, color, style, note, note_color) in PALETTE.items():
         entry: dict[str, str] = {"name": name, "color": color}
         if style == "double":
             entry["style"] = "double"
+        if note:
+            entry["note"] = note
+        if note_color:
+            entry["noteColor"] = note_color
         lines_dict[k] = entry
 
     project = {
         "version": 1,
         "title": "Tyne-Wear-Tees Rail",
         "subtitle": "Regional rail, Tyne & Wear Metro & heritage connections  ·  Beck schematic edition",
-        "orientation": "square",
+        "limitedNote": "e.g. Sunday only, weekday direct or seasonal",
+        "orientation": "landscape",
         "stations": nodes,
         "lines": lines_dict,
         "routes": routes,
         "links": links,
         "water": water,
+        "boundaries": boundaries,
         "sources": SOURCES,
         "notes": notes,
     }

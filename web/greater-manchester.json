@@ -782,37 +782,37 @@
       "x": 220,
       "y": 1170
     },
-    "bend-1650-1215": {
-      "id": "bend-1650-1215",
+    "bend-1650-1235": {
+      "id": "bend-1650-1235",
       "name": "",
       "kind": "via",
       "label": "auto",
       "x": 1650,
-      "y": 1215
+      "y": 1235
     },
     "mauldeth-road": {
       "id": "mauldeth-road",
       "name": "Mauldeth Road",
       "kind": "auto",
       "label": "NW",
-      "x": 1545,
-      "y": 1320
+      "x": 1555,
+      "y": 1330
     },
     "burnage": {
       "id": "burnage",
       "name": "Burnage",
       "kind": "auto",
       "label": "NW",
-      "x": 1475,
-      "y": 1390
+      "x": 1485,
+      "y": 1400
     },
-    "bend-1410-1455": {
-      "id": "bend-1410-1455",
+    "bend-1410-1475": {
+      "id": "bend-1410-1475",
       "name": "",
       "kind": "via",
       "label": "auto",
       "x": 1410,
-      "y": 1455
+      "y": 1475
     },
     "east-didsbury": {
       "id": "east-didsbury",
@@ -820,7 +820,7 @@
       "kind": "ring",
       "label": "E",
       "x": 1410,
-      "y": 1495
+      "y": 1510
     },
     "gatley": {
       "id": "gatley",
@@ -2591,10 +2591,10 @@
       "stops": [
         "manchester-piccadilly",
         "bend-1650-1170",
-        "bend-1650-1215",
+        "bend-1650-1235",
         "mauldeth-road",
         "burnage",
-        "bend-1410-1455",
+        "bend-1410-1475",
         "east-didsbury",
         "gatley",
         "heald-green",

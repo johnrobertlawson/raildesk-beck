@@ -2,8 +2,94 @@
   "version": 1,
   "title": "Tyne-Wear-Tees Rail",
   "subtitle": "Regional rail, Tyne & Wear Metro & heritage connections  ·  Beck schematic edition",
-  "orientation": "square",
   "water": [
+    {
+      "id": "north-sea-durham-coast",
+      "name": "North Sea & Durham Coast",
+      "kind": "river",
+      "width": 32,
+      "radius": 44,
+      "points": [
+        [
+          2120,
+          45
+        ],
+        [
+          2120,
+          325
+        ],
+        [
+          2080,
+          365
+        ],
+        [
+          2080,
+          790
+        ],
+        [
+          2155,
+          865
+        ],
+        [
+          2155,
+          1025
+        ],
+        [
+          2085,
+          1095
+        ],
+        [
+          2085,
+          1470
+        ],
+        [
+          2145,
+          1530
+        ],
+        [
+          2515,
+          1530
+        ],
+        [
+          2645,
+          1660
+        ],
+        [
+          2645,
+          2055
+        ]
+      ],
+      "labels": [
+        {
+          "text": "North Sea",
+          "x": 2120,
+          "y": 175,
+          "angle": 90,
+          "size": 13.0
+        },
+        {
+          "text": "Durham Coast",
+          "x": 2085,
+          "y": 1300,
+          "angle": 90,
+          "size": 12.5
+        },
+        {
+          "text": "Tees Bay",
+          "x": 2305,
+          "y": 1530,
+          "angle": 0,
+          "size": 12.0
+        },
+        {
+          "text": "North Sea",
+          "x": 2645,
+          "y": 1820,
+          "angle": 90,
+          "size": 13.0
+        }
+      ]
+    },
     {
       "id": "river-tyne",
       "name": "River Tyne",
@@ -12,32 +98,36 @@
       "radius": 38,
       "points": [
         [
-          130,
-          792
+          150,
+          940
         ],
         [
-          775,
-          792
+          740,
+          940
         ],
         [
-          832,
-          735
+          765,
+          965
         ],
         [
-          1365,
-          735
+          1145,
+          965
         ],
         [
-          1425,
-          675
+          1220,
+          890
+        ],
+        [
+          2155,
+          890
         ]
       ],
       "label": {
         "text": "River Tyne",
-        "x": 420,
-        "y": 792,
+        "x": 450,
+        "y": 940,
         "angle": 0,
-        "size": 12.5
+        "size": 12.0
       }
     },
     {
@@ -48,32 +138,32 @@
       "radius": 35,
       "points": [
         [
-          650,
-          995
+          835,
+          1280
         ],
         [
-          700,
-          1045
+          895,
+          1340
         ],
         [
-          840,
-          1045
+          1080,
+          1340
         ],
         [
-          900,
-          985
+          1225,
+          1195
         ],
         [
-          1450,
-          985
+          2085,
+          1195
         ]
       ],
       "label": {
         "text": "River Wear",
-        "x": 1150,
-        "y": 985,
+        "x": 1645,
+        "y": 1195,
         "angle": 0,
-        "size": 11.5
+        "size": 11.2
       }
     },
     {
@@ -84,33 +174,233 @@
       "radius": 38,
       "points": [
         [
-          650,
-          1445
+          835,
+          1695
         ],
         [
-          1120,
-          1445
+          1285,
+          1695
         ],
         [
-          1240,
-          1325
+          1416,
+          1564
         ],
         [
-          1485,
-          1325
+          2051,
+          1564
         ],
         [
-          1535,
-          1275
+          2085,
+          1530
+        ],
+        [
+          2145,
+          1530
         ]
       ],
       "label": {
         "text": "River Tees",
-        "x": 850,
-        "y": 1445,
+        "x": 1075,
+        "y": 1695,
         "angle": 0,
-        "size": 12
+        "size": 11.8
       }
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "cumbria-northumberland",
+      "points": [
+        [
+          115,
+          910
+        ],
+        [
+          115,
+          1100
+        ],
+        [
+          168,
+          1153
+        ],
+        [
+          168,
+          1275
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "CUMBRIA",
+          "x": 58,
+          "y": 1055,
+          "angle": 0,
+          "size": 11.0
+        }
+      ]
+    },
+    {
+      "id": "northumberland-tyne-wear",
+      "points": [
+        [
+          565,
+          1105
+        ],
+        [
+          565,
+          910
+        ],
+        [
+          115,
+          460
+        ],
+        [
+          115,
+          415
+        ],
+        [
+          145,
+          385
+        ],
+        [
+          960,
+          385
+        ],
+        [
+          980,
+          365
+        ],
+        [
+          2080,
+          365
+        ]
+      ],
+      "radius": 38,
+      "labels": [
+        {
+          "text": "NORTHUMBERLAND",
+          "x": 1245,
+          "y": 120,
+          "angle": 0,
+          "size": 12.4
+        },
+        {
+          "text": "TYNE AND WEAR",
+          "x": 1575,
+          "y": 595,
+          "angle": 0,
+          "size": 12.4
+        }
+      ]
+    },
+    {
+      "id": "tyne-wear-county-durham",
+      "points": [
+        [
+          565,
+          1105
+        ],
+        [
+          1135,
+          1105
+        ],
+        [
+          1280,
+          1250
+        ],
+        [
+          1280,
+          1280
+        ],
+        [
+          1315,
+          1315
+        ],
+        [
+          2085,
+          1315
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "COUNTY DURHAM",
+          "x": 460,
+          "y": 1205,
+          "angle": 0,
+          "size": 12.2
+        }
+      ]
+    },
+    {
+      "id": "county-durham-tees-valley",
+      "points": [
+        [
+          565,
+          1495
+        ],
+        [
+          1055,
+          1495
+        ],
+        [
+          1080,
+          1520
+        ],
+        [
+          1182,
+          1520
+        ],
+        [
+          1314,
+          1388
+        ],
+        [
+          2085,
+          1388
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "TEES VALLEY",
+          "x": 2155,
+          "y": 1745,
+          "angle": 0,
+          "size": 12.2
+        }
+      ]
+    },
+    {
+      "id": "tees-valley-north-yorkshire",
+      "points": [
+        [
+          120,
+          1810
+        ],
+        [
+          1185,
+          1810
+        ],
+        [
+          1225,
+          1850
+        ],
+        [
+          2645,
+          1850
+        ]
+      ],
+      "radius": 38,
+      "labels": [
+        {
+          "text": "NORTH YORKSHIRE",
+          "x": 1495,
+          "y": 1925,
+          "angle": 0,
+          "size": 12.4
+        }
+      ]
     }
   ],
   "sources": [
@@ -127,7 +417,7 @@
       "https://www.northernrailway.co.uk/travel/timetables"
     ],
     [
-      "East Coast Main Line regional stations",
+      "LNER East Coast Main Line & direct Middlesbrough–London service",
       "https://www.lner.co.uk/the-east-coast-experience/our-route/"
     ],
     [
@@ -147,11 +437,15 @@
       "https://www.nymr.co.uk/"
     ],
     [
-      "Wensleydale Railway (Northallerton–Leeming Bar–Leyburn–Redmire)",
+      "Wensleydale Railway (Northallerton–Leeming Bar–Leyburn–Redmire & Upper Wensleydale proposal)",
       "https://wensleydale-railway.co.uk/"
     ],
     [
-      "Washington Metro Loop & Leamside Line proposals",
+      "Weardale Railway (Bishop Auckland West–Wolsingham–Stanhope & Eastgate extension)",
+      "https://www.weardale-railway.org.uk/"
+    ],
+    [
+      "Washington Metro Loop, Leamside South & Teesside Park station proposals",
       "https://www.northeast-ca.gov.uk/"
     ],
     [
@@ -160,9 +454,24 @@
     ]
   ],
   "notes": [
-    "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, Grand Central (incl. Seaham calls), TransPennine Express, Tees/Esk Valley corridors, and connecting heritage lines (North Yorkshire Moors Railway; Wensleydale Railway), composed on a balanced square sheet.",
-    "Line styles: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro (hollow white cores preserved through stations); piped chequered strokes mark limited/heritage schedules; dashed strokes show proposed corridors.",
-    "Interchanges & semi-termini: uniform Beck O-rings (~3x track width), explicit linked complexes at Newcastle/Central Station (3-O), Monument (offset 45° 2-O showing separate N–S and E–W Yellow platforms), Darlington (2-O with 45° Leamside arrival), Sunderland (2-O), and Eaglescliffe (2-O); consistent Woodford-style solid→O→piped semi-termini at Hexham, Nunthorpe, and Redcar Central.",
-    "Closed & restricted stations: Teesside Airport carries the classic Tube red × and struck-through label (temporarily closed since May 2022); South Bank† marks restricted calls (eastbound Platform 2 closure); Wensleydale Railway terminates at 45° NE into Northallerton West† with a perpendicular 45° SE walking interchange to Northallerton."
-  ]
+    "Scope: Tyne-Wear-Tees regional rail, Tyne & Wear Metro, LNER (incl. weekday Middlesbrough–London direct), Grand Central (incl. Seaham), TransPennine Express, Northern (incl. express Middlesbrough–Darlington–Durham–Newcastle & Sunday Tees Valley Hartlepool), and connecting heritage railways (NYMR, Wensleydale, and Weardale + proposed extensions).",
+    "Line styles, ticks & junctions: solid strokes show heavy rail; double parallel lines show Tyne & Wear Metro; piped strokes show limited/heritage services; dashed strokes show proposed corridors. Rounded tangent junctions branch cleanly at Alnmouth (+1005,70) and west of Eaglescliffe (+1290,1625); Teesside Park uses the classic Tube hollow proposed-station tick; Teesside Airport and British Steel Redcar carry the closed red ×.",
+    "Interchanges: centered O-rings ensure terminating lines (Tyne Valley, Northumberland Line, Middlesbrough LNER, Hartlepool Sunday TS) end strictly inside their O symbols. 3-O complexes at Newcastle/Central Station, Pelaw, Sunderland (catching Green, DC & GC), and Middlesbrough (TS+NY, DC, and LNER London terminus); 2-O complexes at Monument, Heworth, Hartlepool, Eaglescliffe, Thornaby, and Darlington.",
+    "Heritage railways & daggers: NYMR, Wensleydale Railway, and Weardale Railway carry blue italic seasonal operating notes in the Key; regular heritage stations omit † while published request-stop halts (Newtondale Halt†, Finghall Lane†, Kingfisher Halt†) retain †."
+  ],
+  "limitedNote": "e.g. Sunday only, weekday direct or seasonal",
+  "lineNotes": {
+    "NYMR": {
+      "note": "Heritage: open Mar–Nov & winter specials",
+      "noteColor": "#1d4ed8"
+    },
+    "WR": {
+      "note": "Heritage: open weekends & school holidays",
+      "noteColor": "#1d4ed8"
+    },
+    "WD": {
+      "note": "Heritage: open seasonal & weekends",
+      "noteColor": "#1d4ed8"
+    }
+  }
 }

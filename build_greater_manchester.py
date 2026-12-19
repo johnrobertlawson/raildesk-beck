@@ -242,8 +242,8 @@ def build_greater_manchester() -> dict[str, Any]:
     # Styal & Manchester Airport Line (peels off at +1650,1170 well east of Piccadilly label)
     section(
         "AP",
-        "Manchester Piccadilly|+1650,1170|+1650,1215|Mauldeth Road@1545,1320|"
-        "Burnage@1475,1390|+1410,1455|East Didsbury@1410,1495|Gatley@1410,1570|"
+        "Manchester Piccadilly|+1650,1170|+1650,1235|Mauldeth Road@1555,1330|"
+        "Burnage@1485,1400|+1410,1475|East Didsbury@1410,1510|Gatley@1410,1570|"
         "Heald Green@1410,1650|Manchester Airport@1410,1740|"
         "Styal@1470,1800|Wilmslow@1555,1800|Alderley Edge@1495,1860|"
         "Holmes Chapel, Crewe & London@1395,1860",

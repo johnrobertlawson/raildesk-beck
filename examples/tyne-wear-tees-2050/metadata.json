@@ -1,0 +1,464 @@
+{
+  "version": 1,
+  "title": "Tyne-Wear-Tees 2050 Vision",
+  "subtitle": "Full 2050 regional rail, Metro, Tram-Train & heritage network  ·  2000s Beck schematic edition",
+  "water": [
+    {
+      "id": "north-sea-durham-coast",
+      "name": "North Sea & Durham Coast",
+      "kind": "river",
+      "width": 32,
+      "radius": 44,
+      "points": [
+        [
+          2120,
+          45
+        ],
+        [
+          2120,
+          325
+        ],
+        [
+          2080,
+          365
+        ],
+        [
+          2080,
+          790
+        ],
+        [
+          2155,
+          865
+        ],
+        [
+          2155,
+          1025
+        ],
+        [
+          2085,
+          1095
+        ],
+        [
+          2085,
+          1508
+        ],
+        [
+          2145,
+          1568
+        ],
+        [
+          2545,
+          1568
+        ],
+        [
+          2675,
+          1698
+        ],
+        [
+          2675,
+          2170
+        ]
+      ],
+      "labels": [
+        {
+          "text": "North Sea",
+          "x": 2120,
+          "y": 175,
+          "angle": 90,
+          "size": 13.0
+        },
+        {
+          "text": "Durham Coast",
+          "x": 2085,
+          "y": 1295,
+          "angle": 90,
+          "size": 12.5
+        },
+        {
+          "text": "Tees Bay",
+          "x": 2335,
+          "y": 1568,
+          "angle": 0,
+          "size": 12.0
+        },
+        {
+          "text": "North Sea",
+          "x": 2675,
+          "y": 1915,
+          "angle": 90,
+          "size": 13.0
+        }
+      ]
+    },
+    {
+      "id": "river-tyne",
+      "name": "River Tyne",
+      "kind": "river",
+      "width": 16,
+      "radius": 38,
+      "points": [
+        [
+          150,
+          940
+        ],
+        [
+          740,
+          940
+        ],
+        [
+          765,
+          965
+        ],
+        [
+          1145,
+          965
+        ],
+        [
+          1220,
+          890
+        ],
+        [
+          2155,
+          890
+        ]
+      ],
+      "label": {
+        "text": "River Tyne",
+        "x": 420,
+        "y": 940,
+        "angle": 0,
+        "size": 12.0
+      }
+    },
+    {
+      "id": "river-wear",
+      "name": "River Wear",
+      "kind": "river",
+      "width": 13,
+      "radius": 35,
+      "points": [
+        [
+          835,
+          1280
+        ],
+        [
+          895,
+          1340
+        ],
+        [
+          1080,
+          1340
+        ],
+        [
+          1219,
+          1201
+        ],
+        [
+          2085,
+          1201
+        ]
+      ],
+      "label": {
+        "text": "River Wear",
+        "x": 1645,
+        "y": 1201,
+        "angle": 0,
+        "size": 11.2
+      }
+    },
+    {
+      "id": "river-tees",
+      "name": "River Tees",
+      "kind": "river",
+      "width": 14,
+      "radius": 38,
+      "points": [
+        [
+          835,
+          1765
+        ],
+        [
+          1195,
+          1765
+        ],
+        [
+          1358,
+          1602
+        ],
+        [
+          2051,
+          1602
+        ],
+        [
+          2085,
+          1568
+        ],
+        [
+          2145,
+          1568
+        ]
+      ],
+      "label": {
+        "text": "River Tees",
+        "x": 1085,
+        "y": 1765,
+        "angle": 0,
+        "size": 11.8
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "cumbria-northumberland",
+      "points": [
+        [
+          95,
+          910
+        ],
+        [
+          95,
+          1125
+        ],
+        [
+          135,
+          1165
+        ],
+        [
+          135,
+          1280
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "CUMBRIA",
+          "x": 48,
+          "y": 1055,
+          "angle": 0,
+          "size": 11.0
+        }
+      ]
+    },
+    {
+      "id": "northumberland-tyne-wear",
+      "points": [
+        [
+          567,
+          1162
+        ],
+        [
+          567,
+          932
+        ],
+        [
+          130,
+          495
+        ],
+        [
+          130,
+          415
+        ],
+        [
+          160,
+          385
+        ],
+        [
+          960,
+          385
+        ],
+        [
+          980,
+          365
+        ],
+        [
+          2080,
+          365
+        ]
+      ],
+      "radius": 38,
+      "labels": [
+        {
+          "text": "NORTHUMBERLAND",
+          "x": 1245,
+          "y": 120,
+          "angle": 0,
+          "size": 12.4
+        },
+        {
+          "text": "TYNE AND WEAR",
+          "x": 1390,
+          "y": 615,
+          "angle": 0,
+          "size": 12.4
+        }
+      ]
+    },
+    {
+      "id": "tyne-wear-county-durham",
+      "points": [
+        [
+          567,
+          1162
+        ],
+        [
+          936,
+          1162
+        ],
+        [
+          976,
+          1122
+        ],
+        [
+          1175,
+          1122
+        ],
+        [
+          1295,
+          1242
+        ],
+        [
+          1295,
+          1290
+        ],
+        [
+          1312,
+          1307
+        ],
+        [
+          2085,
+          1307
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "COUNTY DURHAM",
+          "x": 450,
+          "y": 1245,
+          "angle": 0,
+          "size": 12.2
+        }
+      ]
+    },
+    {
+      "id": "county-durham-tees-valley",
+      "points": [
+        [
+          565,
+          1632
+        ],
+        [
+          1166,
+          1632
+        ],
+        [
+          1320,
+          1478
+        ],
+        [
+          1320,
+          1400
+        ],
+        [
+          2085,
+          1400
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "TEES VALLEY",
+          "x": 2180,
+          "y": 1820,
+          "angle": 0,
+          "size": 12.2
+        }
+      ]
+    },
+    {
+      "id": "tees-valley-north-yorkshire",
+      "points": [
+        [
+          120,
+          1915
+        ],
+        [
+          1185,
+          1915
+        ],
+        [
+          1237,
+          1967
+        ],
+        [
+          2675,
+          1967
+        ]
+      ],
+      "radius": 38,
+      "labels": [
+        {
+          "text": "NORTH YORKSHIRE",
+          "x": 1495,
+          "y": 2030,
+          "angle": 0,
+          "size": 12.4
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Nexus Metro & Local Rail Strategy / MetroFutures (Washington, Cobalt & West End)",
+      "https://www.nexus.org.uk/metro"
+    ],
+    [
+      "Newcastle West End tram / light-rail campaign & Project Orpheus legacy",
+      "https://www.bylinesnetwork.org/north-east/plea-to-revive-plan-for-metro-or-trams-to-newcastle-west-end/"
+    ],
+    [
+      "North East Combined Authority — Leamside Line, Washington Metro Loop & Northumberland Line Ph. 2",
+      "https://www.northeast-ca.gov.uk/"
+    ],
+    [
+      "Tees Valley Combined Authority — Teesside Park, Nunthorpe Parkway & Teesworks connectivity",
+      "https://teesvalley-ca.gov.uk/"
+    ],
+    [
+      "Railfuture North East — Stillington Line, Ferryhill, West Cornforth & Gilsland campaigns",
+      "https://www.railfuture.org.uk/North-East"
+    ],
+    [
+      "East Cleveland / Boulby line passenger reopening campaign (Saltburn–Loftus–Boulby)",
+      "https://www.eskvalleyrailway.co.uk/"
+    ],
+    [
+      "North Yorkshire Moors, Wensleydale (to Garsdale) & Weardale (to Eastgate) heritage railways",
+      "https://www.nymr.co.uk/"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": [
+    "2050 Full Build-Out Vision: today's network stays in classic solid heavy-rail and hollow-double Metro strokes, while 2050 built-out heavy-rail & Metro additions carry a pastel-tinted core ('vision') and new street-running / hybrid Tram-Train corridors use TfL's three-rail triple line ('triple') in DLR turquoise (#00a4a7).",
+    "Heavy-rail reopenings & infills: Leamside & Stillington (Jubilee slate #475569) links Pelaw, Follingsby, Washington, Penshaw, Fencehouses, Durham (Belmont), Shincliffe, and reopened Ferryhill (ECML interchange) with branches to Darlington and via West Cornforth, Sedgefield Parkway, and Stillington into Stockton, Thornaby, and Middlesbrough. East Cleveland extends TS brown from Saltburn through Brotton, Skinningrove, and Loftus to Boulby; Nunthorpe Parkway becomes the new Middlesbrough suburban turnback; Teesside Airport (+ airport badge), Teesside Park, Teesport Parkway (former British Steel Redcar), Gilsland, and Easington (+ Horden & Peterlee) are open; Billingham gains a piped eco-shuttle to Port Clarence & Seal Sands Nature Reserve.",
+    "Metro, Tram-Train & Heritage: Metro Pink Line (#db2777) delivers the Washington Metro Loop (interchanging with Leamside at Penshaw over Victoria Viaduct) and the Cobalt & Silverlink North Tyneside Inner Loop; Metro Green extends west to Ponteland. Tram-Train (#00a4a7 triple-line) serves Newcastle's West End (St James – Westgate – Benwell – Scotswood) across to Metrocentre, Team Valley, Lamesley, and Gateshead, plus Teesside's Dockside chord (Thornaby – Teesside Park – Middlesbrough – street-running Middlehaven – Teesport Parkway). NYMR, Wensleydale (built out to Garsdale), and Weardale (built out to Eastgate) remain piped seasonal heritage railways."
+  ],
+  "limitedNote": "e.g. Sunday only, eco-shuttle or seasonal",
+  "lineNotes": {
+    "NYMR": {
+      "note": "Heritage: open Mar–Nov & winter specials",
+      "noteColor": "#1d4ed8"
+    },
+    "WR": {
+      "note": "Heritage: open weekends & school holidays",
+      "noteColor": "#1d4ed8"
+    },
+    "WD": {
+      "note": "Heritage: open seasonal & weekends",
+      "noteColor": "#1d4ed8"
+    }
+  }
+}

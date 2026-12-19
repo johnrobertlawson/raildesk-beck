@@ -1,0 +1,3409 @@
+{
+  "version": 1,
+  "title": "Tyne-Wear-Tees 2050 Vision",
+  "subtitle": "Full 2050 regional rail, Metro, Tram-Train & heritage network  ·  2000s Beck schematic edition",
+  "stations": {
+    "york-and-london": {
+      "id": "york-and-london",
+      "name": "York and London",
+      "kind": "arrow",
+      "label": "S",
+      "x": 1005,
+      "y": 2083
+    },
+    "northallerton": {
+      "id": "northallerton",
+      "name": "Northallerton",
+      "kind": "ring",
+      "label": "E",
+      "x": 1005,
+      "y": 2007
+    },
+    "darlington": {
+      "id": "darlington",
+      "name": "Darlington",
+      "kind": "ring",
+      "label": "SW",
+      "x": 1005,
+      "y": 1712
+    },
+    "ferryhill": {
+      "id": "ferryhill",
+      "name": "Ferryhill",
+      "kind": "ring",
+      "label": "W",
+      "x": 1005,
+      "y": 1475
+    },
+    "durham": {
+      "id": "durham",
+      "name": "Durham",
+      "kind": "auto",
+      "label": "W",
+      "x": 1005,
+      "y": 1320
+    },
+    "chester-le-street": {
+      "id": "chester-le-street",
+      "name": "Chester-le-Street",
+      "kind": "auto",
+      "label": "W",
+      "x": 1005,
+      "y": 1140
+    },
+    "newcastle": {
+      "id": "newcastle",
+      "name": "Newcastle",
+      "kind": "ring",
+      "label": "E",
+      "x": 1005,
+      "y": 875
+    },
+    "manors-rail": {
+      "id": "manors-rail",
+      "name": "Manors",
+      "kind": "ring",
+      "label": "W",
+      "x": 1005,
+      "y": 829
+    },
+    "bend-1005-697": {
+      "id": "bend-1005-697",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1005,
+      "y": 697
+    },
+    "cramlington": {
+      "id": "cramlington",
+      "name": "Cramlington",
+      "kind": "auto",
+      "label": "W",
+      "x": 1005,
+      "y": 304
+    },
+    "morpeth": {
+      "id": "morpeth",
+      "name": "Morpeth",
+      "kind": "auto",
+      "label": "W",
+      "x": 1005,
+      "y": 252
+    },
+    "pegswood": {
+      "id": "pegswood",
+      "name": "Pegswood",
+      "kind": "auto",
+      "label": "W",
+      "x": 1005,
+      "y": 218,
+      "limited": true
+    },
+    "widdrington": {
+      "id": "widdrington",
+      "name": "Widdrington",
+      "kind": "auto",
+      "label": "W",
+      "x": 1005,
+      "y": 184,
+      "limited": true
+    },
+    "acklington": {
+      "id": "acklington",
+      "name": "Acklington",
+      "kind": "auto",
+      "label": "W",
+      "x": 1005,
+      "y": 150,
+      "limited": true
+    },
+    "alnmouth": {
+      "id": "alnmouth",
+      "name": "Alnmouth",
+      "kind": "ring",
+      "label": "W",
+      "x": 1005,
+      "y": 114
+    },
+    "bend-1005-70": {
+      "id": "bend-1005-70",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1005,
+      "y": 70
+    },
+    "berwick-and-edinburgh": {
+      "id": "berwick-and-edinburgh",
+      "name": "Berwick and Edinburgh",
+      "kind": "arrow",
+      "label": "N",
+      "x": 1005,
+      "y": 20
+    },
+    "chathill": {
+      "id": "chathill",
+      "name": "Chathill",
+      "kind": "auto",
+      "label": "E",
+      "x": 1055,
+      "y": 20,
+      "limited": true
+    },
+    "yarm": {
+      "id": "yarm",
+      "name": "Yarm",
+      "kind": "auto",
+      "label": "SE",
+      "x": 1175,
+      "y": 1837
+    },
+    "bend-1232-1780": {
+      "id": "bend-1232-1780",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1232,
+      "y": 1780
+    },
+    "bend-1488-1780": {
+      "id": "bend-1488-1780",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1488,
+      "y": 1780
+    },
+    "thornaby-south": {
+      "id": "thornaby-south",
+      "name": "Thornaby",
+      "kind": "ring",
+      "label": "S",
+      "x": 1595,
+      "y": 1780
+    },
+    "middlesbrough-lner": {
+      "id": "middlesbrough-lner",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1775,
+      "y": 1780
+    },
+    "northumberland-park-rail": {
+      "id": "northumberland-park-rail",
+      "name": "Northumberland Park",
+      "kind": "ring",
+      "label": "SE",
+      "x": 1207,
+      "y": 495
+    },
+    "seaton-delaval": {
+      "id": "seaton-delaval",
+      "name": "Seaton Delaval",
+      "kind": "auto",
+      "label": "NW",
+      "x": 1442,
+      "y": 260
+    },
+    "newsham": {
+      "id": "newsham",
+      "name": "Newsham",
+      "kind": "auto",
+      "label": "NW",
+      "x": 1517,
+      "y": 185
+    },
+    "blyth-bebside": {
+      "id": "blyth-bebside",
+      "name": "Blyth Bebside",
+      "kind": "auto",
+      "label": "N",
+      "x": 1615,
+      "y": 185
+    },
+    "bedlington": {
+      "id": "bedlington",
+      "name": "Bedlington",
+      "kind": "auto",
+      "label": "S",
+      "x": 1710,
+      "y": 185
+    },
+    "ashington": {
+      "id": "ashington",
+      "name": "Ashington",
+      "kind": "ring",
+      "label": "N",
+      "x": 1805,
+      "y": 185
+    },
+    "woodhorn": {
+      "id": "woodhorn",
+      "name": "Woodhorn",
+      "kind": "auto",
+      "label": "S",
+      "x": 1905,
+      "y": 185
+    },
+    "newbiggin-by-the-sea": {
+      "id": "newbiggin-by-the-sea",
+      "name": "Newbiggin-by-the-Sea",
+      "kind": "auto",
+      "label": "N",
+      "x": 2005,
+      "y": 185
+    },
+    "carlisle": {
+      "id": "carlisle",
+      "name": "Carlisle",
+      "kind": "arrow",
+      "label": "SW",
+      "x": 20,
+      "y": 1255
+    },
+    "wetheral": {
+      "id": "wetheral",
+      "name": "Wetheral",
+      "kind": "auto",
+      "label": "NW",
+      "x": 55,
+      "y": 1220,
+      "limited": true
+    },
+    "brampton": {
+      "id": "brampton",
+      "name": "Brampton",
+      "kind": "auto",
+      "label": "SE",
+      "x": 90,
+      "y": 1185,
+      "limited": true
+    },
+    "gilsland": {
+      "id": "gilsland",
+      "name": "Gilsland",
+      "kind": "auto",
+      "label": "NW",
+      "x": 125,
+      "y": 1150
+    },
+    "haltwhistle": {
+      "id": "haltwhistle",
+      "name": "Haltwhistle",
+      "kind": "auto",
+      "label": "SE",
+      "x": 160,
+      "y": 1115
+    },
+    "bardon-mill": {
+      "id": "bardon-mill",
+      "name": "Bardon Mill",
+      "kind": "auto",
+      "label": "NW",
+      "x": 195,
+      "y": 1080,
+      "limited": true
+    },
+    "haydon-bridge": {
+      "id": "haydon-bridge",
+      "name": "Haydon Bridge",
+      "kind": "auto",
+      "label": "SE",
+      "x": 230,
+      "y": 1045
+    },
+    "hexham": {
+      "id": "hexham",
+      "name": "Hexham",
+      "kind": "ring",
+      "label": "N",
+      "x": 265,
+      "y": 1010
+    },
+    "corbridge": {
+      "id": "corbridge",
+      "name": "Corbridge",
+      "kind": "auto",
+      "label": "S",
+      "x": 320,
+      "y": 1010
+    },
+    "riding-mill": {
+      "id": "riding-mill",
+      "name": "Riding Mill",
+      "kind": "auto",
+      "label": "N",
+      "x": 375,
+      "y": 1010
+    },
+    "stocksfield": {
+      "id": "stocksfield",
+      "name": "Stocksfield",
+      "kind": "auto",
+      "label": "S",
+      "x": 430,
+      "y": 1010
+    },
+    "prudhoe": {
+      "id": "prudhoe",
+      "name": "Prudhoe",
+      "kind": "auto",
+      "label": "N",
+      "x": 485,
+      "y": 1010
+    },
+    "wylam": {
+      "id": "wylam",
+      "name": "Wylam",
+      "kind": "auto",
+      "label": "S",
+      "x": 540,
+      "y": 1010
+    },
+    "blaydon": {
+      "id": "blaydon",
+      "name": "Blaydon",
+      "kind": "auto",
+      "label": "N",
+      "x": 595,
+      "y": 1010
+    },
+    "metrocentre": {
+      "id": "metrocentre",
+      "name": "Metrocentre",
+      "kind": "ring",
+      "label": "SW",
+      "x": 650,
+      "y": 1010
+    },
+    "dunston": {
+      "id": "dunston",
+      "name": "Dunston",
+      "kind": "auto",
+      "label": "N",
+      "x": 705,
+      "y": 1010
+    },
+    "bend-750-1010": {
+      "id": "bend-750-1010",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 750,
+      "y": 1010
+    },
+    "bend-825-935": {
+      "id": "bend-825-935",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 825,
+      "y": 935
+    },
+    "newcastle-tyne": {
+      "id": "newcastle-tyne",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 945,
+      "y": 935
+    },
+    "bend-1055-935": {
+      "id": "bend-1055-935",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1055,
+      "y": 935
+    },
+    "bend-1117-997": {
+      "id": "bend-1117-997",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1117,
+      "y": 997
+    },
+    "heworth-rail": {
+      "id": "heworth-rail",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1175,
+      "y": 997
+    },
+    "bend-1225-997": {
+      "id": "bend-1225-997",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1225,
+      "y": 997
+    },
+    "bend-1263-1035": {
+      "id": "bend-1263-1035",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1263,
+      "y": 1035
+    },
+    "pelaw": {
+      "id": "pelaw",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1335,
+      "y": 1035
+    },
+    "fellgate": {
+      "id": "fellgate",
+      "name": "Fellgate",
+      "kind": "auto",
+      "label": "S",
+      "x": 1485,
+      "y": 1035
+    },
+    "brockley-whins": {
+      "id": "brockley-whins",
+      "name": "Brockley Whins",
+      "kind": "auto",
+      "label": "S",
+      "x": 1600,
+      "y": 1035
+    },
+    "east-boldon": {
+      "id": "east-boldon",
+      "name": "East Boldon",
+      "kind": "auto",
+      "label": "S",
+      "x": 1715,
+      "y": 1035
+    },
+    "seaburn": {
+      "id": "seaburn",
+      "name": "Seaburn",
+      "kind": "auto",
+      "label": "S",
+      "x": 1830,
+      "y": 1035
+    },
+    "bend-1945-1035": {
+      "id": "bend-1945-1035",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1945,
+      "y": 1035
+    },
+    "stadium-of-light": {
+      "id": "stadium-of-light",
+      "name": "Stadium of Light",
+      "kind": "auto",
+      "label": "W",
+      "x": 1945,
+      "y": 1092
+    },
+    "st-peter-s": {
+      "id": "st-peter-s",
+      "name": "St Peter's",
+      "kind": "auto",
+      "label": "W",
+      "x": 1945,
+      "y": 1142
+    },
+    "bend-1945-1192": {
+      "id": "bend-1945-1192",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1945,
+      "y": 1192
+    },
+    "sunderland": {
+      "id": "sunderland",
+      "name": "Sunderland",
+      "kind": "ring",
+      "label": "E",
+      "x": 1945,
+      "y": 1252
+    },
+    "bend-1945-1306": {
+      "id": "bend-1945-1306",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1945,
+      "y": 1306
+    },
+    "seaham": {
+      "id": "seaham",
+      "name": "Seaham",
+      "kind": "auto",
+      "label": "E",
+      "x": 1945,
+      "y": 1328
+    },
+    "easington": {
+      "id": "easington",
+      "name": "Easington",
+      "kind": "auto",
+      "label": "E",
+      "x": 1945,
+      "y": 1354
+    },
+    "horden-and-peterlee": {
+      "id": "horden-and-peterlee",
+      "name": "Horden & Peterlee",
+      "kind": "auto",
+      "label": "E",
+      "x": 1945,
+      "y": 1384
+    },
+    "hartlepool": {
+      "id": "hartlepool",
+      "name": "Hartlepool",
+      "kind": "ring",
+      "label": "E",
+      "x": 1945,
+      "y": 1414
+    },
+    "bend-1945-1446": {
+      "id": "bend-1945-1446",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1945,
+      "y": 1446
+    },
+    "bend-1907-1484": {
+      "id": "bend-1907-1484",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1907,
+      "y": 1484
+    },
+    "seaton-carew": {
+      "id": "seaton-carew",
+      "name": "Seaton Carew",
+      "kind": "auto",
+      "label": "SE",
+      "x": 1882,
+      "y": 1509
+    },
+    "bend-1857-1534": {
+      "id": "bend-1857-1534",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1857,
+      "y": 1534
+    },
+    "billingham": {
+      "id": "billingham",
+      "name": "Billingham",
+      "kind": "ring",
+      "label": "N",
+      "x": 1705,
+      "y": 1534
+    },
+    "stockton": {
+      "id": "stockton",
+      "name": "Stockton",
+      "kind": "ring",
+      "label": "NE",
+      "x": 1525,
+      "y": 1534
+    },
+    "bend-1525-1746": {
+      "id": "bend-1525-1746",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1525,
+      "y": 1746
+    },
+    "thornaby-dc": {
+      "id": "thornaby-dc",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1595,
+      "y": 1746
+    },
+    "middlesbrough-dc": {
+      "id": "middlesbrough-dc",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1775,
+      "y": 1746
+    },
+    "bend-1875-1746": {
+      "id": "bend-1875-1746",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1875,
+      "y": 1746
+    },
+    "james-cook": {
+      "id": "james-cook",
+      "name": "James Cook",
+      "kind": "auto",
+      "label": "W",
+      "x": 1875,
+      "y": 1796
+    },
+    "marton": {
+      "id": "marton",
+      "name": "Marton",
+      "kind": "auto",
+      "label": "W",
+      "x": 1875,
+      "y": 1833
+    },
+    "gypsy-lane": {
+      "id": "gypsy-lane",
+      "name": "Gypsy Lane",
+      "kind": "auto",
+      "label": "W",
+      "x": 1875,
+      "y": 1870
+    },
+    "nunthorpe": {
+      "id": "nunthorpe",
+      "name": "Nunthorpe",
+      "kind": "auto",
+      "label": "W",
+      "x": 1875,
+      "y": 1907
+    },
+    "nunthorpe-parkway": {
+      "id": "nunthorpe-parkway",
+      "name": "Nunthorpe Parkway",
+      "kind": "ring",
+      "label": "E",
+      "x": 1875,
+      "y": 1947
+    },
+    "great-ayton": {
+      "id": "great-ayton",
+      "name": "Great Ayton",
+      "kind": "auto",
+      "label": "W",
+      "x": 1875,
+      "y": 1987,
+      "limited": true
+    },
+    "battersby": {
+      "id": "battersby",
+      "name": "Battersby",
+      "kind": "auto",
+      "label": "W",
+      "x": 1875,
+      "y": 2027,
+      "limited": true
+    },
+    "bend-1875-2065": {
+      "id": "bend-1875-2065",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1875,
+      "y": 2065
+    },
+    "kildale": {
+      "id": "kildale",
+      "name": "Kildale",
+      "kind": "auto",
+      "label": "S",
+      "x": 1930,
+      "y": 2065,
+      "limited": true
+    },
+    "commondale": {
+      "id": "commondale",
+      "name": "Commondale",
+      "kind": "auto",
+      "label": "N",
+      "x": 1985,
+      "y": 2065,
+      "limited": true
+    },
+    "castleton-moor": {
+      "id": "castleton-moor",
+      "name": "Castleton Moor",
+      "kind": "auto",
+      "label": "S",
+      "x": 2040,
+      "y": 2065,
+      "limited": true
+    },
+    "danby": {
+      "id": "danby",
+      "name": "Danby",
+      "kind": "auto",
+      "label": "N",
+      "x": 2095,
+      "y": 2065,
+      "limited": true
+    },
+    "lealholm": {
+      "id": "lealholm",
+      "name": "Lealholm",
+      "kind": "auto",
+      "label": "S",
+      "x": 2150,
+      "y": 2065,
+      "limited": true
+    },
+    "glaisdale": {
+      "id": "glaisdale",
+      "name": "Glaisdale",
+      "kind": "auto",
+      "label": "N",
+      "x": 2205,
+      "y": 2065,
+      "limited": true
+    },
+    "egton": {
+      "id": "egton",
+      "name": "Egton",
+      "kind": "auto",
+      "label": "S",
+      "x": 2260,
+      "y": 2065,
+      "limited": true
+    },
+    "grosmont": {
+      "id": "grosmont",
+      "name": "Grosmont",
+      "kind": "ring",
+      "label": "N",
+      "x": 2315,
+      "y": 2065,
+      "limited": true
+    },
+    "sleights": {
+      "id": "sleights",
+      "name": "Sleights",
+      "kind": "auto",
+      "label": "N",
+      "x": 2400,
+      "y": 2065,
+      "limited": true
+    },
+    "ruswarp": {
+      "id": "ruswarp",
+      "name": "Ruswarp",
+      "kind": "auto",
+      "label": "N",
+      "x": 2470,
+      "y": 2065,
+      "limited": true
+    },
+    "whitby": {
+      "id": "whitby",
+      "name": "Whitby",
+      "kind": "ring",
+      "label": "E",
+      "x": 2535,
+      "y": 2065,
+      "limited": true
+    },
+    "bishop-auckland": {
+      "id": "bishop-auckland",
+      "name": "Bishop Auckland",
+      "kind": "ring",
+      "label": "NE",
+      "x": 695,
+      "y": 1444
+    },
+    "shildon": {
+      "id": "shildon",
+      "name": "Shildon",
+      "kind": "auto",
+      "label": "SW",
+      "x": 745,
+      "y": 1494
+    },
+    "newton-aycliffe": {
+      "id": "newton-aycliffe",
+      "name": "Newton Aycliffe",
+      "kind": "auto",
+      "label": "SW",
+      "x": 800,
+      "y": 1549
+    },
+    "heighington": {
+      "id": "heighington",
+      "name": "Heighington",
+      "kind": "auto",
+      "label": "SW",
+      "x": 855,
+      "y": 1604
+    },
+    "north-road": {
+      "id": "north-road",
+      "name": "North Road",
+      "kind": "auto",
+      "label": "SW",
+      "x": 910,
+      "y": 1659
+    },
+    "bend-963-1712": {
+      "id": "bend-963-1712",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 963,
+      "y": 1712
+    },
+    "dinsdale": {
+      "id": "dinsdale",
+      "name": "Dinsdale",
+      "kind": "auto",
+      "label": "S",
+      "x": 1060,
+      "y": 1712
+    },
+    "teesside-airport": {
+      "id": "teesside-airport",
+      "name": "Teesside Airport",
+      "kind": "auto",
+      "label": "N",
+      "x": 1118,
+      "y": 1712,
+      "badges": [
+        "airport"
+      ]
+    },
+    "allens-west": {
+      "id": "allens-west",
+      "name": "Allens West",
+      "kind": "auto",
+      "label": "S",
+      "x": 1198,
+      "y": 1712
+    },
+    "bend-1246-1712": {
+      "id": "bend-1246-1712",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1246,
+      "y": 1712
+    },
+    "eaglescliffe": {
+      "id": "eaglescliffe",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1300,
+      "y": 1712
+    },
+    "thornaby": {
+      "id": "thornaby",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1595,
+      "y": 1712
+    },
+    "teesside-park": {
+      "id": "teesside-park",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1685,
+      "y": 1712
+    },
+    "middlesbrough": {
+      "id": "middlesbrough",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1775,
+      "y": 1712
+    },
+    "south-bank": {
+      "id": "south-bank",
+      "name": "South Bank",
+      "kind": "auto",
+      "label": "N",
+      "x": 1895,
+      "y": 1712,
+      "limited": true
+    },
+    "teesport-parkway": {
+      "id": "teesport-parkway",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1998,
+      "y": 1712
+    },
+    "redcar-central": {
+      "id": "redcar-central",
+      "name": "Redcar Central",
+      "kind": "ring",
+      "label": "S",
+      "x": 2088,
+      "y": 1712
+    },
+    "redcar-east": {
+      "id": "redcar-east",
+      "name": "Redcar East",
+      "kind": "auto",
+      "label": "N",
+      "x": 2178,
+      "y": 1712
+    },
+    "longbeck": {
+      "id": "longbeck",
+      "name": "Longbeck",
+      "kind": "auto",
+      "label": "N",
+      "x": 2268,
+      "y": 1712
+    },
+    "marske": {
+      "id": "marske",
+      "name": "Marske",
+      "kind": "auto",
+      "label": "N",
+      "x": 2358,
+      "y": 1712
+    },
+    "saltburn": {
+      "id": "saltburn",
+      "name": "Saltburn",
+      "kind": "ring",
+      "label": "N",
+      "x": 2445,
+      "y": 1712
+    },
+    "bend-2495-1712": {
+      "id": "bend-2495-1712",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 2495,
+      "y": 1712
+    },
+    "bend-2535-1752": {
+      "id": "bend-2535-1752",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 2535,
+      "y": 1752
+    },
+    "brotton": {
+      "id": "brotton",
+      "name": "Brotton",
+      "kind": "auto",
+      "label": "W",
+      "x": 2535,
+      "y": 1794
+    },
+    "skinningrove": {
+      "id": "skinningrove",
+      "name": "Skinningrove",
+      "kind": "auto",
+      "label": "W",
+      "x": 2535,
+      "y": 1836
+    },
+    "loftus": {
+      "id": "loftus",
+      "name": "Loftus",
+      "kind": "auto",
+      "label": "W",
+      "x": 2535,
+      "y": 1878
+    },
+    "boulby": {
+      "id": "boulby",
+      "name": "Boulby",
+      "kind": "auto",
+      "label": "W",
+      "x": 2535,
+      "y": 1920
+    },
+    "eaglescliffe-north": {
+      "id": "eaglescliffe-north",
+      "name": "Eaglescliffe",
+      "kind": "ring",
+      "label": "NW",
+      "x": 1273,
+      "y": 1685
+    },
+    "bend-1424-1534": {
+      "id": "bend-1424-1534",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1424,
+      "y": 1534
+    },
+    "bend-1478-1534": {
+      "id": "bend-1478-1534",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1478,
+      "y": 1534
+    },
+    "hartlepool-ts": {
+      "id": "hartlepool-ts",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1907,
+      "y": 1414
+    },
+    "billingham-port": {
+      "id": "billingham-port",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1705,
+      "y": 1566
+    },
+    "port-clarence": {
+      "id": "port-clarence",
+      "name": "Port Clarence",
+      "kind": "auto",
+      "label": "S",
+      "x": 1815,
+      "y": 1566
+    },
+    "seal-sands-nature-reserve": {
+      "id": "seal-sands-nature-reserve",
+      "name": "Seal Sands Nature Reserve",
+      "kind": "auto",
+      "label": "E",
+      "x": 1930,
+      "y": 1566
+    },
+    "sunderland-gc": {
+      "id": "sunderland-gc",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1919,
+      "y": 1280
+    },
+    "pelaw-proposed": {
+      "id": "pelaw-proposed",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1295,
+      "y": 1075
+    },
+    "follingsby": {
+      "id": "follingsby",
+      "name": "Follingsby",
+      "kind": "auto",
+      "label": "W",
+      "x": 1295,
+      "y": 1108
+    },
+    "washington-north": {
+      "id": "washington-north",
+      "name": "Washington North",
+      "kind": "auto",
+      "label": "W",
+      "x": 1295,
+      "y": 1144
+    },
+    "washington-south": {
+      "id": "washington-south",
+      "name": "Washington South",
+      "kind": "auto",
+      "label": "W",
+      "x": 1295,
+      "y": 1180
+    },
+    "penshaw": {
+      "id": "penshaw",
+      "name": "Penshaw",
+      "kind": "ring",
+      "label": "W",
+      "x": 1295,
+      "y": 1222
+    },
+    "fencehouses": {
+      "id": "fencehouses",
+      "name": "Fencehouses",
+      "kind": "auto",
+      "label": "NW",
+      "x": 1235,
+      "y": 1282
+    },
+    "durham-belmont": {
+      "id": "durham-belmont",
+      "name": "Durham (Belmont)",
+      "kind": "auto",
+      "label": "NW",
+      "x": 1175,
+      "y": 1342
+    },
+    "shincliffe": {
+      "id": "shincliffe",
+      "name": "Shincliffe",
+      "kind": "auto",
+      "label": "NW",
+      "x": 1115,
+      "y": 1402
+    },
+    "ferryhill-east": {
+      "id": "ferryhill-east",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1042,
+      "y": 1475
+    },
+    "darlington-east": {
+      "id": "darlington-east",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1042,
+      "y": 1675
+    },
+    "bend-1064-1497": {
+      "id": "bend-1064-1497",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1064,
+      "y": 1497
+    },
+    "west-cornforth": {
+      "id": "west-cornforth",
+      "name": "West Cornforth",
+      "kind": "auto",
+      "label": "N",
+      "x": 1155,
+      "y": 1497
+    },
+    "sedgefield-parkway": {
+      "id": "sedgefield-parkway",
+      "name": "Sedgefield Parkway",
+      "kind": "auto",
+      "label": "N",
+      "x": 1265,
+      "y": 1497
+    },
+    "stillington": {
+      "id": "stillington",
+      "name": "Stillington",
+      "kind": "auto",
+      "label": "N",
+      "x": 1375,
+      "y": 1497
+    },
+    "stockton-stillington": {
+      "id": "stockton-stillington",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1488,
+      "y": 1497
+    },
+    "pickering": {
+      "id": "pickering",
+      "name": "Pickering",
+      "kind": "auto",
+      "label": "E",
+      "x": 2315,
+      "y": 2205
+    },
+    "levisham": {
+      "id": "levisham",
+      "name": "Levisham",
+      "kind": "auto",
+      "label": "E",
+      "x": 2315,
+      "y": 2170
+    },
+    "newtondale-halt": {
+      "id": "newtondale-halt",
+      "name": "Newtondale Halt",
+      "kind": "auto",
+      "label": "E",
+      "x": 2315,
+      "y": 2135,
+      "limited": true
+    },
+    "goathland": {
+      "id": "goathland",
+      "name": "Goathland",
+      "kind": "auto",
+      "label": "E",
+      "x": 2315,
+      "y": 2100
+    },
+    "northallerton-west": {
+      "id": "northallerton-west",
+      "name": "Northallerton West",
+      "kind": "ring",
+      "label": "NW",
+      "x": 955,
+      "y": 1952
+    },
+    "bend-910-1997": {
+      "id": "bend-910-1997",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 910,
+      "y": 1997
+    },
+    "scruton": {
+      "id": "scruton",
+      "name": "Scruton",
+      "kind": "auto",
+      "label": "S",
+      "x": 845,
+      "y": 1997
+    },
+    "leeming-bar": {
+      "id": "leeming-bar",
+      "name": "Leeming Bar",
+      "kind": "auto",
+      "label": "N",
+      "x": 760,
+      "y": 1997
+    },
+    "bedale": {
+      "id": "bedale",
+      "name": "Bedale",
+      "kind": "auto",
+      "label": "S",
+      "x": 675,
+      "y": 1997
+    },
+    "finghall-lane": {
+      "id": "finghall-lane",
+      "name": "Finghall Lane",
+      "kind": "auto",
+      "label": "N",
+      "x": 590,
+      "y": 1997,
+      "limited": true
+    },
+    "leyburn": {
+      "id": "leyburn",
+      "name": "Leyburn",
+      "kind": "auto",
+      "label": "S",
+      "x": 505,
+      "y": 1997
+    },
+    "redmire": {
+      "id": "redmire",
+      "name": "Redmire",
+      "kind": "auto",
+      "label": "N",
+      "x": 420,
+      "y": 1997
+    },
+    "aysgarth": {
+      "id": "aysgarth",
+      "name": "Aysgarth",
+      "kind": "auto",
+      "label": "S",
+      "x": 320,
+      "y": 1997
+    },
+    "hawes": {
+      "id": "hawes",
+      "name": "Hawes",
+      "kind": "auto",
+      "label": "N",
+      "x": 220,
+      "y": 1997
+    },
+    "garsdale": {
+      "id": "garsdale",
+      "name": "Garsdale",
+      "kind": "auto",
+      "label": "W",
+      "x": 120,
+      "y": 1997
+    },
+    "bishop-auckland-west": {
+      "id": "bishop-auckland-west",
+      "name": "Bishop Auckland West",
+      "kind": "ring",
+      "label": "SW",
+      "x": 650,
+      "y": 1444
+    },
+    "witton-le-wear": {
+      "id": "witton-le-wear",
+      "name": "Witton-le-Wear",
+      "kind": "auto",
+      "label": "N",
+      "x": 560,
+      "y": 1444
+    },
+    "wolsingham": {
+      "id": "wolsingham",
+      "name": "Wolsingham",
+      "kind": "auto",
+      "label": "S",
+      "x": 470,
+      "y": 1444
+    },
+    "kingfisher-halt": {
+      "id": "kingfisher-halt",
+      "name": "Kingfisher Halt",
+      "kind": "auto",
+      "label": "N",
+      "x": 380,
+      "y": 1444,
+      "limited": true
+    },
+    "frosterley": {
+      "id": "frosterley",
+      "name": "Frosterley",
+      "kind": "auto",
+      "label": "S",
+      "x": 290,
+      "y": 1444
+    },
+    "stanhope": {
+      "id": "stanhope",
+      "name": "Stanhope",
+      "kind": "auto",
+      "label": "N",
+      "x": 200,
+      "y": 1444
+    },
+    "eastgate": {
+      "id": "eastgate",
+      "name": "Eastgate",
+      "kind": "auto",
+      "label": "W",
+      "x": 105,
+      "y": 1444
+    },
+    "ponteland": {
+      "id": "ponteland",
+      "name": "Ponteland",
+      "kind": "auto",
+      "label": "S",
+      "x": 85,
+      "y": 445
+    },
+    "newcastle-airport": {
+      "id": "newcastle-airport",
+      "name": "Newcastle Airport",
+      "kind": "ring",
+      "label": "S",
+      "x": 175,
+      "y": 445,
+      "badges": [
+        "airport"
+      ]
+    },
+    "callerton-parkway": {
+      "id": "callerton-parkway",
+      "name": "Callerton Parkway",
+      "kind": "auto",
+      "label": "S",
+      "x": 265,
+      "y": 445
+    },
+    "bank-foot": {
+      "id": "bank-foot",
+      "name": "Bank Foot",
+      "kind": "auto",
+      "label": "S",
+      "x": 355,
+      "y": 445
+    },
+    "kingston-park": {
+      "id": "kingston-park",
+      "name": "Kingston Park",
+      "kind": "auto",
+      "label": "S",
+      "x": 445,
+      "y": 445
+    },
+    "fawdon": {
+      "id": "fawdon",
+      "name": "Fawdon",
+      "kind": "auto",
+      "label": "S",
+      "x": 537,
+      "y": 445
+    },
+    "wansbeck-road": {
+      "id": "wansbeck-road",
+      "name": "Wansbeck Road",
+      "kind": "auto",
+      "label": "S",
+      "x": 630,
+      "y": 445
+    },
+    "bend-795-445": {
+      "id": "bend-795-445",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 795,
+      "y": 445
+    },
+    "regent-centre": {
+      "id": "regent-centre",
+      "name": "Regent Centre",
+      "kind": "auto",
+      "label": "W",
+      "x": 840,
+      "y": 490
+    },
+    "south-gosforth": {
+      "id": "south-gosforth",
+      "name": "South Gosforth",
+      "kind": "ring",
+      "label": "W",
+      "x": 885,
+      "y": 535
+    },
+    "ilford-road": {
+      "id": "ilford-road",
+      "name": "Ilford Road",
+      "kind": "auto",
+      "label": "W",
+      "x": 885,
+      "y": 579
+    },
+    "west-jesmond": {
+      "id": "west-jesmond",
+      "name": "West Jesmond",
+      "kind": "auto",
+      "label": "W",
+      "x": 885,
+      "y": 623
+    },
+    "jesmond": {
+      "id": "jesmond",
+      "name": "Jesmond",
+      "kind": "auto",
+      "label": "W",
+      "x": 885,
+      "y": 667
+    },
+    "haymarket": {
+      "id": "haymarket",
+      "name": "Haymarket",
+      "kind": "auto",
+      "label": "W",
+      "x": 885,
+      "y": 711
+    },
+    "monument": {
+      "id": "monument",
+      "name": "Monument",
+      "kind": "ring",
+      "label": "W",
+      "x": 885,
+      "y": 755
+    },
+    "central-station": {
+      "id": "central-station",
+      "name": "Central Station",
+      "kind": "ring",
+      "label": "W",
+      "x": 885,
+      "y": 875
+    },
+    "gateshead": {
+      "id": "gateshead",
+      "name": "Gateshead",
+      "kind": "ring",
+      "label": "E",
+      "x": 885,
+      "y": 985
+    },
+    "bend-885-1035": {
+      "id": "bend-885-1035",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 885,
+      "y": 1035
+    },
+    "gateshead-stadium": {
+      "id": "gateshead-stadium",
+      "name": "Gateshead Stadium",
+      "kind": "auto",
+      "label": "S",
+      "x": 945,
+      "y": 1035
+    },
+    "felling": {
+      "id": "felling",
+      "name": "Felling",
+      "kind": "auto",
+      "label": "S",
+      "x": 1085,
+      "y": 1035
+    },
+    "heworth-metro": {
+      "id": "heworth-metro",
+      "name": "Heworth",
+      "kind": "ring",
+      "label": "S",
+      "x": 1175,
+      "y": 1035
+    },
+    "bend-1221-1035": {
+      "id": "bend-1221-1035",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1221,
+      "y": 1035
+    },
+    "sunderland-metro": {
+      "id": "sunderland-metro",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1915,
+      "y": 1222
+    },
+    "park-lane": {
+      "id": "park-lane",
+      "name": "Park Lane",
+      "kind": "auto",
+      "label": "S",
+      "x": 1835,
+      "y": 1222
+    },
+    "university": {
+      "id": "university",
+      "name": "University",
+      "kind": "auto",
+      "label": "S",
+      "x": 1745,
+      "y": 1222
+    },
+    "millfield": {
+      "id": "millfield",
+      "name": "Millfield",
+      "kind": "auto",
+      "label": "S",
+      "x": 1655,
+      "y": 1222
+    },
+    "pallion": {
+      "id": "pallion",
+      "name": "Pallion",
+      "kind": "auto",
+      "label": "S",
+      "x": 1565,
+      "y": 1222
+    },
+    "south-hylton": {
+      "id": "south-hylton",
+      "name": "South Hylton",
+      "kind": "ring",
+      "label": "N",
+      "x": 1475,
+      "y": 1222
+    },
+    "st-james": {
+      "id": "st-james",
+      "name": "St James",
+      "kind": "ring",
+      "label": "S",
+      "x": 790,
+      "y": 791
+    },
+    "monument-ew": {
+      "id": "monument-ew",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 921,
+      "y": 791
+    },
+    "manors-metro": {
+      "id": "manors-metro",
+      "name": "Manors (Metro)",
+      "kind": "ring",
+      "label": "NE",
+      "x": 1048,
+      "y": 791
+    },
+    "byker": {
+      "id": "byker",
+      "name": "Byker",
+      "kind": "auto",
+      "label": "S",
+      "x": 1140,
+      "y": 791
+    },
+    "chillingham-road": {
+      "id": "chillingham-road",
+      "name": "Chillingham Road",
+      "kind": "auto",
+      "label": "N",
+      "x": 1220,
+      "y": 791
+    },
+    "walkergate": {
+      "id": "walkergate",
+      "name": "Walkergate",
+      "kind": "auto",
+      "label": "S",
+      "x": 1300,
+      "y": 791
+    },
+    "wallsend": {
+      "id": "wallsend",
+      "name": "Wallsend",
+      "kind": "auto",
+      "label": "N",
+      "x": 1380,
+      "y": 791
+    },
+    "hadrian-road": {
+      "id": "hadrian-road",
+      "name": "Hadrian Road",
+      "kind": "auto",
+      "label": "S",
+      "x": 1460,
+      "y": 791
+    },
+    "howdon": {
+      "id": "howdon",
+      "name": "Howdon",
+      "kind": "auto",
+      "label": "N",
+      "x": 1540,
+      "y": 791
+    },
+    "percy-main": {
+      "id": "percy-main",
+      "name": "Percy Main",
+      "kind": "ring",
+      "label": "S",
+      "x": 1620,
+      "y": 791
+    },
+    "meadow-well": {
+      "id": "meadow-well",
+      "name": "Meadow Well",
+      "kind": "auto",
+      "label": "N",
+      "x": 1700,
+      "y": 791
+    },
+    "north-shields": {
+      "id": "north-shields",
+      "name": "North Shields",
+      "kind": "auto",
+      "label": "S",
+      "x": 1785,
+      "y": 791,
+      "badges": [
+        "ferry"
+      ]
+    },
+    "bend-1865-791": {
+      "id": "bend-1865-791",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1865,
+      "y": 791
+    },
+    "bend-1915-741": {
+      "id": "bend-1915-741",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1915,
+      "y": 741
+    },
+    "tynemouth": {
+      "id": "tynemouth",
+      "name": "Tynemouth",
+      "kind": "auto",
+      "label": "E",
+      "x": 1915,
+      "y": 660
+    },
+    "cullercoats": {
+      "id": "cullercoats",
+      "name": "Cullercoats",
+      "kind": "auto",
+      "label": "E",
+      "x": 1915,
+      "y": 600
+    },
+    "whitley-bay": {
+      "id": "whitley-bay",
+      "name": "Whitley Bay",
+      "kind": "auto",
+      "label": "E",
+      "x": 1915,
+      "y": 540
+    },
+    "bend-1915-495": {
+      "id": "bend-1915-495",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1915,
+      "y": 495
+    },
+    "bend-1865-445": {
+      "id": "bend-1865-445",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1865,
+      "y": 445
+    },
+    "monkseaton": {
+      "id": "monkseaton",
+      "name": "Monkseaton",
+      "kind": "auto",
+      "label": "N",
+      "x": 1655,
+      "y": 445
+    },
+    "west-monkseaton": {
+      "id": "west-monkseaton",
+      "name": "West Monkseaton",
+      "kind": "auto",
+      "label": "S",
+      "x": 1505,
+      "y": 445
+    },
+    "shiremoor": {
+      "id": "shiremoor",
+      "name": "Shiremoor",
+      "kind": "auto",
+      "label": "N",
+      "x": 1355,
+      "y": 445
+    },
+    "northumberland-park-metro": {
+      "id": "northumberland-park-metro",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1207,
+      "y": 445
+    },
+    "palmersville": {
+      "id": "palmersville",
+      "name": "Palmersville",
+      "kind": "auto",
+      "label": "N",
+      "x": 1162,
+      "y": 445
+    },
+    "benton": {
+      "id": "benton",
+      "name": "Benton",
+      "kind": "auto",
+      "label": "S",
+      "x": 1115,
+      "y": 445
+    },
+    "four-lane-ends": {
+      "id": "four-lane-ends",
+      "name": "Four Lane Ends",
+      "kind": "auto",
+      "label": "S",
+      "x": 1065,
+      "y": 445
+    },
+    "bend-975-445": {
+      "id": "bend-975-445",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 975,
+      "y": 445
+    },
+    "longbenton": {
+      "id": "longbenton",
+      "name": "Longbenton",
+      "kind": "auto",
+      "label": "NW",
+      "x": 945,
+      "y": 475
+    },
+    "bend-1267-989": {
+      "id": "bend-1267-989",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1267,
+      "y": 989
+    },
+    "pelaw-yellow": {
+      "id": "pelaw-yellow",
+      "name": "Pelaw",
+      "kind": "ring",
+      "label": "N",
+      "x": 1335,
+      "y": 989
+    },
+    "hebburn": {
+      "id": "hebburn",
+      "name": "Hebburn",
+      "kind": "auto",
+      "label": "N",
+      "x": 1435,
+      "y": 989
+    },
+    "jarrow": {
+      "id": "jarrow",
+      "name": "Jarrow",
+      "kind": "auto",
+      "label": "N",
+      "x": 1525,
+      "y": 989
+    },
+    "bede": {
+      "id": "bede",
+      "name": "Bede",
+      "kind": "auto",
+      "label": "N",
+      "x": 1615,
+      "y": 989
+    },
+    "simonside": {
+      "id": "simonside",
+      "name": "Simonside",
+      "kind": "auto",
+      "label": "N",
+      "x": 1705,
+      "y": 989
+    },
+    "tyne-dock": {
+      "id": "tyne-dock",
+      "name": "Tyne Dock",
+      "kind": "auto",
+      "label": "N",
+      "x": 1795,
+      "y": 989
+    },
+    "chichester": {
+      "id": "chichester",
+      "name": "Chichester",
+      "kind": "auto",
+      "label": "N",
+      "x": 1885,
+      "y": 989
+    },
+    "south-shields": {
+      "id": "south-shields",
+      "name": "South Shields",
+      "kind": "auto",
+      "label": "E",
+      "x": 1975,
+      "y": 989,
+      "badges": [
+        "ferry"
+      ]
+    },
+    "northumberland-park-cobalt": {
+      "id": "northumberland-park-cobalt",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1245,
+      "y": 483
+    },
+    "bend-1532-483": {
+      "id": "bend-1532-483",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1532,
+      "y": 483
+    },
+    "bend-1582-533": {
+      "id": "bend-1582-533",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1582,
+      "y": 533
+    },
+    "cobalt": {
+      "id": "cobalt",
+      "name": "Cobalt",
+      "kind": "auto",
+      "label": "E",
+      "x": 1582,
+      "y": 585
+    },
+    "silverlink": {
+      "id": "silverlink",
+      "name": "Silverlink",
+      "kind": "auto",
+      "label": "E",
+      "x": 1582,
+      "y": 660
+    },
+    "percy-main-cobalt": {
+      "id": "percy-main-cobalt",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1582,
+      "y": 753
+    },
+    "westgate": {
+      "id": "westgate",
+      "name": "Westgate",
+      "kind": "auto",
+      "label": "N",
+      "x": 710,
+      "y": 791
+    },
+    "benwell": {
+      "id": "benwell",
+      "name": "Benwell",
+      "kind": "auto",
+      "label": "N",
+      "x": 630,
+      "y": 791
+    },
+    "bend-585-791": {
+      "id": "bend-585-791",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 585,
+      "y": 791
+    },
+    "scotswood": {
+      "id": "scotswood",
+      "name": "Scotswood",
+      "kind": "auto",
+      "label": "W",
+      "x": 585,
+      "y": 855
+    },
+    "bend-585-905": {
+      "id": "bend-585-905",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 585,
+      "y": 905
+    },
+    "bend-650-970": {
+      "id": "bend-650-970",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 650,
+      "y": 970
+    },
+    "bend-650-1095": {
+      "id": "bend-650-1095",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 650,
+      "y": 1095
+    },
+    "team-valley": {
+      "id": "team-valley",
+      "name": "Team Valley",
+      "kind": "auto",
+      "label": "S",
+      "x": 725,
+      "y": 1095
+    },
+    "lamesley": {
+      "id": "lamesley",
+      "name": "Lamesley",
+      "kind": "auto",
+      "label": "S",
+      "x": 800,
+      "y": 1095
+    },
+    "bend-847-1095": {
+      "id": "bend-847-1095",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 847,
+      "y": 1095
+    },
+    "gateshead-tram": {
+      "id": "gateshead-tram",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 847,
+      "y": 985
+    },
+    "thornaby-tram": {
+      "id": "thornaby-tram",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1595,
+      "y": 1664
+    },
+    "teesside-park-tram": {
+      "id": "teesside-park-tram",
+      "name": "Teesside Park",
+      "kind": "ring",
+      "label": "N",
+      "x": 1685,
+      "y": 1664
+    },
+    "middlesbrough-tram": {
+      "id": "middlesbrough-tram",
+      "name": "Middlesbrough",
+      "kind": "ring",
+      "label": "N",
+      "x": 1775,
+      "y": 1664
+    },
+    "middlehaven": {
+      "id": "middlehaven",
+      "name": "Middlehaven",
+      "kind": "auto",
+      "label": "N",
+      "x": 1875,
+      "y": 1664
+    },
+    "teesport-parkway-tram": {
+      "id": "teesport-parkway-tram",
+      "name": "Teesport Parkway",
+      "kind": "ring",
+      "label": "N",
+      "x": 1998,
+      "y": 1664
+    }
+  },
+  "lines": {
+    "EC": {
+      "name": "East Coast Main Line",
+      "color": "#c8102e"
+    },
+    "TV": {
+      "name": "Tyne Valley",
+      "color": "#1d4ed8"
+    },
+    "NL": {
+      "name": "Northumberland Line",
+      "color": "#e85d04"
+    },
+    "GC": {
+      "name": "Grand Central · Sunderland – London",
+      "color": "#1f2937"
+    },
+    "TS": {
+      "name": "Tees Valley & East Cleveland",
+      "color": "#9a4b12"
+    },
+    "DC": {
+      "name": "Durham Coast, Tyne Valley & Esk Valley",
+      "color": "#7b2cbf"
+    },
+    "NY": {
+      "name": "TransPennine Express · Redcar / Saltburn – York",
+      "color": "#0095d9"
+    },
+    "LR": {
+      "name": "Leamside & Stillington Line (2050)",
+      "color": "#475569"
+    },
+    "MG": {
+      "name": "Metro · Green Line",
+      "color": "#009a44",
+      "style": "double"
+    },
+    "MY": {
+      "name": "Metro · Yellow Line",
+      "color": "#e6a100",
+      "style": "double"
+    },
+    "WM": {
+      "name": "Metro · Pink Line (Washington & Cobalt)",
+      "color": "#db2777",
+      "style": "double"
+    },
+    "TT": {
+      "name": "Tram-Train · West End, Team Valley & Middlehaven",
+      "color": "#00a4a7",
+      "style": "triple"
+    },
+    "NYMR": {
+      "name": "North Yorkshire Moors Railway",
+      "color": "#4d7c0f",
+      "note": "Heritage: open Mar–Nov & winter specials",
+      "noteColor": "#1d4ed8"
+    },
+    "WR": {
+      "name": "Wensleydale Railway",
+      "color": "#0f766e",
+      "note": "Heritage: open weekends & school holidays",
+      "noteColor": "#1d4ed8"
+    },
+    "WD": {
+      "name": "Weardale Railway",
+      "color": "#881337",
+      "note": "Heritage: open seasonal & weekends",
+      "noteColor": "#1d4ed8"
+    }
+  },
+  "routes": [
+    {
+      "line": "EC",
+      "stops": [
+        "york-and-london",
+        "northallerton",
+        "darlington",
+        "ferryhill",
+        "durham",
+        "chester-le-street",
+        "newcastle",
+        "manors-rail",
+        "bend-1005-697",
+        "cramlington",
+        "morpeth",
+        "pegswood",
+        "widdrington",
+        "acklington",
+        "alnmouth",
+        "bend-1005-70",
+        "berwick-and-edinburgh"
+      ],
+      "skip": [
+        "pegswood",
+        "widdrington",
+        "acklington"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "EC",
+      "stops": [
+        "morpeth",
+        "pegswood",
+        "widdrington",
+        "acklington",
+        "alnmouth",
+        "bend-1005-70",
+        "chathill"
+      ],
+      "skip": [],
+      "status": "limited"
+    },
+    {
+      "line": "EC",
+      "stops": [
+        "york-and-london",
+        "northallerton",
+        "yarm",
+        "bend-1232-1780",
+        "bend-1488-1780",
+        "thornaby-south",
+        "middlesbrough-lner"
+      ],
+      "skip": [
+        "york-and-london",
+        "northallerton",
+        "yarm"
+      ],
+      "status": "limited"
+    },
+    {
+      "line": "NL",
+      "stops": [
+        "newcastle",
+        "manors-rail",
+        "bend-1005-697",
+        "northumberland-park-rail",
+        "seaton-delaval",
+        "newsham",
+        "blyth-bebside",
+        "bedlington",
+        "ashington"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "NL",
+      "stops": [
+        "ashington",
+        "woodhorn",
+        "newbiggin-by-the-sea"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "TV",
+      "stops": [
+        "carlisle",
+        "wetheral",
+        "brampton",
+        "gilsland",
+        "haltwhistle",
+        "bardon-mill",
+        "haydon-bridge",
+        "hexham",
+        "corbridge",
+        "riding-mill",
+        "stocksfield",
+        "prudhoe",
+        "wylam",
+        "blaydon",
+        "metrocentre",
+        "dunston",
+        "bend-750-1010",
+        "bend-825-935",
+        "newcastle-tyne"
+      ],
+      "skip": [
+        "dunston"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "DC",
+      "stops": [
+        "carlisle",
+        "wetheral",
+        "brampton",
+        "gilsland",
+        "haltwhistle",
+        "bardon-mill",
+        "haydon-bridge",
+        "hexham"
+      ],
+      "skip": [],
+      "status": "limited"
+    },
+    {
+      "line": "DC",
+      "stops": [
+        "hexham",
+        "corbridge",
+        "riding-mill",
+        "stocksfield",
+        "prudhoe",
+        "wylam",
+        "blaydon",
+        "metrocentre",
+        "dunston",
+        "bend-750-1010",
+        "bend-825-935",
+        "newcastle-tyne",
+        "bend-1055-935",
+        "bend-1117-997",
+        "heworth-rail",
+        "bend-1225-997",
+        "bend-1263-1035",
+        "pelaw",
+        "fellgate",
+        "brockley-whins",
+        "east-boldon",
+        "seaburn",
+        "bend-1945-1035",
+        "stadium-of-light",
+        "st-peter-s",
+        "bend-1945-1192",
+        "sunderland",
+        "bend-1945-1306",
+        "seaham",
+        "easington",
+        "horden-and-peterlee",
+        "hartlepool",
+        "bend-1945-1446",
+        "bend-1907-1484",
+        "seaton-carew",
+        "bend-1857-1534",
+        "billingham",
+        "stockton",
+        "bend-1525-1746",
+        "thornaby-dc",
+        "middlesbrough-dc",
+        "bend-1875-1746",
+        "james-cook",
+        "marton",
+        "gypsy-lane",
+        "nunthorpe"
+      ],
+      "skip": [
+        "fellgate",
+        "brockley-whins",
+        "east-boldon",
+        "seaburn",
+        "stadium-of-light",
+        "st-peter-s"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "DC",
+      "stops": [
+        "nunthorpe",
+        "nunthorpe-parkway"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "DC",
+      "stops": [
+        "nunthorpe-parkway",
+        "great-ayton",
+        "battersby",
+        "bend-1875-2065",
+        "kildale",
+        "commondale",
+        "castleton-moor",
+        "danby",
+        "lealholm",
+        "glaisdale",
+        "egton",
+        "grosmont",
+        "sleights",
+        "ruswarp",
+        "whitby"
+      ],
+      "skip": [],
+      "status": "limited"
+    },
+    {
+      "line": "TS",
+      "stops": [
+        "bishop-auckland",
+        "shildon",
+        "newton-aycliffe",
+        "heighington",
+        "north-road",
+        "bend-963-1712",
+        "darlington",
+        "dinsdale",
+        "teesside-airport",
+        "allens-west",
+        "bend-1246-1712",
+        "eaglescliffe",
+        "thornaby",
+        "teesside-park",
+        "middlesbrough",
+        "south-bank",
+        "teesport-parkway",
+        "redcar-central",
+        "redcar-east",
+        "longbeck",
+        "marske",
+        "saltburn"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "TS",
+      "stops": [
+        "saltburn",
+        "bend-2495-1712",
+        "bend-2535-1752",
+        "brotton",
+        "skinningrove",
+        "loftus",
+        "boulby"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "TS",
+      "stops": [
+        "allens-west",
+        "bend-1246-1712",
+        "eaglescliffe-north",
+        "bend-1424-1534",
+        "bend-1478-1534",
+        "stockton",
+        "billingham",
+        "bend-1857-1534",
+        "seaton-carew",
+        "bend-1907-1484",
+        "hartlepool-ts"
+      ],
+      "skip": [
+        "allens-west"
+      ],
+      "status": "limited"
+    },
+    {
+      "line": "TS",
+      "stops": [
+        "darlington",
+        "ferryhill",
+        "durham",
+        "chester-le-street",
+        "newcastle"
+      ],
+      "skip": [
+        "ferryhill"
+      ],
+      "status": "limited"
+    },
+    {
+      "line": "TS",
+      "stops": [
+        "billingham-port",
+        "port-clarence",
+        "seal-sands-nature-reserve"
+      ],
+      "skip": [],
+      "status": "limited"
+    },
+    {
+      "line": "GC",
+      "stops": [
+        "sunderland-gc",
+        "bend-1945-1306",
+        "seaham",
+        "easington",
+        "horden-and-peterlee",
+        "hartlepool",
+        "bend-1945-1446",
+        "bend-1907-1484",
+        "seaton-carew",
+        "bend-1857-1534",
+        "billingham",
+        "stockton",
+        "bend-1478-1534",
+        "eaglescliffe",
+        "bend-1232-1780",
+        "yarm",
+        "northallerton",
+        "york-and-london"
+      ],
+      "skip": [
+        "easington",
+        "horden-and-peterlee",
+        "seaton-carew",
+        "billingham",
+        "stockton",
+        "yarm"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "NY",
+      "stops": [
+        "redcar-central",
+        "teesport-parkway",
+        "south-bank",
+        "middlesbrough",
+        "teesside-park",
+        "thornaby",
+        "eaglescliffe",
+        "bend-1232-1780",
+        "yarm",
+        "northallerton",
+        "york-and-london"
+      ],
+      "skip": [
+        "teesport-parkway",
+        "south-bank",
+        "teesside-park"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "NY",
+      "stops": [
+        "redcar-central",
+        "redcar-east",
+        "longbeck",
+        "marske",
+        "saltburn"
+      ],
+      "skip": [
+        "redcar-east",
+        "longbeck",
+        "marske"
+      ],
+      "status": "limited"
+    },
+    {
+      "line": "LR",
+      "stops": [
+        "pelaw-proposed",
+        "follingsby",
+        "washington-north",
+        "washington-south",
+        "penshaw",
+        "fencehouses",
+        "durham-belmont",
+        "shincliffe",
+        "ferryhill-east",
+        "darlington-east"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "LR",
+      "stops": [
+        "ferryhill-east",
+        "bend-1064-1497",
+        "west-cornforth",
+        "sedgefield-parkway",
+        "stillington",
+        "stockton-stillington",
+        "bend-1488-1780",
+        "thornaby-south",
+        "middlesbrough-lner"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "NYMR",
+      "stops": [
+        "pickering",
+        "levisham",
+        "newtondale-halt",
+        "goathland",
+        "grosmont",
+        "sleights",
+        "ruswarp",
+        "whitby"
+      ],
+      "skip": [
+        "sleights",
+        "ruswarp"
+      ],
+      "status": "limited"
+    },
+    {
+      "line": "WR",
+      "stops": [
+        "northallerton-west",
+        "bend-910-1997",
+        "scruton",
+        "leeming-bar",
+        "bedale",
+        "finghall-lane",
+        "leyburn",
+        "redmire",
+        "aysgarth",
+        "hawes",
+        "garsdale"
+      ],
+      "skip": [],
+      "status": "limited"
+    },
+    {
+      "line": "WD",
+      "stops": [
+        "bishop-auckland-west",
+        "witton-le-wear",
+        "wolsingham",
+        "kingfisher-halt",
+        "frosterley",
+        "stanhope",
+        "eastgate"
+      ],
+      "skip": [],
+      "status": "limited"
+    },
+    {
+      "line": "MG",
+      "stops": [
+        "ponteland",
+        "newcastle-airport"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "MG",
+      "stops": [
+        "newcastle-airport",
+        "callerton-parkway",
+        "bank-foot",
+        "kingston-park",
+        "fawdon",
+        "wansbeck-road",
+        "bend-795-445",
+        "regent-centre",
+        "south-gosforth",
+        "ilford-road",
+        "west-jesmond",
+        "jesmond",
+        "haymarket",
+        "monument",
+        "central-station",
+        "gateshead",
+        "bend-885-1035",
+        "gateshead-stadium",
+        "felling",
+        "heworth-metro",
+        "bend-1221-1035",
+        "bend-1263-1035",
+        "pelaw",
+        "fellgate",
+        "brockley-whins",
+        "east-boldon",
+        "seaburn",
+        "bend-1945-1035",
+        "stadium-of-light",
+        "st-peter-s",
+        "bend-1945-1192",
+        "sunderland-metro",
+        "park-lane",
+        "university",
+        "millfield",
+        "pallion",
+        "south-hylton"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "MY",
+      "stops": [
+        "st-james",
+        "monument-ew",
+        "manors-metro",
+        "byker",
+        "chillingham-road",
+        "walkergate",
+        "wallsend",
+        "hadrian-road",
+        "howdon",
+        "percy-main",
+        "meadow-well",
+        "north-shields",
+        "bend-1865-791",
+        "bend-1915-741",
+        "tynemouth",
+        "cullercoats",
+        "whitley-bay",
+        "bend-1915-495",
+        "bend-1865-445",
+        "monkseaton",
+        "west-monkseaton",
+        "shiremoor",
+        "northumberland-park-metro",
+        "palmersville",
+        "benton",
+        "four-lane-ends",
+        "bend-975-445",
+        "longbenton",
+        "south-gosforth"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "MY",
+      "stops": [
+        "south-gosforth",
+        "ilford-road",
+        "west-jesmond",
+        "jesmond",
+        "haymarket",
+        "monument",
+        "central-station",
+        "gateshead",
+        "bend-885-1035",
+        "gateshead-stadium",
+        "felling",
+        "heworth-metro",
+        "bend-1221-1035",
+        "bend-1267-989",
+        "pelaw-yellow",
+        "hebburn",
+        "jarrow",
+        "bede",
+        "simonside",
+        "tyne-dock",
+        "chichester",
+        "south-shields"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "WM",
+      "stops": [
+        "pelaw-proposed",
+        "follingsby",
+        "washington-north",
+        "washington-south",
+        "penshaw",
+        "south-hylton"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "WM",
+      "stops": [
+        "northumberland-park-cobalt",
+        "bend-1532-483",
+        "bend-1582-533",
+        "cobalt",
+        "silverlink",
+        "percy-main-cobalt"
+      ],
+      "skip": [],
+      "status": "vision"
+    },
+    {
+      "line": "TT",
+      "stops": [
+        "st-james",
+        "westgate",
+        "benwell",
+        "bend-585-791",
+        "scotswood",
+        "bend-585-905",
+        "bend-650-970",
+        "metrocentre",
+        "bend-650-1095",
+        "team-valley",
+        "lamesley",
+        "bend-847-1095",
+        "gateshead-tram"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "TT",
+      "stops": [
+        "thornaby-tram",
+        "teesside-park-tram",
+        "middlesbrough-tram",
+        "middlehaven",
+        "teesport-parkway-tram"
+      ],
+      "skip": [],
+      "status": "open"
+    }
+  ],
+  "links": [
+    [
+      "central-station",
+      "newcastle-tyne",
+      "internal"
+    ],
+    [
+      "newcastle-tyne",
+      "newcastle",
+      "internal"
+    ],
+    [
+      "monument",
+      "monument-ew",
+      "internal"
+    ],
+    [
+      "gateshead-tram",
+      "gateshead",
+      "internal"
+    ],
+    [
+      "heworth-rail",
+      "heworth-metro",
+      "internal"
+    ],
+    [
+      "pelaw-yellow",
+      "pelaw",
+      "internal"
+    ],
+    [
+      "pelaw",
+      "pelaw-proposed",
+      "internal"
+    ],
+    [
+      "northumberland-park-rail",
+      "northumberland-park-metro",
+      "internal"
+    ],
+    [
+      "northumberland-park-metro",
+      "northumberland-park-cobalt",
+      "internal"
+    ],
+    [
+      "percy-main",
+      "percy-main-cobalt",
+      "internal"
+    ],
+    [
+      "sunderland-metro",
+      "sunderland",
+      "internal"
+    ],
+    [
+      "sunderland",
+      "sunderland-gc",
+      "internal"
+    ],
+    [
+      "ferryhill",
+      "ferryhill-east",
+      "internal"
+    ],
+    [
+      "hartlepool",
+      "hartlepool-ts",
+      "internal"
+    ],
+    [
+      "billingham",
+      "billingham-port",
+      "internal"
+    ],
+    [
+      "stockton-stillington",
+      "stockton",
+      "internal"
+    ],
+    [
+      "eaglescliffe",
+      "eaglescliffe-north",
+      "internal"
+    ],
+    [
+      "thornaby-tram",
+      "thornaby",
+      "internal"
+    ],
+    [
+      "thornaby",
+      "thornaby-dc",
+      "internal"
+    ],
+    [
+      "thornaby-dc",
+      "thornaby-south",
+      "internal"
+    ],
+    [
+      "teesside-park-tram",
+      "teesside-park",
+      "internal"
+    ],
+    [
+      "middlesbrough-tram",
+      "middlesbrough",
+      "internal"
+    ],
+    [
+      "middlesbrough",
+      "middlesbrough-dc",
+      "internal"
+    ],
+    [
+      "middlesbrough-dc",
+      "middlesbrough-lner",
+      "internal"
+    ],
+    [
+      "teesport-parkway-tram",
+      "teesport-parkway",
+      "internal"
+    ],
+    [
+      "darlington",
+      "darlington-east",
+      "internal"
+    ],
+    [
+      "manors-rail",
+      "manors-metro",
+      "walk"
+    ],
+    [
+      "bishop-auckland",
+      "bishop-auckland-west",
+      "walk"
+    ],
+    [
+      "northallerton",
+      "northallerton-west",
+      "walk"
+    ]
+  ],
+  "water": [
+    {
+      "id": "north-sea-durham-coast",
+      "name": "North Sea & Durham Coast",
+      "kind": "river",
+      "width": 32,
+      "radius": 44,
+      "points": [
+        [
+          2120,
+          45
+        ],
+        [
+          2120,
+          325
+        ],
+        [
+          2080,
+          365
+        ],
+        [
+          2080,
+          790
+        ],
+        [
+          2155,
+          865
+        ],
+        [
+          2155,
+          1025
+        ],
+        [
+          2085,
+          1095
+        ],
+        [
+          2085,
+          1508
+        ],
+        [
+          2145,
+          1568
+        ],
+        [
+          2545,
+          1568
+        ],
+        [
+          2675,
+          1698
+        ],
+        [
+          2675,
+          2170
+        ]
+      ],
+      "labels": [
+        {
+          "text": "North Sea",
+          "x": 2120,
+          "y": 175,
+          "angle": 90,
+          "size": 13.0
+        },
+        {
+          "text": "Durham Coast",
+          "x": 2085,
+          "y": 1295,
+          "angle": 90,
+          "size": 12.5
+        },
+        {
+          "text": "Tees Bay",
+          "x": 2335,
+          "y": 1568,
+          "angle": 0,
+          "size": 12.0
+        },
+        {
+          "text": "North Sea",
+          "x": 2675,
+          "y": 1915,
+          "angle": 90,
+          "size": 13.0
+        }
+      ]
+    },
+    {
+      "id": "river-tyne",
+      "name": "River Tyne",
+      "kind": "river",
+      "width": 16,
+      "radius": 38,
+      "points": [
+        [
+          150,
+          940
+        ],
+        [
+          740,
+          940
+        ],
+        [
+          765,
+          965
+        ],
+        [
+          1145,
+          965
+        ],
+        [
+          1220,
+          890
+        ],
+        [
+          2155,
+          890
+        ]
+      ],
+      "label": {
+        "text": "River Tyne",
+        "x": 420,
+        "y": 940,
+        "angle": 0,
+        "size": 12.0
+      }
+    },
+    {
+      "id": "river-wear",
+      "name": "River Wear",
+      "kind": "river",
+      "width": 13,
+      "radius": 35,
+      "points": [
+        [
+          835,
+          1280
+        ],
+        [
+          895,
+          1340
+        ],
+        [
+          1080,
+          1340
+        ],
+        [
+          1219,
+          1201
+        ],
+        [
+          2085,
+          1201
+        ]
+      ],
+      "label": {
+        "text": "River Wear",
+        "x": 1645,
+        "y": 1201,
+        "angle": 0,
+        "size": 11.2
+      }
+    },
+    {
+      "id": "river-tees",
+      "name": "River Tees",
+      "kind": "river",
+      "width": 14,
+      "radius": 38,
+      "points": [
+        [
+          835,
+          1765
+        ],
+        [
+          1195,
+          1765
+        ],
+        [
+          1358,
+          1602
+        ],
+        [
+          2051,
+          1602
+        ],
+        [
+          2085,
+          1568
+        ],
+        [
+          2145,
+          1568
+        ]
+      ],
+      "label": {
+        "text": "River Tees",
+        "x": 1085,
+        "y": 1765,
+        "angle": 0,
+        "size": 11.8
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "cumbria-northumberland",
+      "points": [
+        [
+          95,
+          910
+        ],
+        [
+          95,
+          1125
+        ],
+        [
+          135,
+          1165
+        ],
+        [
+          135,
+          1280
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "CUMBRIA",
+          "x": 48,
+          "y": 1055,
+          "angle": 0,
+          "size": 11.0
+        }
+      ]
+    },
+    {
+      "id": "northumberland-tyne-wear",
+      "points": [
+        [
+          567,
+          1162
+        ],
+        [
+          567,
+          932
+        ],
+        [
+          130,
+          495
+        ],
+        [
+          130,
+          415
+        ],
+        [
+          160,
+          385
+        ],
+        [
+          960,
+          385
+        ],
+        [
+          980,
+          365
+        ],
+        [
+          2080,
+          365
+        ]
+      ],
+      "radius": 38,
+      "labels": [
+        {
+          "text": "NORTHUMBERLAND",
+          "x": 1245,
+          "y": 120,
+          "angle": 0,
+          "size": 12.4
+        },
+        {
+          "text": "TYNE AND WEAR",
+          "x": 1390,
+          "y": 615,
+          "angle": 0,
+          "size": 12.4
+        }
+      ]
+    },
+    {
+      "id": "tyne-wear-county-durham",
+      "points": [
+        [
+          567,
+          1162
+        ],
+        [
+          936,
+          1162
+        ],
+        [
+          976,
+          1122
+        ],
+        [
+          1175,
+          1122
+        ],
+        [
+          1295,
+          1242
+        ],
+        [
+          1295,
+          1290
+        ],
+        [
+          1312,
+          1307
+        ],
+        [
+          2085,
+          1307
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "COUNTY DURHAM",
+          "x": 450,
+          "y": 1245,
+          "angle": 0,
+          "size": 12.2
+        }
+      ]
+    },
+    {
+      "id": "county-durham-tees-valley",
+      "points": [
+        [
+          565,
+          1632
+        ],
+        [
+          1166,
+          1632
+        ],
+        [
+          1320,
+          1478
+        ],
+        [
+          1320,
+          1400
+        ],
+        [
+          2085,
+          1400
+        ]
+      ],
+      "radius": 36,
+      "labels": [
+        {
+          "text": "TEES VALLEY",
+          "x": 2180,
+          "y": 1820,
+          "angle": 0,
+          "size": 12.2
+        }
+      ]
+    },
+    {
+      "id": "tees-valley-north-yorkshire",
+      "points": [
+        [
+          120,
+          1915
+        ],
+        [
+          1185,
+          1915
+        ],
+        [
+          1237,
+          1967
+        ],
+        [
+          2675,
+          1967
+        ]
+      ],
+      "radius": 38,
+      "labels": [
+        {
+          "text": "NORTH YORKSHIRE",
+          "x": 1495,
+          "y": 2030,
+          "angle": 0,
+          "size": 12.4
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Nexus Metro & Local Rail Strategy / MetroFutures (Washington, Cobalt & West End)",
+      "https://www.nexus.org.uk/metro"
+    ],
+    [
+      "Newcastle West End tram / light-rail campaign & Project Orpheus legacy",
+      "https://www.bylinesnetwork.org/north-east/plea-to-revive-plan-for-metro-or-trams-to-newcastle-west-end/"
+    ],
+    [
+      "North East Combined Authority — Leamside Line, Washington Metro Loop & Northumberland Line Ph. 2",
+      "https://www.northeast-ca.gov.uk/"
+    ],
+    [
+      "Tees Valley Combined Authority — Teesside Park, Nunthorpe Parkway & Teesworks connectivity",
+      "https://teesvalley-ca.gov.uk/"
+    ],
+    [
+      "Railfuture North East — Stillington Line, Ferryhill, West Cornforth & Gilsland campaigns",
+      "https://www.railfuture.org.uk/North-East"
+    ],
+    [
+      "East Cleveland / Boulby line passenger reopening campaign (Saltburn–Loftus–Boulby)",
+      "https://www.eskvalleyrailway.co.uk/"
+    ],
+    [
+      "North Yorkshire Moors, Wensleydale (to Garsdale) & Weardale (to Eastgate) heritage railways",
+      "https://www.nymr.co.uk/"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": [
+    "2050 Full Build-Out Vision: today's network stays in classic solid heavy-rail and hollow-double Metro strokes, while 2050 built-out heavy-rail & Metro additions carry a pastel-tinted core ('vision') and new street-running / hybrid Tram-Train corridors use TfL's three-rail triple line ('triple') in DLR turquoise (#00a4a7).",
+    "Heavy-rail reopenings & infills: Leamside & Stillington (Jubilee slate #475569) links Pelaw, Follingsby, Washington, Penshaw, Fencehouses, Durham (Belmont), Shincliffe, and reopened Ferryhill (ECML interchange) with branches to Darlington and via West Cornforth, Sedgefield Parkway, and Stillington into Stockton, Thornaby, and Middlesbrough. East Cleveland extends TS brown from Saltburn through Brotton, Skinningrove, and Loftus to Boulby; Nunthorpe Parkway becomes the new Middlesbrough suburban turnback; Teesside Airport (+ airport badge), Teesside Park, Teesport Parkway (former British Steel Redcar), Gilsland, and Easington (+ Horden & Peterlee) are open; Billingham gains a piped eco-shuttle to Port Clarence & Seal Sands Nature Reserve.",
+    "Metro, Tram-Train & Heritage: Metro Pink Line (#db2777) delivers the Washington Metro Loop (interchanging with Leamside at Penshaw over Victoria Viaduct) and the Cobalt & Silverlink North Tyneside Inner Loop; Metro Green extends west to Ponteland. Tram-Train (#00a4a7 triple-line) serves Newcastle's West End (St James – Westgate – Benwell – Scotswood) across to Metrocentre, Team Valley, Lamesley, and Gateshead, plus Teesside's Dockside chord (Thornaby – Teesside Park – Middlesbrough – street-running Middlehaven – Teesport Parkway). NYMR, Wensleydale (built out to Garsdale), and Weardale (built out to Eastgate) remain piped seasonal heritage railways."
+  ],
+  "limitedNote": "e.g. Sunday only, eco-shuttle or seasonal"
+}
