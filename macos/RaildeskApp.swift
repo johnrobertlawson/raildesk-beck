@@ -570,7 +570,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
     // MARK: Native Menu Bar
 
     private func sendMenuAction(_ cmd: String) {
-        if cmd == "new" || cmd == "greater-manchester" || cmd == "strathclyde" || cmd == "tyne-wear-tees" || cmd == "junction" {
+        if cmd == "new" || cmd == "greater-manchester" || cmd == "strathclyde" || cmd == "tyne-wear-tees" || cmd == "tyne-wear-tees-2050" || cmd == "okc-norman-past" || cmd == "okc-norman" || cmd == "okc-norman-2060" || cmd == "junction" {
             currentFileURL = nil
         }
         webView.evaluateJavaScript("window.railAPI && window.railAPI.menuAction('\(cmd)');")
@@ -611,6 +611,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKSc
         fileMenu.addItem(makeItem("Load Greater Manchester Rail & Metrolink", cmd: "greater-manchester"))
         fileMenu.addItem(makeItem("Load Strathclyde Rail Starter", cmd: "strathclyde"))
         fileMenu.addItem(makeItem("Load Tyne-Wear-Tees Rail & Metro", cmd: "tyne-wear-tees"))
+        fileMenu.addItem(makeItem("Load Tyne-Wear-Tees 2050 Vision", cmd: "tyne-wear-tees-2050"))
+        fileMenu.addItem(makeItem("Load OKC–Norman Historic Rail & Interurban", cmd: "okc-norman-past"))
+        fileMenu.addItem(makeItem("Load OKC–Norman Rail, Transit & Freight", cmd: "okc-norman"))
+        fileMenu.addItem(makeItem("Load OKC–Norman 2060 Vision", cmd: "okc-norman-2060"))
         fileMenu.addItem(makeItem("Load Exchange Junction Study", cmd: "junction"))
         fileMenu.addItem(.separator())
         fileMenu.addItem(makeItem("Save Project", cmd: "save", key: "s"))

@@ -327,6 +327,22 @@ async function loadPreset(id) {
     const resp = await fetch('tyne-wear-tees.json');
     if (!resp.ok) throw new Error('Could not load tyne-wear-tees.json');
     proj = await resp.json();
+  } else if (id === 'tyne-wear-tees-2050') {
+    const resp = await fetch('tyne-wear-tees-2050.json');
+    if (!resp.ok) throw new Error('Could not load tyne-wear-tees-2050.json');
+    proj = await resp.json();
+  } else if (id === 'okc-norman-past') {
+    const resp = await fetch('okc-norman-past.json');
+    if (!resp.ok) throw new Error('Could not load okc-norman-past.json');
+    proj = await resp.json();
+  } else if (id === 'okc-norman') {
+    const resp = await fetch('okc-norman.json');
+    if (!resp.ok) throw new Error('Could not load okc-norman.json');
+    proj = await resp.json();
+  } else if (id === 'okc-norman-2060') {
+    const resp = await fetch('okc-norman-2060.json');
+    if (!resp.ok) throw new Error('Could not load okc-norman-2060.json');
+    proj = await resp.json();
   } else if (id === 'junction') {
     proj = makeJunctionStudy();
   } else {
@@ -341,8 +357,12 @@ async function loadPreset(id) {
       ? 'manchester-piccadilly'
       : id === 'strathclyde' && P.stations['partick']
       ? 'partick'
-      : id === 'tyne-wear-tees' && P.stations['newcastle']
+      : (id === 'tyne-wear-tees' || id === 'tyne-wear-tees-2050') && P.stations['newcastle']
       ? 'newcastle'
+      : (id === 'okc-norman' || id === 'okc-norman-2060') && P.stations['santa-fe-depot']
+      ? 'santa-fe-depot'
+      : id === 'okc-norman-past' && P.stations['okc-santa-fe-depot']
+      ? 'okc-santa-fe-depot'
       : null;
   if ($('preset') && [...$('preset').options].some(o => o.value === id)) {
     $('preset').value = id;
@@ -717,7 +737,7 @@ $('bSaveLine').onclick = guard(() => {
   const color = $('bLineColor').value.toLowerCase();
   if (!lid) throw new Error('Enter a short line code (e.g. NC).');
   checkpoint();
-  P.lines[lid] = { name, color };
+  P.lines[lid] = { ...(P.lines[lid] || {}), name, color };
   refresh();
   syncBuilderPane();
   message(`Saved line family ${lid} (${name}).`);
@@ -1025,6 +1045,10 @@ window.railAPI = {
     else if (cmd === 'greater-manchester') loadPreset('greater-manchester');
     else if (cmd === 'strathclyde') loadPreset('strathclyde');
     else if (cmd === 'tyne-wear-tees') loadPreset('tyne-wear-tees');
+    else if (cmd === 'tyne-wear-tees-2050') loadPreset('tyne-wear-tees-2050');
+    else if (cmd === 'okc-norman-past') loadPreset('okc-norman-past');
+    else if (cmd === 'okc-norman') loadPreset('okc-norman');
+    else if (cmd === 'okc-norman-2060') loadPreset('okc-norman-2060');
     else if (cmd === 'junction') loadPreset('junction');
     else if (cmd === 'open') $('open').click();
     else if (cmd === 'save') saveProjectJSON(false);

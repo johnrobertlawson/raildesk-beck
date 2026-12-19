@@ -15,7 +15,11 @@ REF_PDF="$ROOT/reference/strathclyde.pdf"
 echo "==> [1/6] Compiling starters & running test suites…"
 python3 build_starter.py
 python3 build_tyne_wear_tees.py
+python3 build_tyne_wear_tees_2050.py
 python3 build_greater_manchester.py
+python3 build_okc_norman_past.py
+python3 build_okc_norman.py
+python3 build_okc_norman_2060.py
 python3 -m unittest test_railmap.py
 if command -v node >/dev/null 2>&1; then
   node test_web.js
@@ -74,6 +78,10 @@ echo "==> [6/6] Rendering single-sheet A3 reference PDFs…"
 mkdir -p "$(dirname "$REF_PDF")"
 python3 "$ROOT/railmap.py" render "$ROOT/web/strathclyde.json" "$REF_PDF"
 python3 "$ROOT/railmap.py" render "$ROOT/web/tyne-wear-tees.json" "$ROOT/reference/tyne-wear-tees.pdf"
+python3 "$ROOT/railmap.py" render "$ROOT/web/tyne-wear-tees-2050.json" "$ROOT/reference/tyne-wear-tees-2050.pdf"
 python3 "$ROOT/railmap.py" render "$ROOT/web/greater-manchester.json" "$ROOT/reference/greater-manchester.pdf"
-echo "    Reference PDFs: $REF_PDF, $ROOT/reference/tyne-wear-tees.pdf, $ROOT/reference/greater-manchester.pdf"
+python3 "$ROOT/railmap.py" render "$ROOT/web/okc-norman-past.json" "$ROOT/reference/okc-norman-past.pdf"
+python3 "$ROOT/railmap.py" render "$ROOT/web/okc-norman.json" "$ROOT/reference/okc-norman.pdf"
+python3 "$ROOT/railmap.py" render "$ROOT/web/okc-norman-2060.json" "$ROOT/reference/okc-norman-2060.pdf"
+echo "    Reference PDFs: $REF_PDF, $ROOT/reference/tyne-wear-tees.pdf, $ROOT/reference/tyne-wear-tees-2050.pdf, $ROOT/reference/greater-manchester.pdf, $ROOT/reference/okc-norman-past.pdf, $ROOT/reference/okc-norman.pdf, $ROOT/reference/okc-norman-2060.pdf"
 echo "==> Build complete!"

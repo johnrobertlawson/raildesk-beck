@@ -20,13 +20,14 @@
     'label',
     'limited',
     'closed',
+    'proposed',
     'badges',
   ];
 
   const VALID_KINDS = new Set(['auto', 'ring', 'arrow', 'via']);
   const VALID_LABELS = new Set(['auto', 'NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S']);
-  const VALID_STATUSES = new Set(['open', 'limited', 'proposal']);
-  const VALID_LINE_STYLES = new Set(['solid', 'double']);
+  const VALID_STATUSES = new Set(['open', 'vision', 'limited', 'proposal']);
+  const VALID_LINE_STYLES = new Set(['solid', 'double', 'triple', 'brt', 'freight']);
   const VALID_ORIENTATIONS = new Set(['landscape', 'portrait', 'square', 'auto']);
   const VALID_LINKS = new Set(['internal', 'walk']);
   const VALID_BADGES = new Set(['airport', 'ferry', 'rail', 'subway']);
@@ -83,6 +84,11 @@
       } else {
         delete s.closed;
       }
+      if (parseBool(s.proposed)) {
+        s.proposed = true;
+      } else {
+        delete s.proposed;
+      }
       const badges = parseBadges(s.badges);
       if (badges.length) {
         s.badges = badges;
@@ -101,10 +107,21 @@
       if (!VALID_LINE_STYLES.has(st)) {
         throw new Error('Invalid line style for ' + lid + ': ' + line.style);
       }
-      if (st === 'double') {
-        line.style = 'double';
+      if (st !== 'solid') {
+        line.style = st;
       } else {
         delete line.style;
+      }
+      if (line.note != null && String(line.note).trim()) {
+        line.note = String(line.note).trim();
+        if (line.noteColor && HEX_RE.test(line.noteColor)) {
+          line.noteColor = line.noteColor.toLowerCase();
+        } else {
+          delete line.noteColor;
+        }
+      } else {
+        delete line.note;
+        delete line.noteColor;
       }
     }
 
@@ -154,6 +171,15 @@
       for (const w of p.water) {
         if (!Array.isArray(w.points) || w.points.length < 2) {
           throw new Error('Each water feature needs at least 2 coordinate points.');
+        }
+      }
+    }
+
+    if (p.boundaries != null) {
+      if (!Array.isArray(p.boundaries)) throw new Error('boundaries layer must be an array.');
+      for (const b of p.boundaries) {
+        if (b.points != null && (!Array.isArray(b.points) || (b.points.length > 0 && b.points.length < 2))) {
+          throw new Error('Each boundary polyline needs at least 2 coordinate points.');
         }
       }
     }
@@ -213,6 +239,7 @@
           s.label || 'auto',
           s.limited ? 'true' : '',
           s.closed ? 'true' : '',
+          s.proposed ? 'true' : '',
           (s.badges || []).join('|'),
         ]
           .map(csvCell)
@@ -223,7 +250,7 @@
     const routeRows = p.routes.map(r => {
       const line = p.lines[r.line];
       const parts = [r.line, line.name, line.color, r.status || 'open'];
-      if (line.style === 'double') parts.push('double');
+      if (line.style && line.style !== 'solid') parts.push(line.style);
       const header = parts.join(' | ');
       const stops = r.stops.map(k => (r.skip?.includes(k) ? '~' : '') + k).join(' > ');
       return header + ' : ' + stops;
@@ -261,6 +288,7 @@
       };
       if (parseBool(rec.limited)) station.limited = true;
       if (parseBool(rec.closed)) station.closed = true;
+      if (parseBool(rec.proposed)) station.proposed = true;
       const badges = parseBadges(rec.badges);
       if (badges.length) station.badges = badges;
 
@@ -298,9 +326,16 @@
       const style = (styleRaw || 'solid').toLowerCase();
 
       if (!lineId || !HEX_RE.test(color) || !VALID_STATUSES.has(status) || !VALID_LINE_STYLES.has(style)) {
-        throw new Error('Check line family, #rrggbb colour, status (open/limited/proposal), and style (solid/double): ' + raw);
+        throw new Error('Check line family, #rrggbb colour, status (open/vision/limited/proposal), and style (solid/double/triple/brt/freight): ' + raw);
       }
-      const lineDef = style === 'double' ? { name, color, style } : { name, color };
+      const lineDef = style !== 'solid' ? { name, color, style } : { name, color };
+      const metaLine = (meta.lineNotes && meta.lineNotes[lineId]) || (meta.lines && meta.lines[lineId]);
+      if (metaLine && metaLine.note) {
+        lineDef.note = String(metaLine.note).trim();
+        if (metaLine.noteColor && HEX_RE.test(metaLine.noteColor)) {
+          lineDef.noteColor = metaLine.noteColor.toLowerCase();
+        }
+      }
       if (
         lines[lineId] &&
         (lines[lineId].color !== lineDef.color ||
@@ -399,8 +434,14 @@
     if (Array.isArray(meta.water) && meta.water.length) {
       assembled.water = cloneProject(meta.water);
     }
+    if (Array.isArray(meta.boundaries) && meta.boundaries.length) {
+      assembled.boundaries = cloneProject(meta.boundaries);
+    }
     if (meta.orientation) {
       assembled.orientation = meta.orientation;
+    }
+    if (meta.limitedNote) {
+      assembled.limitedNote = String(meta.limitedNote).trim();
     }
     return validateProject(assembled);
   }

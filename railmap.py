@@ -33,13 +33,14 @@ CSV_FIELDS = [
     "label",
     "limited",
     "closed",
+    "proposed",
     "badges",
 ]
 
 VALID_KINDS = {"auto", "ring", "arrow", "via"}
 VALID_LABELS = {"auto", "N", "S", "E", "W", "NE", "NW", "SE", "SW"}
-VALID_STATUSES = {"open", "limited", "proposal"}
-VALID_LINE_STYLES = {"solid", "double"}
+VALID_STATUSES = {"open", "vision", "limited", "proposal"}
+VALID_LINE_STYLES = {"solid", "double", "triple", "brt", "freight"}
 VALID_ORIENTATIONS = {"landscape", "portrait", "square", "auto"}
 VALID_LINKS = {"internal", "walk"}
 VALID_BADGES = {"airport", "ferry", "rail", "subway"}
@@ -115,6 +116,9 @@ def normalize_station(station_id: str, raw: dict[str, Any]) -> dict[str, Any]:
     if parse_bool(raw.get("closed")):
         record["closed"] = True
 
+    if parse_bool(raw.get("proposed")):
+        record["proposed"] = True
+
     badges = parse_badges(raw.get("badges"))
     if badges:
         record["badges"] = badges
@@ -150,8 +154,14 @@ def normalize_project(project: dict[str, Any]) -> dict[str, Any]:
         if style not in VALID_LINE_STYLES:
             raise ValueError(f"Invalid line style {style!r} on line {lid!r}")
         entry: dict[str, str] = {"name": str(lraw.get("name") or lid), "color": color.lower()}
-        if style == "double":
-            entry["style"] = "double"
+        if style != "solid":
+            entry["style"] = style
+        note = str(lraw.get("note") or "").strip()
+        if note:
+            entry["note"] = note
+            note_color = str(lraw.get("noteColor") or "").strip()
+            if note_color and HEX_COLOR_RE.fullmatch(note_color):
+                entry["noteColor"] = note_color.lower()
         lines[lid] = entry
 
     routes: list[dict[str, Any]] = []
@@ -195,7 +205,7 @@ def normalize_project(project: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"Invalid page orientation: {ori!r}")
         if ori != "landscape":
             result["orientation"] = ori
-    for extra_key in ("water", "sources", "notes"):
+    for extra_key in ("water", "boundaries", "sources", "notes"):
         if extra_key in project and project[extra_key] is not None:
             result[extra_key] = project[extra_key]
     for key, val in project.items():
@@ -225,6 +235,7 @@ def unpack(project: dict[str, Any], folder: str | Path) -> None:
                 station.get("label", "auto"),
                 "true" if station.get("limited") else "",
                 "true" if station.get("closed") else "",
+                "true" if station.get("proposed") else "",
                 "|".join(station.get("badges", [])),
             ]
             writer.writerow(row)
@@ -233,8 +244,8 @@ def unpack(project: dict[str, Any], folder: str | Path) -> None:
     for route in project["routes"]:
         line = project["lines"][route["line"]]
         parts = [route["line"], line["name"], line["color"], route.get("status", "open")]
-        if line.get("style") == "double":
-            parts.append("double")
+        if line.get("style") and line.get("style") != "solid":
+            parts.append(line["style"])
         header = " | ".join(parts)
         skip_set = set(route.get("skip") or [])
         stops_str = " > ".join(("~" if sid in skip_set else "") + sid for sid in route["stops"])
@@ -246,6 +257,13 @@ def unpack(project: dict[str, Any], folder: str | Path) -> None:
 
     core_keys = {"stations", "lines", "routes", "links"}
     metadata = {k: v for k, v in project.items() if k not in core_keys}
+    line_notes = {
+        lid: {k: v for k, v in ldef.items() if k in ("note", "noteColor")}
+        for lid, ldef in project.get("lines", {}).items()
+        if ldef.get("note")
+    }
+    if line_notes:
+        metadata["lineNotes"] = line_notes
     write_json(out_dir / "metadata.json", metadata)
 
 
@@ -258,6 +276,7 @@ def build(folder: str | Path) -> dict[str, Any]:
     project.setdefault("title", src_dir.name)
     project.setdefault("subtitle", "Custom network  /  schematic study")
     project["version"] = 1
+    meta_line_notes = project.pop("lineNotes", None) or {}
 
     stations: dict[str, dict[str, Any]] = {}
     lines: dict[str, dict[str, str]] = {}
@@ -278,6 +297,7 @@ def build(folder: str | Path) -> dict[str, Any]:
                     "label": (row.get("label") or "auto").strip(),
                     "limited": row.get("limited", ""),
                     "closed": row.get("closed", ""),
+                    "proposed": row.get("proposed", ""),
                     "badges": row.get("badges", ""),
                 }
                 for coord in ("lat", "lon", "x", "y"):
@@ -316,8 +336,13 @@ def build(folder: str | Path) -> dict[str, Any]:
         if not lid or not HEX_COLOR_RE.fullmatch(color) or status not in VALID_STATUSES or style not in VALID_LINE_STYLES:
             raise ValueError(f"Bad colour, status, or style in route header: {header}")
         line_def: dict[str, str] = {"name": name, "color": color}
-        if style == "double":
-            line_def["style"] = "double"
+        if style != "solid":
+            line_def["style"] = style
+        meta_line_note = meta_line_notes.get(lid)
+        if isinstance(meta_line_note, dict) and meta_line_note.get("note"):
+            line_def["note"] = str(meta_line_note["note"]).strip()
+            if meta_line_note.get("noteColor"):
+                line_def["noteColor"] = str(meta_line_note["noteColor"]).strip().lower()
         if lid in lines and lines[lid] != line_def:
             raise ValueError(f"Inconsistent line family definition for {lid!r}")
         lines[lid] = line_def

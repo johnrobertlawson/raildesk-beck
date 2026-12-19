@@ -43,7 +43,7 @@ function roundedPath(points, radius, closeLoop = false) {
     return `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)} L${pts[1][0].toFixed(1)},${pts[1][1].toFixed(1)}` + (closeLoop ? ' Z' : '');
   }
 
-  // Collapse collinear intermediate vertices so fillets sit cleanly on real corners
+  // Collapse collinear intermediate vertices so circular arcs sit cleanly on real corners
   const corners = [pts[0]];
   for (let i = 1; i < pts.length - 1; i++) {
     const u = unitVec(corners.at(-1), pts[i]);
@@ -63,17 +63,26 @@ function roundedPath(points, radius, closeLoop = false) {
       const A = closed[(i - 1 + n) % n];
       const B = closed[i];
       const C = closed[(i + 1) % n];
-      const r = Math.min(
-        radius,
+      const u = unitVec(A, B);
+      const v = unitVec(B, C);
+      const cross = u[0] * v[1] - u[1] * v[0];
+      const dot = u[0] * v[0] + u[1] * v[1];
+      const tanHalf = 1 + dot > 1e-4 ? Math.abs(cross) / (1 + dot) : 0;
+      if (tanHalf < 1e-3) {
+        d += (i === 0 ? `M${B[0].toFixed(1)},${B[1].toFixed(1)}` : ` L${B[0].toFixed(1)},${B[1].toFixed(1)}`);
+        continue;
+      }
+      const t = Math.min(
+        radius * tanHalf,
         Math.hypot(B[0] - A[0], B[1] - A[1]) * 0.45,
         Math.hypot(C[0] - B[0], C[1] - B[1]) * 0.45
       );
-      const u = unitVec(A, B);
-      const v = unitVec(B, C);
-      const pIn = [B[0] - u[0] * r, B[1] - u[1] * r];
-      const pOut = [B[0] + v[0] * r, B[1] + v[1] * r];
-      d += (i === 0 ? `M${pIn[0].toFixed(1)},${pIn[1].toFixed(1)}` : ` L${pIn[0].toFixed(1)},${pIn[1].toFixed(1)}`);
-      d += ` Q${B[0].toFixed(1)},${B[1].toFixed(1)} ${pOut[0].toFixed(1)},${pOut[1].toFixed(1)}`;
+      const rArc = t / tanHalf;
+      const sweep = cross > 0 ? 1 : 0;
+      const pIn = [B[0] - u[0] * t, B[1] - u[1] * t];
+      const pOut = [B[0] + v[0] * t, B[1] + v[1] * t];
+      d += (i === 0 ? `M${pIn[0].toFixed(2)},${pIn[1].toFixed(2)}` : ` L${pIn[0].toFixed(2)},${pIn[1].toFixed(2)}`);
+      d += ` A${rArc.toFixed(2)},${rArc.toFixed(2)} 0 0 ${sweep} ${pOut[0].toFixed(2)},${pOut[1].toFixed(2)}`;
     }
     return d + ' Z';
   }
@@ -83,15 +92,24 @@ function roundedPath(points, radius, closeLoop = false) {
     const A = corners[i - 1];
     const B = corners[i];
     const C = corners[i + 1];
-    const r = Math.min(
-      radius,
-      Math.hypot(B[0] - A[0], B[1] - A[1]) / 2,
-      Math.hypot(C[0] - B[0], C[1] - B[1]) / 2
-    );
     const u = unitVec(A, B);
     const v = unitVec(B, C);
-    d += ` L${(B[0] - u[0] * r).toFixed(1)},${(B[1] - u[1] * r).toFixed(1)}`;
-    d += ` Q${B[0].toFixed(1)},${B[1].toFixed(1)} ${(B[0] + v[0] * r).toFixed(1)},${(B[1] + v[1] * r).toFixed(1)}`;
+    const cross = u[0] * v[1] - u[1] * v[0];
+    const dot = u[0] * v[0] + u[1] * v[1];
+    const tanHalf = 1 + dot > 1e-4 ? Math.abs(cross) / (1 + dot) : 0;
+    if (tanHalf < 1e-3) {
+      d += ` L${B[0].toFixed(1)},${B[1].toFixed(1)}`;
+      continue;
+    }
+    const maxPrev = Math.hypot(B[0] - A[0], B[1] - A[1]) * (i === 1 ? 0.90 : 0.48);
+    const maxNext = Math.hypot(C[0] - B[0], C[1] - B[1]) * (i === corners.length - 2 ? 0.90 : 0.48);
+    const t = Math.min(radius * tanHalf, maxPrev, maxNext);
+    const rArc = t / tanHalf;
+    const sweep = cross > 0 ? 1 : 0;
+    const pIn = [B[0] - u[0] * t, B[1] - u[1] * t];
+    const pOut = [B[0] + v[0] * t, B[1] + v[1] * t];
+    d += ` L${pIn[0].toFixed(2)},${pIn[1].toFixed(2)}`;
+    d += ` A${rArc.toFixed(2)},${rArc.toFixed(2)} 0 0 ${sweep} ${pOut[0].toFixed(2)},${pOut[1].toFixed(2)}`;
   }
   const end = corners.at(-1);
   return d + ` L${end[0].toFixed(1)},${end[1].toFixed(1)}`;
@@ -140,37 +158,113 @@ function renderBadgeGlyph(kind, x, y, size) {
   return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)})">${inner}</g>`;
 }
 
+function tintHex(hex, whiteMix = 0.54) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return '#cbd5e1';
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  const mix = c => Math.round(c + (255 - c) * whiteMix).toString(16).padStart(2, '0');
+  return `#${mix(r)}${mix(g)}${mix(b)}`;
+}
+
 function drawStatusTrack(pathD, color, width, status, opacityAttr = '', lineStyle = 'solid') {
   if (status === 'proposal') {
-    // Classic Tube "under construction / proposed" dashed corridor
-    const dashOn = (width * 1.65).toFixed(2);
-    const dashOff = (width * 1.15).toFixed(2);
+    // Classic Paul Garbutt / TfL Tube "under construction / proposed" motif (Option A):
+    // crisp pecked parallel hollow rails (= = = =) that stay architectural around concentric arcs.
+    const dashOn = (width * 1.45).toFixed(2);
+    const dashOff = (width * 0.85).toFixed(2);
+    if (lineStyle === 'brt') {
+      // Proposed Bus Rapid Transit: pecked roadway band with fine dashed white centreline
+      const brtOn = (width * 1.85).toFixed(2);
+      const brtOff = (width * 0.85).toFixed(2);
+      const stripeOn = (width * 0.72).toFixed(2);
+      const stripeOff = (width * 0.56).toFixed(2);
+      return (
+        `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 0.88).toFixed(2)}" stroke-dasharray="${brtOn} ${brtOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+        `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.21).toFixed(2)}" stroke-dasharray="${stripeOn} ${stripeOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+      );
+    }
+    if (lineStyle === 'triple') {
+      return (
+        `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 1.06).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+        `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.62).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+        `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 0.22).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+      );
+    }
     if (lineStyle === 'double') {
-      // Proposed Metro / DLR: dashed double parallel line
+      // Proposed Metro / Streetcar / Light Rail: pecked hollow parallel rails
       return (
         `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${width.toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+        `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.56).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+      );
+    }
+    if (lineStyle === 'freight') {
+      return (
+        `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 0.82).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
         `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.44).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
       );
     }
-    return `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 0.88).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`;
+    // Proposed Heavy Rail: classic Garbutt pecked parallel hollow rails
+    return (
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 0.96).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.54).toFixed(2)}" stroke-dasharray="${dashOn} ${dashOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+    );
   }
   if (status === 'limited') {
     // Classic Tube Aldwych / Woodford-Hainault "piped" chequered motif:
     // continuous coloured outer rails framing alternating solid colour and white rectangular cells.
-    const innerWhite = (width * 0.50).toFixed(2);
-    const innerDashW = (width * 0.52).toFixed(2);
-    const dashLen = (width * 1.38).toFixed(2);
+    const lw = lineStyle === 'freight' ? width * 0.84 : lineStyle === 'brt' ? width * 0.88 : width;
+    const innerWhite = (lw * 0.50).toFixed(2);
+    const innerDashW = (lw * 0.52).toFixed(2);
+    const dashLen = (lw * 1.38).toFixed(2);
     return (
-      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${lw.toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
       `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${innerWhite}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
       `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${innerDashW}" stroke-dasharray="${dashLen} ${dashLen}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
     );
   }
+  if (lineStyle === 'brt') {
+    // Bus Rapid Transit (Option 1): continuous roadway band with crisp dashed white lane-stripe centreline
+    const bw = (width * 0.88).toFixed(2);
+    const stripeOn = (width * 1.10).toFixed(2);
+    const stripeOff = (width * 0.82).toFixed(2);
+    if (status === 'vision') {
+      return (
+        `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${bw}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+        `<path d="${pathD}" fill="none" stroke="${tintHex(color, 0.52)}" stroke-width="${(width * 0.54).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+        `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.20).toFixed(2)}" stroke-dasharray="${stripeOn} ${stripeOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+      );
+    }
+    return (
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${bw}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.21).toFixed(2)}" stroke-dasharray="${stripeOn} ${stripeOff}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+    );
+  }
+  if (lineStyle === 'freight') {
+    // Muted freight railroad corridor: slimmer crisp solid rail stroke (equal citizen without overwhelming passenger lines)
+    return `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 0.82).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"${opacityAttr}/>`;
+  }
+  if (lineStyle === 'triple') {
+    // Classic TfL 3-rail triple line for Tram-Train / street-running corridors
+    return (
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 1.06).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.62).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${(width * 0.24).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+    );
+  }
   if (lineStyle === 'double') {
-    // Classic Tube DLR / Overground / Metro double parallel line (hollow white core)
+    // Classic Tube DLR / Overground / Metro / Streetcar double parallel line (pure white hollow core, or soft pastel blush for vision extensions)
+    const coreColor = status === 'vision' ? tintHex(color, 0.78) : '#ffffff';
     return (
       `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
-      `<path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="${(width * 0.44).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+      `<path d="${pathD}" fill="none" stroke="${coreColor}" stroke-width="${(width * 0.42).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
+    );
+  }
+  if (status === 'vision') {
+    // Vision built-out heavy-rail corridor: saturated outer rails framing a crisp pastel-tinted core
+    return (
+      `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="${width.toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>` +
+      `<path d="${pathD}" fill="none" stroke="${tintHex(color, 0.62)}" stroke-width="${(width * 0.48).toFixed(2)}" stroke-linejoin="round" stroke-linecap="butt"${opacityAttr}/>`
     );
   }
   // Regular open heavy-rail route
@@ -216,7 +310,11 @@ function makeMap(P, opts = true) {
   const activeRoutes = P.routes.filter(r => options.proposals || r.status !== 'proposal');
   const pos = id => [+S[id].x, +S[id].y];
   const lineColor = lid => (/^#[0-9a-f]{6}$/i.test(L[lid]?.color) ? L[lid].color : '#26455b');
-  const lineStyle = lid => (L[lid]?.style === 'double' ? 'double' : 'solid');
+  const lineStyle = lid => {
+    const st = L[lid]?.style;
+    return st === 'double' || st === 'triple' || st === 'brt' || st === 'freight' ? st : 'solid';
+  };
+  const statusOrder = { proposal: 0, limited: 1, vision: 2, open: 3 };
 
   const seen = new Map();
   const calls = new Map();
@@ -241,9 +339,9 @@ function makeMap(P, opts = true) {
       if (S[a].x > S[b].x || (S[a].x === S[b].x && S[a].y > S[b].y)) [a, b] = [b, a];
       const key = JSON.stringify([a, b]);
       if (!edges.has(key)) edges.set(key, { a, b, lines: {} });
-      // Prefer 'open' over 'limited' over 'proposal' if same line appears twice on an edge
+      // Prefer 'open' over 'vision' over 'limited' over 'proposal' if same line appears twice on an edge
       const prev = edges.get(key).lines[r.line];
-      if (!prev || st === 'open' || (st === 'limited' && prev === 'proposal')) {
+      if (!prev || statusOrder[st] > statusOrder[prev]) {
         edges.get(key).lines[r.line] = st;
       }
     }
@@ -262,15 +360,16 @@ function makeMap(P, opts = true) {
   const baseSpanH = Math.max(520, rawMaxY - rawMinY);
   const geomSpan = Math.sqrt(baseSpanW * baseSpanH);
   const scale = Math.max(0.74, Math.min(1.06, geomSpan / 1900));
-  const f = 15.0 * scale;
-  const w = 7.2 * scale;
+  const f = 14.8 * scale;
+  const w = 6.4 * scale;
+  const whiteGap = 3.6 * scale; // Balanced Tube-style whitespace between parallel lines (keeps freight/BRT & 2-track O rings cohesive)
+  const gap = w + whiteGap; // 10.0 * scale center-to-center parallel lane spacing
   const R = 8.4 * scale;
-  const gap = w + 1.45 * scale;
-  const cornerRadius = 25 * scale;
-  const ringInner = R * 0.88; // ~2.05x track width inner white diameter (Feb 2000 Tube proportions)
-  const ringOuter = ringInner + 3.4 * scale; // ~3.0x track width outer diameter
-  const dumbbellBlack = 13.8 * scale; // Pinched Beck barbell waist
-  const dumbbellWhite = 7.0 * scale;
+  const cornerRadius = 26 * scale; // Constant physical circular arc radius for both 45° and 90° bends
+  const ringInner = 7.3 * scale; // ~2.3x track width inner white diameter (Feb 2000 Tube proportions)
+  const ringOuter = 10.6 * scale; // ~3.3x track width outer diameter; cleanly encloses 1–2 parallel tracks
+  const dumbbellBlack = 13.4 * scale; // Pinched Beck barbell waist
+  const dumbbellWhite = 6.8 * scale;
 
   const txt = (x, y, text, size = f, bold = false, anchor = 'start', fill = '#13293d', extra = '') =>
     `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="${anchor}" font-family="${FONT_STACK}" font-size="${size.toFixed(2)}" font-weight="${bold ? '600' : '400'}" fill="${fill}"${extra}>${esc(text)}</text>`;
@@ -303,7 +402,7 @@ function makeMap(P, opts = true) {
     const pa = pos(e.a);
     const pb = pos(e.b);
     let score = 0;
-    let count = 0;
+    let weightSum = 0;
 
     for (const r of activeRoutes) {
       if (r.line !== lid) continue;
@@ -323,8 +422,9 @@ function makeMap(P, opts = true) {
           const dy = q[1] - pStart[1];
           const len = Math.hypot(dx, dy);
           if (len > 0.5) {
-            score += ((dx * nStart[0] + dy * nStart[1]) / len) / step;
-            count++;
+            const wt = 1 / step;
+            score += ((dx * nStart[0] + dy * nStart[1]) / len) * wt;
+            weightSum += wt;
           }
         }
         for (let step = 1; step <= 4; step++) {
@@ -335,18 +435,24 @@ function makeMap(P, opts = true) {
           const dy = q[1] - pEnd[1];
           const len = Math.hypot(dx, dy);
           if (len > 0.5) {
-            score += ((dx * nEnd[0] + dy * nEnd[1]) / len) / step;
-            count++;
+            const wt = 1 / step;
+            score += ((dx * nEnd[0] + dy * nEnd[1]) / len) * wt;
+            weightSum += wt;
           }
         }
       }
     }
-    return count ? score / count : 0;
+    return weightSum ? score / weightSum : 0;
   };
 
   for (const e of edges.values()) {
+    e.prefSpread = 0;
+    e.prefs = new Map();
     if (e.order.length > 1) {
       const prefs = new Map(e.order.map(lid => [lid, lateralPref(e, lid)]));
+      e.prefs = prefs;
+      const vals = [...prefs.values()];
+      e.prefSpread = Math.max(...vals) - Math.min(...vals);
       e.order.sort((a, b) => {
         const diff = prefs.get(a) - prefs.get(b);
         return Math.abs(diff) > 1e-4 ? diff : lineRank(a) - lineRank(b);
@@ -364,7 +470,9 @@ function makeMap(P, opts = true) {
   };
 
   const visitedEdges = new Set();
-  const bfsSeeds = [...edges.values()].filter(e => e.ps.length > 1 && e.order.length > 1).sort((a, b) => b.order.length - a.order.length);
+  const bfsSeeds = [...edges.values()]
+    .filter(e => e.ps.length > 1 && e.order.length > 1)
+    .sort((a, b) => b.order.length - a.order.length || b.prefSpread - a.prefSpread);
   for (const start of bfsSeeds) {
     if (visitedEdges.has(start)) continue;
     visitedEdges.add(start);
@@ -413,8 +521,7 @@ function makeMap(P, opts = true) {
     }
   }
 
-  // Straight-line lane alignment: shift wider bundles where a straight trunk continues collinearly
-  // so through-running lines never jog sideways when branches join or leave.
+  // Precompute straight-through collinear transitions for both bundle contiguity and trunk shift alignment
   const routesPassStraight = new Set();
   for (const r of activeRoutes) {
     for (let i = 1; i + 1 < r.stops.length; i++) {
@@ -425,8 +532,6 @@ function makeMap(P, opts = true) {
       const d1 = unitVec(pos(a), pos(v));
       const d2 = unitVec(pos(v), pos(b));
       if (d1[0] * d2[0] + d1[1] * d2[1] > 0.99) {
-        const e1 = a < v || (S[a].x === S[v].x && S[a].y < S[v].y) ? [a, v] : [v, a];
-        const e2 = v < b || (S[v].x === S[b].x && S[v].y < S[b].y) ? [v, b] : [b, v];
         const k1 = JSON.stringify(S[a].x > S[v].x || (S[a].x === S[v].x && S[a].y > S[v].y) ? [v, a] : [a, v]);
         const k2 = JSON.stringify(S[v].x > S[b].x || (S[v].x === S[b].x && S[v].y > S[b].y) ? [b, v] : [v, b]);
         routesPassStraight.add(`${r.line}|${k1}|${k2}`);
@@ -434,9 +539,148 @@ function makeMap(P, opts = true) {
       }
     }
   }
-
   const edgeKeyMap = new Map();
   for (const [k, e] of edges.entries()) edgeKeyMap.set(e, k);
+
+  // Collinear bundle contiguity pass: prevent a zero-preference terminating/starting line (e.g. commuter rail
+  // starting at Edmond and ending at OU Campus) from wedging between two continuing collinear through-lines
+  // (e.g. Amtrak + BNSF) and forcing an avoidable S-jog; then propagate that clean lane order along the corridor.
+  for (const e of edges.values()) {
+    if (e.ps.length !== 2 || e.order.length < 3) continue;
+    const ke = edgeKeyMap.get(e);
+    for (const id of [e.a, e.b]) {
+      const outE = id === e.a ? unitVec(e.ps[0], e.ps[1]) : unitVec(e.ps.at(-1), e.ps.at(-2));
+      for (const fEdge of stationEdges.get(id) || []) {
+        if (fEdge === e || fEdge.ps.length !== 2 || fEdge.order.length >= e.order.length) continue;
+        const outF = id === fEdge.a ? unitVec(fEdge.ps[0], fEdge.ps[1]) : unitVec(fEdge.ps.at(-1), fEdge.ps.at(-2));
+        if (outE[0] * outF[0] + outE[1] * outF[1] > -0.99) continue;
+        const kf = edgeKeyMap.get(fEdge);
+        const shared = e.order.filter(l => fEdge.lines[l] && routesPassStraight.has(`${l}|${ke}|${kf}`));
+        if (shared.length < 2) continue;
+        const sharedSet = new Set(shared);
+        const sharedIdxs = shared.map(l => e.order.indexOf(l));
+        const minIdx = Math.min(...sharedIdxs);
+        const maxIdx = Math.max(...sharedIdxs);
+        if (maxIdx - minIdx + 1 <= shared.length) continue;
+
+        const leftMove = [];
+        const rightMove = [];
+        const middleKeep = [];
+        for (let i = minIdx; i <= maxIdx; i++) {
+          const lid = e.order[i];
+          if (sharedSet.has(lid) || Math.abs(e.prefs?.get(lid) || 0) >= 1e-4) {
+            middleKeep.push(lid);
+          } else if (i - minIdx < maxIdx - i) {
+            leftMove.push(lid);
+          } else {
+            rightMove.push(lid);
+          }
+        }
+        if (leftMove.length || rightMove.length) {
+          e.order = [
+            ...e.order.slice(0, minIdx),
+            ...leftMove,
+            ...middleKeep,
+            ...rightMove,
+            ...e.order.slice(maxIdx + 1),
+          ];
+          e._splitFixed = true;
+        }
+      }
+    }
+  }
+  for (let pass = 0; pass < 24; pass++) {
+    let changed = false;
+    for (const e of edges.values()) {
+      if (!e._splitFixed || e.ps.length !== 2) continue;
+      const ke = edgeKeyMap.get(e);
+      for (const id of [e.a, e.b]) {
+        const outE = id === e.a ? unitVec(e.ps[0], e.ps[1]) : unitVec(e.ps.at(-1), e.ps.at(-2));
+        const le = lateral(e, id);
+        for (const fEdge of stationEdges.get(id) || []) {
+          if (fEdge === e || fEdge.ps.length !== 2 || fEdge.order.length < 3) continue;
+          const outF = id === fEdge.a ? unitVec(fEdge.ps[0], fEdge.ps[1]) : unitVec(fEdge.ps.at(-1), fEdge.ps.at(-2));
+          if (outE[0] * outF[0] + outE[1] * outF[1] > -0.99) continue;
+          const kf = edgeKeyMap.get(fEdge);
+          const zeroShared = fEdge.order.filter(
+            l =>
+              e.lines[l] &&
+              routesPassStraight.has(`${l}|${ke}|${kf}`) &&
+              Math.abs(fEdge.prefs?.get(l) || 0) < 1e-4
+          );
+          if (zeroShared.length < 2) continue;
+          let nF = unitVec(fEdge.ps[0], fEdge.ps[1]);
+          nF = [-nF[1], nF[0]];
+          const rF = [-outF[1], outF[0]];
+          const sgnF = nF[0] * rF[0] + nF[1] * rF[1] >= 0 ? 1 : -1;
+          const slots = [];
+          fEdge.order.forEach((l, idx) => {
+            if (zeroShared.includes(l)) slots.push(idx);
+          });
+          const desired = zeroShared.slice().sort((a, b) => (-le(a) - -le(b)) * sgnF);
+          let diff = false;
+          slots.forEach((slotIdx, i) => {
+            if (fEdge.order[slotIdx] !== desired[i]) {
+              fEdge.order[slotIdx] = desired[i];
+              diff = true;
+            }
+          });
+          if (diff || !fEdge._splitFixed) {
+            fEdge._splitFixed = true;
+            changed = true;
+          }
+        }
+      }
+    }
+    if (!changed) break;
+  }
+
+  // Secondary continuity pass: for symmetric 2-track corridors with zero lateral branch preference
+  // (e.g. EC + TS express on Darlington–Durham–Chester-le-Street–Newcastle), align a single shared
+  // straight-through line to the same side it occupies on an adjacent collinear multi-track bundle
+  // (e.g. EC + NL north of Newcastle) and iterate to convergence so the entire corridor stays parallel
+  // without flipping sides across an interchange O or intermediate stop.
+  for (let pass = 0; pass < 8; pass++) {
+    let changed = false;
+    for (const e of edges.values()) {
+      if (e.ps.length !== 2 || e.order.length !== 2 || e.prefSpread > 1e-4) continue;
+      let flipVotes = 0;
+      for (const id of [e.a, e.b]) {
+        const outE = id === e.a ? unitVec(e.ps[0], e.ps[1]) : unitVec(e.ps.at(-1), e.ps.at(-2));
+        const le = lateral(e, id);
+        for (const fEdge of stationEdges.get(id) || []) {
+          if (fEdge === e || fEdge.ps.length !== 2 || fEdge.order.length < 2) continue;
+          const outF = id === fEdge.a ? unitVec(fEdge.ps[0], fEdge.ps[1]) : unitVec(fEdge.ps.at(-1), fEdge.ps.at(-2));
+          if (outE[0] * outF[0] + outE[1] * outF[1] > -0.99) continue;
+          const shared = e.order.filter(l => fEdge.lines[l]);
+          if (shared.length === 1) {
+            const lid = shared[0];
+            const lf = lateral(fEdge, id);
+            if (Math.abs(lf(lid)) < 1e-4) continue;
+            if (Math.sign(le(lid)) === Math.sign(lf(lid))) flipVotes += 2;
+            else flipVotes -= 2;
+          } else if (shared.length === 2 && fEdge._sideAligned) {
+            const lid = shared[0];
+            const lf = lateral(fEdge, id);
+            if (Math.sign(le(lid)) === Math.sign(lf(lid))) flipVotes += 1;
+            else flipVotes -= 1;
+          }
+        }
+      }
+      if (flipVotes > 0) {
+        e.order.reverse();
+        e._sideAligned = true;
+        changed = true;
+      } else if (flipVotes < 0 && !e._sideAligned) {
+        e._sideAligned = true;
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+
+  // Straight-line lane alignment: shift wider bundles where a straight trunk continues collinearly
+  // so through-running lines never jog sideways when branches join or leave.
   const rawOff = (e, lid) => (e.order.indexOf(lid) - (e.order.length - 1) / 2) * gap;
   const edgeNormal = e => {
     const u = unitVec(e.ps[0], e.ps[1]);
@@ -456,7 +700,7 @@ function makeMap(P, opts = true) {
       for (const id of [e.a, e.b]) {
         const ueIn = id === e.b ? unitVec(e.ps[0], e.ps[1]) : unitVec(e.ps[1], e.ps[0]);
         for (const f of stationEdges.get(id) || []) {
-          if (f === e || f.ps.length !== 2) continue;
+          if (f === e || f.ps.length !== 2 || f.order.length > e.order.length) continue;
           const ufOut = id === f.a ? unitVec(f.ps[0], f.ps[1]) : unitVec(f.ps[1], f.ps[0]);
           if (ueIn[0] * ufOut[0] + ueIn[1] * ufOut[1] <= 0.99) continue;
           const kf = edgeKeyMap.get(f);
@@ -538,7 +782,40 @@ function makeMap(P, opts = true) {
     }
   }
 
-  // 1. Schematic Water Layer (River Clyde / Firth of Clyde)
+  // 0. Schematic Administrative / County Boundaries Layer (sits subtly behind water and tracks)
+  const boundaryParts = [];
+  const hasBoundaries = options.water && Array.isArray(P.boundaries) && P.boundaries.length > 0;
+  if (hasBoundaries) {
+    const bStrokes = [];
+    const bLabels = [];
+    const bDash = `${(10 * scale).toFixed(1)} ${(4.6 * scale).toFixed(1)} ${(2.2 * scale).toFixed(1)} ${(4.6 * scale).toFixed(1)}`;
+    for (const bf of P.boundaries) {
+      if (Array.isArray(bf.points) && bf.points.length >= 2) {
+        const rad = (bf.radius ?? 45) * scale;
+        const d = roundedPath(bf.points, rad, false);
+        bStrokes.push(
+          `<path d="${d}" fill="none" stroke="#a6b5c4" stroke-width="${(1.8 * scale).toFixed(2)}" ` +
+          `stroke-dasharray="${bDash}" stroke-linecap="round" stroke-linejoin="round"/>`
+        );
+      }
+      const labelList = Array.isArray(bf.labels) ? bf.labels : bf.label ? [bf.label] : [];
+      for (const lbl of labelList) {
+        if (!lbl || !lbl.text) continue;
+        const lx = lbl.x;
+        const ly = lbl.y;
+        const ang = lbl.angle || 0;
+        const lsz = (lbl.size || 11.8) * scale;
+        bLabels.push(
+          `<text x="0" y="0" transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${ang})" ` +
+          `text-anchor="middle" dominant-baseline="central" font-family="${FONT_STACK}" font-weight="600" ` +
+          `font-size="${lsz.toFixed(2)}" letter-spacing="${(2.6 * scale).toFixed(2)}" fill="#7a8d9f">${esc(lbl.text)}</text>`
+        );
+      }
+    }
+    boundaryParts.push(`<g id="boundariesLayer">${bStrokes.join('')}${bLabels.join('')}</g>`);
+  }
+
+  // 1. Schematic Water Layer (Rivers, Estuaries & Coastlines)
   const waterParts = [];
   if (options.water && Array.isArray(P.water) && P.water.length) {
     const casings = [];
@@ -559,28 +836,39 @@ function makeMap(P, opts = true) {
         casings.push(`<path d="${d}" fill="none" stroke="#85c1e5" stroke-width="${(rw + borderStroke * 2).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`);
         fills.push(`<path d="${d}" fill="none" stroke="#d6effb" stroke-width="${rw.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`);
       }
-      if (wf.label && wf.label.text) {
-        const lx = wf.label.x;
-        const ly = wf.label.y;
-        const ang = wf.label.angle || 0;
-        const lsz = (wf.label.size || 13.5) * scale;
+      const wLabels = Array.isArray(wf.labels) ? wf.labels : wf.label ? [wf.label] : [];
+      for (const lbl of wLabels) {
+        if (!lbl || !lbl.text) continue;
+        const lx = lbl.x;
+        const ly = lbl.y;
+        const ang = lbl.angle || 0;
+        const lsz = (lbl.size || 13.5) * scale;
         waterLabels.push(
           `<text x="0" y="0" transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${ang})" ` +
           `text-anchor="middle" dominant-baseline="central" font-family="${FONT_STACK}" font-style="italic" ` +
-          `font-size="${lsz.toFixed(2)}" letter-spacing="${(1.1 * scale).toFixed(2)}" fill="#2b739e">${esc(wf.label.text)}</text>`
+          `font-size="${lsz.toFixed(2)}" letter-spacing="${(1.1 * scale).toFixed(2)}" fill="#2b739e">${esc(lbl.text)}</text>`
         );
       }
     }
     waterParts.push(`<g id="waterLayer">${casings.join('')}${fills.join('')}${waterLabels.join('')}</g>`);
   }
 
-  // 2. Continuous Radiused Route Tracks
-  const joinChain = (chain, pts) => {
-    if (!chain.length) return pts.slice();
-    const p = chain.at(-1);
+  // 2. Continuous Concentric Circular-Arc Route Tracks
+  const joinChain = (chain, pts, centerA, centerB) => {
+    const mkItem = (pt, center) => ({ pt, center });
+    if (!chain.length) {
+      if (pts.length === 2) return [mkItem(pts[0], centerA), mkItem(pts[1], centerB)];
+      return pts.map((pt, idx) => mkItem(pt, idx === 0 ? centerA : idx === pts.length - 1 ? centerB : null));
+    }
+    const p = chain.at(-1).pt;
     const q = pts[0];
-    if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.3) return chain.concat(pts.slice(1));
-    const prevPt = chain.at(-2);
+    const tailItems = pts.slice(1).map((pt, idx, arr) => mkItem(pt, idx === arr.length - 1 ? centerB : null));
+    if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.3) {
+      const merged = chain.slice();
+      merged[merged.length - 1] = mkItem(p, centerA);
+      return merged.concat(tailItems);
+    }
+    const prevPt = chain.at(-2).pt;
     const nextPt = pts[1];
     const len1 = Math.hypot(p[0] - prevPt[0], p[1] - prevPt[1]);
     const len2 = Math.hypot(nextPt[0] - q[0], nextPt[1] - q[1]);
@@ -591,24 +879,132 @@ function makeMap(P, opts = true) {
       const t = ((q[0] - p[0]) * d2[1] - (q[1] - p[1]) * d2[0]) / cross;
       const x = [p[0] + d1[0] * t, p[1] + d1[1] * t];
       const s = (x[0] - q[0]) * d2[0] + (x[1] - q[1]) * d2[1];
-      if (Math.abs(t) < 42 * scale && t > -len1 * 0.85 && s < len2 * 0.85) {
-        return chain.slice(0, -1).concat([x], pts.slice(1));
+      if (Math.abs(t) < 55 * scale && t > -len1 * 0.85 && s < len2 * 0.85) {
+        return chain.slice(0, -1).concat([mkItem(x, centerA)], tailItems);
       }
     }
     const j = Math.min(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2, len1 * 0.45, len2 * 0.45);
     return chain.slice(0, -1).concat(
       [
-        [p[0] - d1[0] * j, p[1] - d1[1] * j],
-        [q[0] + d2[0] * j, q[1] + d2[1] * j],
+        mkItem([p[0] - d1[0] * j, p[1] - d1[1] * j], null),
+        mkItem([q[0] + d2[0] * j, q[1] + d2[1] * j], null),
       ],
-      pts.slice(1)
+      tailItems
     );
+  };
+
+  const buildConcentricRoutePath = (rawChain, baseR) => {
+    const items = rawChain.filter((item, i) => !i || Math.hypot(item.pt[0] - rawChain[i - 1].pt[0], item.pt[1] - rawChain[i - 1].pt[1]) > 0.2);
+    if (items.length < 2) return { d: '', arcCorners: [] };
+    if (items.length === 2) {
+      return {
+        d: `M${items[0].pt[0].toFixed(1)},${items[0].pt[1].toFixed(1)} L${items[1].pt[0].toFixed(1)},${items[1].pt[1].toFixed(1)}`,
+        arcCorners: [],
+      };
+    }
+
+    // Collapse collinear vertices so concentric arcs sit strictly on true direction changes
+    const corners = [items[0]];
+    for (let i = 1; i < items.length - 1; i++) {
+      const u = unitVec(corners.at(-1).pt, items[i].pt);
+      const v = unitVec(items[i].pt, items[i + 1].pt);
+      if (Math.abs(u[0] * v[1] - u[1] * v[0]) < 0.01 && u[0] * v[0] + u[1] * v[1] > 0) continue;
+      corners.push(items[i]);
+    }
+    corners.push(items.at(-1));
+
+    if (corners.length === 2) {
+      return {
+        d: `M${corners[0].pt[0].toFixed(1)},${corners[0].pt[1].toFixed(1)} L${corners[1].pt[0].toFixed(1)},${corners[1].pt[1].toFixed(1)}`,
+        arcCorners: [],
+      };
+    }
+
+    // First pass: compute ideal concentric tangent pullbacks at every interior corner
+    const meta = new Array(corners.length).fill(null);
+    for (let k = 1; k < corners.length - 1; k++) {
+      const A = corners[k - 1].pt;
+      const B = corners[k].pt;
+      const C = corners[k + 1].pt;
+      const u = unitVec(A, B);
+      const v = unitVec(B, C);
+      const cross = u[0] * v[1] - u[1] * v[0];
+      const dot = u[0] * v[0] + u[1] * v[1];
+      const tanHalf = 1 + dot > 1e-4 ? Math.abs(cross) / (1 + dot) : 0;
+      if (tanHalf < 1e-3) continue;
+
+      const turnSign = cross > 0 ? 1 : -1;
+      const sweep = cross > 0 ? 1 : 0;
+      const nIn1 = [turnSign * -u[1], turnSign * u[0]];
+      const nIn2 = [turnSign * -v[1], turnSign * v[0]];
+      const prevFrac = k === 1 ? 0.90 : 0.48;
+      const nextFrac = k === corners.length - 2 ? 0.90 : 0.48;
+
+      let rLane = baseR;
+      const V = corners[k].center;
+      if (V) {
+        const Vprev = corners[k - 1].center || A;
+        const Vnext = corners[k + 1].center || C;
+        const Lprev0 = Math.hypot(V[0] - Vprev[0], V[1] - Vprev[1]);
+        const Lnext0 = Math.hypot(Vnext[0] - V[0], Vnext[1] - V[1]);
+        const maxT0 = Math.min(prevFrac * Lprev0, nextFrac * Lnext0);
+        const rCenter = Math.min(baseR, maxT0 / tanHalf);
+        const d1 = (B[0] - V[0]) * nIn1[0] + (B[1] - V[1]) * nIn1[1];
+        const d2 = (B[0] - V[0]) * nIn2[0] + (B[1] - V[1]) * nIn2[1];
+        const delta = (d1 + d2) / 2;
+        rLane = Math.max(6.0 * scale, rCenter - delta);
+      } else {
+        const Lprev = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        const Lnext = Math.hypot(C[0] - B[0], C[1] - B[1]);
+        const maxT = Math.min(prevFrac * Lprev, nextFrac * Lnext);
+        rLane = Math.min(baseR, maxT / tanHalf);
+      }
+
+      meta[k] = { A, B, C, V, u, v, nIn1, sweep, tanHalf, t: rLane * tanHalf };
+    }
+
+    // Second pass: guarantee no two adjacent corner arcs ever overlap on any segment
+    for (let k = 0; k < corners.length - 1; k++) {
+      const segLen = Math.hypot(corners[k + 1].pt[0] - corners[k].pt[0], corners[k + 1].pt[1] - corners[k].pt[1]);
+      const tA = meta[k] ? meta[k].t : 0;
+      const tB = meta[k + 1] ? meta[k + 1].t : 0;
+      if (tA + tB > segLen * 0.96 && tA + tB > 1e-6) {
+        const shrink = (segLen * 0.96) / (tA + tB);
+        if (meta[k]) meta[k].t *= shrink;
+        if (meta[k + 1]) meta[k + 1].t *= shrink;
+      }
+    }
+
+    let d = `M${corners[0].pt[0].toFixed(1)},${corners[0].pt[1].toFixed(1)}`;
+    const arcCorners = [];
+    for (let k = 1; k < corners.length - 1; k++) {
+      const m = meta[k];
+      const B = corners[k].pt;
+      if (!m || m.t < 0.5) {
+        d += ` L${B[0].toFixed(1)},${B[1].toFixed(1)}`;
+        continue;
+      }
+      const rArc = m.t / m.tanHalf;
+      const pIn = [B[0] - m.u[0] * m.t, B[1] - m.u[1] * m.t];
+      const pOut = [B[0] + m.v[0] * m.t, B[1] + m.v[1] * m.t];
+      d += ` L${pIn[0].toFixed(2)},${pIn[1].toFixed(2)}`;
+      d += ` A${rArc.toFixed(2)},${rArc.toFixed(2)} 0 0 ${m.sweep} ${pOut[0].toFixed(2)},${pOut[1].toFixed(2)}`;
+
+      // Exact midpoint & perpendicular normal on the circular arc (for stations placed on corners)
+      const centerO = [pIn[0] + m.nIn1[0] * rArc, pIn[1] + m.nIn1[1] * rArc];
+      const chordMid = [(pIn[0] + pOut[0]) / 2, (pIn[1] + pOut[1]) / 2];
+      const radOut = unitVec(centerO, chordMid);
+      const M = [centerO[0] + radOut[0] * rArc, centerO[1] + radOut[1] * rArc];
+      arcCorners.push({ B, V: m.V, M, N: radOut });
+    }
+    const end = corners.at(-1).pt;
+    d += ` L${end[0].toFixed(1)},${end[1].toFixed(1)}`;
+    return { d, arcCorners };
   };
 
   const edgeOf = (a, b) =>
     edges.get(JSON.stringify(S[a].x > S[b].x || (S[a].x === S[b].x && S[a].y > S[b].y) ? [b, a] : [a, b]));
 
-  const statusOrder = { proposal: 0, limited: 1, open: 2 };
   const routeParts = [];
   const cornerPts = new Map();
   const sortedRoutes = activeRoutes
@@ -625,47 +1021,19 @@ function makeMap(P, opts = true) {
 
     const flush = () => {
       if (chain.length >= 2) {
-        const d = roundedPath(chain, cornerRadius, false);
+        const { d, arcCorners } = buildConcentricRoutePath(chain, cornerRadius);
         routeParts.push(drawStatusTrack(d, c, w, st, opAttr, lineStyle(r.line)));
 
-        // Record exact Bezier midpoint and perpendicular normal for any station sitting on a rounded corner
-        const pts = chain.filter((v, i) => !i || Math.hypot(v[0] - chain[i - 1][0], v[1] - chain[i - 1][1]) > 0.2);
-        if (pts.length >= 3 && chainStops.length) {
-          const corners = [pts[0]];
-          for (let i = 1; i < pts.length - 1; i++) {
-            const u = unitVec(corners.at(-1), pts[i]);
-            const v = unitVec(pts[i], pts[i + 1]);
-            if (Math.abs(u[0] * v[1] - u[1] * v[0]) < 0.01 && u[0] * v[0] + u[1] * v[1] > 0) continue;
-            corners.push(pts[i]);
-          }
-          corners.push(pts.at(-1));
-
+        // Record exact circular arc midpoint and perpendicular normal for any station sitting on a rounded corner
+        if (arcCorners.length && chainStops.length) {
           const uniqStops = [...new Set(chainStops)].filter(sid => S[sid] && S[sid].kind !== 'via');
-          for (let k = 1; k < corners.length - 1; k++) {
-            const A = corners[k - 1];
-            const B = corners[k];
-            const C = corners[k + 1];
-            const rFillet = Math.min(
-              cornerRadius,
-              Math.hypot(B[0] - A[0], B[1] - A[1]) / 2,
-              Math.hypot(C[0] - B[0], C[1] - B[1]) / 2
-            );
-            const u = unitVec(A, B);
-            const v = unitVec(B, C);
-            const pIn = [B[0] - u[0] * rFillet, B[1] - u[1] * rFillet];
-            const pOut = [B[0] + v[0] * rFillet, B[1] + v[1] * rFillet];
-            const M = [
-              0.25 * pIn[0] + 0.5 * B[0] + 0.25 * pOut[0],
-              0.25 * pIn[1] + 0.5 * B[1] + 0.25 * pOut[1],
-            ];
-            const T = unitVec(pIn, pOut);
-            const N = [-T[1], T[0]];
-
+          for (const { B, V, M, N } of arcCorners) {
+            if (!V) continue;
             let bestSid = null;
-            let bestDist = 22 * scale;
+            let bestDist = 1.5;
             for (const sid of uniqStops) {
               const sp = pos(sid);
-              const dist = Math.hypot(sp[0] - B[0], sp[1] - B[1]);
+              const dist = Math.hypot(sp[0] - V[0], sp[1] - V[1]);
               if (dist < bestDist) {
                 bestDist = dist;
                 bestSid = sid;
@@ -694,7 +1062,7 @@ function makeMap(P, opts = true) {
       chainStops.push(b);
       let pts = offsetPts(e, r.line).pts;
       if (a !== e.a) pts = pts.slice().reverse();
-      chain = joinChain(chain, pts);
+      chain = joinChain(chain, pts, pos(a), pos(b));
     }
     flush();
   }
@@ -717,20 +1085,12 @@ function makeMap(P, opts = true) {
   const stadiumWhiteSvg = [];
   const ringAnchors = new Map();
 
-  for (const [a, b, kind] of activeLinks) {
-    if (kind !== 'walk') {
-      const pa = pos(a);
-      const pb = pos(b);
-      stadiumBlackSvg.push(strokeLine(pa, pb, '#141920', dumbbellBlack, 'stroke-linecap="round"'));
-      stadiumWhiteSvg.push(strokeLine(pa, pb, '#ffffff', dumbbellWhite, 'stroke-linecap="round"'));
-    }
-  }
-
   const symbolLayer = [];
   const hitLayer = [];
   const occupiedZones = [];
   const deferredTicks = new Map();
   const effectiveKinds = new Map();
+  const labelAnchors = new Map(); // Per-station visual center + bundle extent + preferred calling-side normal
 
   const sortOrder = s => (s.kind === 'ring' ? 0 : s.kind === 'arrow' ? 1 : 2);
   for (const s of activeStops.slice().sort((a, b) => sortOrder(a) - sortOrder(b))) {
@@ -808,11 +1168,27 @@ function makeMap(P, opts = true) {
       const rOuter = ringOuter;
 
       if (internalLinkedIds.has(id) || !ent.length || ent[0].bundle < 2) {
-        stadiumBlackSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
-        stadiumWhiteSvg.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
-        ringAnchors.set(id, [[x, y]]);
+        let cx = x;
+        let cy = y;
+        if (ent.length >= 2) {
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          for (const e of ent) {
+            if (e.v[0] < minX) minX = e.v[0];
+            if (e.v[0] > maxX) maxX = e.v[0];
+            if (e.v[1] < minY) minY = e.v[1];
+            if (e.v[1] > maxY) maxY = e.v[1];
+          }
+          if (maxX - minX <= gap * 1.25 && maxY - minY <= gap * 1.25) {
+            cx = (minX + maxX) / 2;
+            cy = (minY + maxY) / 2;
+          }
+        }
+        stadiumBlackSvg.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
+        stadiumWhiteSvg.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
+        ringAnchors.set(id, [[cx, cy]]);
+        labelAnchors.set(id, { pt: [cx, cy], extraSpan: 0, prefDir: null });
         hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
-        occupiedZones.push([x - rOuter - 2, y - rOuter - 2, x + rOuter + 2, y + rOuter + 2]);
+        occupiedZones.push([cx - rOuter - 2, cy - rOuter - 2, cx + rOuter + 2, cy + rOuter + 2]);
       } else {
         const maxBundle = ent[0].bundle;
         const cpMap = cornerPts.get(id);
@@ -826,7 +1202,7 @@ function makeMap(P, opts = true) {
         let minP = Infinity;
         let maxP = -Infinity;
         for (const e of sameBundle) {
-          const pt = refCp ? (cpMap?.get(e.l)?.M || e.v) : e.v;
+          const pt = cpMap?.get(e.l)?.M || e.v;
           const proj = (pt[0] - origin[0]) * axisN[0] + (pt[1] - origin[1]) * axisN[1];
           if (proj < minP) minP = proj;
           if (proj > maxP) maxP = proj;
@@ -837,13 +1213,30 @@ function makeMap(P, opts = true) {
         }
         const pMin = [origin[0] + axisN[0] * minP, origin[1] + axisN[1] * minP];
         const pMax = [origin[0] + axisN[0] * maxP, origin[1] + axisN[1] * maxP];
-        const pMid = [(pMin[0] + pMax[0]) / 2, (pMin[1] + pMax[1]) / 2];
+        let pMid = [(pMin[0] + pMax[0]) / 2, (pMin[1] + pMax[1]) / 2];
         const span = Math.hypot(pMax[0] - pMin[0], pMax[1] - pMin[1]);
         if (span <= gap * 1.15) {
+          // If tracks meet at this single-O junction along multiple non-parallel axes (e.g. Eaglescliffe)
+          // or one track fillets a 90°/45° corner, center the O over the actual rendered track points
+          // (using circular arc midpoints M when present) so no track misses or grazes the rim.
+          const hasOtherAxis = ent.some(e => Math.abs(e.n[0] * ref.n[0] + e.n[1] * ref.n[1]) < 0.99);
+          const hasAnyCorner = Boolean(cpMap && ent.some(e => cpMap.has(e.l)));
+          if ((hasOtherAxis || hasAnyCorner) && !refCp) {
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (const e of ent) {
+              const pt = cpMap?.get(e.l)?.M || e.v;
+              if (pt[0] < minX) minX = pt[0];
+              if (pt[0] > maxX) maxX = pt[0];
+              if (pt[1] < minY) minY = pt[1];
+              if (pt[1] > maxY) maxY = pt[1];
+            }
+            pMid = [(minX + maxX) / 2, (minY + maxY) / 2];
+          }
           // Single standard O centered cleanly over 1-2 parallel tracks (no stretched pill)
           stadiumBlackSvg.push(`<circle cx="${pMid[0].toFixed(2)}" cy="${pMid[1].toFixed(2)}" r="${rOuter.toFixed(2)}" fill="#141920"/>`);
           stadiumWhiteSvg.push(`<circle cx="${pMid[0].toFixed(2)}" cy="${pMid[1].toFixed(2)}" r="${rInner.toFixed(2)}" fill="#ffffff"/>`);
           ringAnchors.set(id, [pMid]);
+          labelAnchors.set(id, { pt: pMid, extraSpan: 0, prefDir: null });
           hitRadius = Math.max(hitRadius, rOuter + 2 * scale);
           occupiedZones.push([pMid[0] - rOuter - 2, pMid[1] - rOuter - 2, pMid[0] + rOuter + 2, pMid[1] + rOuter + 2]);
         } else {
@@ -890,7 +1283,9 @@ function makeMap(P, opts = true) {
         strokeLine(d2a, d2b, '#c8102e', 3.2 * scale, 'stroke-linecap="round"');
       occupiedZones.push([cx - arm - 3, cy - arm - 3, cx + arm + 3, cy + arm + 3]);
     } else if (stationCalls.size && ent.length) {
-      // Classic Feb 2000 Beck / Tube map line-coloured ticks (never black bars; double-lines keep hollow white core unbroken)
+      // Classic London Tube map same-side line-coloured ticks (all calling lanes tick in the SAME direction
+      // toward the label side; inner lanes tick cleanly into the inter-line white channel with crisp clearance;
+      // double-line Metro tracks keep their hollow white core unbroken).
       const ref = ent[0];
       const bundle = ent.filter(
         e => e.bundle === ref.bundle && Math.abs(e.n[0] - ref.n[0]) < 0.001 && Math.abs(e.n[1] - ref.n[1]) < 0.001
@@ -917,44 +1312,91 @@ function makeMap(P, opts = true) {
           .sort((a, b) => a.off - b.off);
       }
 
-      const tickProtrusion = w * 0.5 + 5.2 * scale;
-      const tickW = 4.2 * scale;
+      const outerTickLen = (s.proposed ? 6.2 : 4.6) * scale;
+      const innerTickLen = Math.max(2.4 * scale, whiteGap - 0.85 * scale);
+      const outerProtrusion = w * 0.5 + outerTickLen;
+      const innerProtrusion = w * 0.5 + innerTickLen;
+      const tickW = 4.0 * scale;
       const n = tickN;
-      const drawLaneTick = (fromOff, toOff, lid) =>
-        strokeLine(
-          [tickOrigin[0] + n[0] * fromOff, tickOrigin[1] + n[1] * fromOff],
-          [tickOrigin[0] + n[0] * toOff, tickOrigin[1] + n[1] * toOff],
-          lineColor(lid),
-          tickW,
+
+      const drawLaneTick = (fromOff, toOff, lid) => {
+        const p1 = [tickOrigin[0] + n[0] * fromOff, tickOrigin[1] + n[1] * fromOff];
+        const p2 = [tickOrigin[0] + n[0] * toOff, tickOrigin[1] + n[1] * toOff];
+        if (s.proposed) {
+          // Classic Tube opening-soon / proposed station: hollow white-centred tick outlined in line colour
+          const dir = toOff >= fromOff ? 1 : -1;
+          const cap = 1.3 * scale;
+          const outerW = tickW + 1.2 * scale;
+          const innerW = Math.max(1.8 * scale, tickW - 1.9 * scale);
+          const inFrom = fromOff + dir * (w * 0.16);
+          const inTo = toOff - dir * cap;
+          const ip1 = [tickOrigin[0] + n[0] * inFrom, tickOrigin[1] + n[1] * inFrom];
+          const ip2 = [tickOrigin[0] + n[0] * inTo, tickOrigin[1] + n[1] * inTo];
+          return (
+            strokeLine(p1, p2, lineColor(lid), outerW, 'stroke-linecap="butt"') +
+            (dir * (inTo - inFrom) > 0.5 ? strokeLine(ip1, ip2, '#ffffff', innerW, 'stroke-linecap="butt"') : '')
+          );
+        }
+        return strokeLine(p1, p2, lineColor(lid), tickW, 'stroke-linecap="butt"');
+      };
+      const innerStart = (lane, dirSign) => {
+        const ls = lineStyle(lane.l);
+        if (ls === 'triple') return lane.off + dirSign * (w * 0.31);
+        if (ls === 'double') return lane.off + dirSign * (w * 0.21);
+        if (ls === 'brt') return lane.off + dirSign * (w * 0.16);
+        if (lane.status === 'vision') return lane.off + dirSign * (w * 0.23);
+        if (lane.status === 'proposal') return lane.off + dirSign * (w * 0.26);
+        return lane.off;
+      };
+
+      const callingIdx = [];
+      for (let k = 0; k < lanes.length; k++) {
+        if (stationCalls.has(lanes[k].l)) callingIdx.push(k);
+      }
+
+      const renderSameSideTicks = sg => {
+        let out = '';
+        for (const k of callingIdx) {
+          const lane = lanes[k];
+          const isOuterOnSide = (sg < 0 && k === 0) || (sg > 0 && k === lanes.length - 1);
+          const prot = isOuterOnSide ? outerProtrusion : innerProtrusion;
+          out += drawLaneTick(innerStart(lane, sg), lane.off + sg * prot, lane.l);
+        }
+        return out;
+      };
+
+      const isSingleTerminus =
+        lanes.length === 1 &&
+        callingIdx.length === 1 &&
+        ent.filter(e => e.l === lanes[0].l).length === 1;
+
+      const minOff = lanes[0].off;
+      const maxOff = lanes.at(-1).off;
+      const midOff = (minOff + maxOff) / 2;
+      const midPt = [tickOrigin[0] + n[0] * midOff, tickOrigin[1] + n[1] * midOff];
+      const halfSpan = (maxOff - minOff) / 2;
+
+      if (isSingleTerminus) {
+        // Classic Beck flat "T" terminus end-bar extending symmetrically on both sides of the track
+        const barHalf = w * 0.5 + 5.0 * scale;
+        const barW = 4.4 * scale;
+        const lo = lanes[0].off;
+        markSvg += strokeLine(
+          [tickOrigin[0] + n[0] * (lo - barHalf), tickOrigin[1] + n[1] * (lo - barHalf)],
+          [tickOrigin[0] + n[0] * (lo + barHalf), tickOrigin[1] + n[1] * (lo + barHalf)],
+          lineColor(lanes[0].l),
+          barW,
           'stroke-linecap="butt"'
         );
-      const innerStart = (lane, dirSign) => lane.off + (lineStyle(lane.l) === 'double' ? dirSign * (w * 0.22) : 0);
+        labelAnchors.set(id, { pt: midPt, extraSpan: 0, prefDir: null });
+      } else {
+        const allCall = callingIdx.length === lanes.length;
+        const negOuterOnly = !allCall && callingIdx[0] === 0 && callingIdx.at(-1) < lanes.length - 1;
+        const posOuterOnly = !allCall && callingIdx.at(-1) === lanes.length - 1 && callingIdx[0] > 0;
 
-      for (let i = 0; i < lanes.length; i++) {
-        if (!stationCalls.has(lanes[i].l)) continue;
-        let j = i;
-        while (j + 1 < lanes.length && stationCalls.has(lanes[j + 1].l)) j++;
-
-        const isSingleTerminus =
-          lanes.length === 1 &&
-          i === j &&
-          ent.filter(e => e.l === lanes[0].l).length === 1;
-
-        if (isSingleTerminus) {
-          // Classic Beck flat "T" terminus end-bar extending symmetrically on both sides of the track
-          const barHalf = w * 0.5 + 5.0 * scale;
-          const barW = 4.6 * scale;
-          const lo = lanes[0].off;
-          markSvg += strokeLine(
-            [tickOrigin[0] + n[0] * (lo - barHalf), tickOrigin[1] + n[1] * (lo - barHalf)],
-            [tickOrigin[0] + n[0] * (lo + barHalf), tickOrigin[1] + n[1] * (lo + barHalf)],
-            lineColor(lanes[0].l),
-            barW,
-            'stroke-linecap="butt"'
-          );
-          i = j;
-          continue;
-        }
+        let forcedSg = null;
+        if (negOuterOnly) forcedSg = -1;
+        else if (posOuterOnly) forcedSg = 1;
 
         const lv = {
           N: [0, -1],
@@ -966,57 +1408,34 @@ function makeMap(P, opts = true) {
           SE: [1, 1],
           SW: [-1, 1],
         }[s.label];
-        const towardNeg = lv && lv[0] * tickN[0] + lv[1] * tickN[1] < -0.01;
+        const lvDot = lv ? lv[0] * tickN[0] + lv[1] * tickN[1] : 0;
 
-        if (lanes.length === 1 && !lv) {
+        if (forcedSg !== null) {
+          markSvg += renderSameSideTicks(forcedSg);
+          labelAnchors.set(id, {
+            pt: midPt,
+            extraSpan: halfSpan,
+            prefDir: [n[0] * forcedSg, n[1] * forcedSg],
+          });
+        } else if (lv && Math.abs(lvDot) > 0.01) {
+          const sg = lvDot < 0 ? -1 : 1;
+          markSvg += renderSameSideTicks(sg);
+          labelAnchors.set(id, { pt: midPt, extraSpan: halfSpan, prefDir: null });
+        } else {
           deferredTicks.set(id, {
             idx: symbolLayer.length,
-            x: tickOrigin[0],
-            y: tickOrigin[1],
+            x: midPt[0],
+            y: midPt[1],
             n: tickN,
-            off: lanes[0].off,
-            innerOff: lineStyle(lanes[0].l) === 'double' ? w * 0.22 : 0,
-            c: lineColor(lanes[0].l),
-            protrusion: tickProtrusion,
-            tickW,
+            render: renderSameSideTicks,
           });
           markSvg += '@@TICK@@';
-          i = j;
-          continue;
+          labelAnchors.set(id, { pt: midPt, extraSpan: halfSpan, prefDir: null });
         }
-
-        if (lanes.length === 1) {
-          const sg = towardNeg ? -1 : 1;
-          markSvg += drawLaneTick(innerStart(lanes[0], sg), lanes[0].off + sg * tickProtrusion, lanes[0].l);
-        } else if (i === 0 && j === lanes.length - 1) {
-          // All parallel lines call: classic Beck opposed outward line-coloured ticks (never black)
-          markSvg += drawLaneTick(innerStart(lanes[0], -1), lanes[0].off - tickProtrusion, lanes[0].l);
-          markSvg += drawLaneTick(innerStart(lanes[j], 1), lanes[j].off + tickProtrusion, lanes[j].l);
-          // For 3+ parallel calling lanes, add subtle in-lane colour bridge ticks for middle lanes
-          for (let k = 1; k < j; k++) {
-            markSvg += drawLaneTick(lanes[k].off - w * 0.45, lanes[k].off + w * 0.45, lanes[k].l);
-          }
-        } else if (i === 0 && j < lanes.length - 1) {
-          // Outer '-' subset calls: outermost lane protrudes '-', inner calling lanes bridge cleanly in their own colour
-          markSvg += drawLaneTick(innerStart(lanes[0], -1), lanes[0].off - tickProtrusion, lanes[0].l);
-          for (let k = 1; k <= j; k++) {
-            markSvg += drawLaneTick(innerStart(lanes[k], -1), lanes[k - 1].off + w * 0.46, lanes[k].l);
-          }
-        } else if (j === lanes.length - 1 && i > 0) {
-          // Outer '+' subset calls: outermost lane protrudes '+', inner calling lanes bridge cleanly in their own colour
-          markSvg += drawLaneTick(innerStart(lanes[j], 1), lanes[j].off + tickProtrusion, lanes[j].l);
-          for (let k = i; k < j; k++) {
-            markSvg += drawLaneTick(innerStart(lanes[k], 1), lanes[k + 1].off - w * 0.46, lanes[k].l);
-          }
-        } else {
-          // Interior-only subset of 3+ bundle: mark each calling lane cleanly without crossing neighbours
-          for (let k = i; k <= j; k++) {
-            markSvg += drawLaneTick(lanes[k].off - w * 0.45, lanes[k].off + w * 0.45, lanes[k].l);
-          }
-        }
-        i = j;
       }
-      occupiedZones.push([tickOrigin[0] - R - 2, tickOrigin[1] - R - 2, tickOrigin[0] + R + 2, tickOrigin[1] + R + 2]);
+
+      const occR = halfSpan + outerProtrusion + 1.5 * scale;
+      occupiedZones.push([midPt[0] - occR, midPt[1] - occR, midPt[0] + occR, midPt[1] + occR]);
     }
 
     if (markSvg) symbolLayer.push(markSvg);
@@ -1030,9 +1449,10 @@ function makeMap(P, opts = true) {
     );
   }
 
-  // Anchor out-of-station walk links to the closest interchange circle center on each end
+  // Anchor internal O-O tie bars and out-of-station walk links to the exact rendered interchange circle centers
+  const internalBlackTies = [];
+  const internalWhiteTies = [];
   for (const [a, b, kind] of activeLinks) {
-    if (kind !== 'walk') continue;
     const ptsA = ringAnchors.get(a) || [pos(a)];
     const ptsB = ringAnchors.get(b) || [pos(b)];
     let bestPa = ptsA[0];
@@ -1048,22 +1468,30 @@ function makeMap(P, opts = true) {
         }
       }
     }
-    walkLinkSvg.push(
-      strokeLine(
-        bestPa,
-        bestPb,
-        '#182028',
-        2.4 * scale,
-        `stroke-dasharray="${(4.4 * scale).toFixed(2)} ${(3.2 * scale).toFixed(2)}" stroke-linecap="round"`
-      )
-    );
+    if (kind === 'walk') {
+      walkLinkSvg.push(
+        strokeLine(
+          bestPa,
+          bestPb,
+          '#182028',
+          2.4 * scale,
+          `stroke-dasharray="${(4.4 * scale).toFixed(2)} ${(3.2 * scale).toFixed(2)}" stroke-linecap="round"`
+        )
+      );
+    } else {
+      internalBlackTies.push(strokeLine(bestPa, bestPb, '#141920', dumbbellBlack, 'stroke-linecap="round"'));
+      internalWhiteTies.push(strokeLine(bestPa, bestPb, '#ffffff', dumbbellWhite, 'stroke-linecap="round"'));
+    }
   }
+  stadiumBlackSvg.unshift(...internalBlackTies);
+  stadiumWhiteSvg.unshift(...internalWhiteTies);
 
-  // 4. Typography, Label Collision Solver, Dagger (†) Superscripts, Closed Markers & Mode Badges
+  // 4. Typography, Label Collision Solver, Dagger (†) Superscripts, Closed/Proposed Markers & Mode Badges
   const labelLayer = [];
   const usedBadgesOnMap = new Set();
   let anyDaggerOnMap = false;
   let anyClosedOnMap = false;
+  let anyProposedStationOnMap = false;
 
   // Place explicit-side labels first so auto labels route cleanly around pinned labels!
   const labelOrder = activeStops
@@ -1079,14 +1507,16 @@ function makeMap(P, opts = true) {
     const effKind = effectiveKinds.get(s.id) || s.kind;
     const isClosed = effKind === 'closed';
     if (isClosed) anyClosedOnMap = true;
-    const bold = effKind === 'ring' || effKind === 'arrow';
+    const isProposedStation = !isClosed && effKind !== 'arrow' && Boolean(s.proposed);
+    if (isProposedStation) anyProposedStationOnMap = true;
+    const bold = !isProposedStation && (effKind === 'ring' || effKind === 'arrow');
     const sz = effKind === 'arrow' ? f * 0.92 : f;
     const lineH = sz * 1.07;
 
-    // Determine whether station receives the 2000s Tube limited-service cross/dagger (†)
-    const stSet = callStatuses.get(s.id);
-    const allCallsLimited = Boolean(stSet && stSet.size > 0 && [...stSet].every(st => st === 'limited'));
-    const hasDagger = !isClosed && effKind !== 'arrow' && (Boolean(s.limited) || allCallsLimited);
+    // Determine whether station receives the 2000s Tube limited-service cross/dagger (†).
+    // Strictly controlled by explicit station `limited: true` so piped/heritage routes do not
+    // force daggers onto regular stations (reserve † for published halts / restricted calls).
+    const hasDagger = !isClosed && effKind !== 'arrow' && Boolean(s.limited);
     if (hasDagger) anyDaggerOnMap = true;
 
     // Wrap long multi-word names cleanly into 2 balanced rows
@@ -1124,12 +1554,15 @@ function makeMap(P, opts = true) {
     const rowWidths = displayRows.map((t, idx) => estimateTextWidth(t, sz, bold) + (idx === 0 ? totalBadgeW : 0));
     const blockW = Math.max(...rowWidths);
     const blockH = sz + (displayRows.length - 1) * lineH;
-    const x = s.x;
-    const y = s.y;
+    const anchorInfo = labelAnchors.get(s.id);
+    const x = anchorInfo ? anchorInfo.pt[0] : s.x;
+    const y = anchorInfo ? anchorInfo.pt[1] : s.y;
+    const extraSpan = anchorInfo ? anchorInfo.extraSpan : 0;
 
     const choice = s.label || 'auto';
     const candidateDirs = choice === 'auto' ? ['NE', 'SE', 'NW', 'SW', 'E', 'W', 'N', 'S'] : [choice];
-    const dists = (effKind === 'ring' ? [17.5, 24.5, 33, 45] : [13.5, 20.5, 28.5, 41]).map(d => d * scale);
+    const baseDist = effKind === 'ring' ? 17.5 * scale : (isProposedStation ? 15.8 : 13.0) * scale + extraSpan;
+    const dists = [baseDist, baseDist + 6.5 * scale, baseDist + 14.5 * scale, baseDist + 24.5 * scale];
 
     let best = null;
     for (const dist of dists) {
@@ -1159,6 +1592,12 @@ function makeMap(P, opts = true) {
         const box = [boxLeft - pad, boxTop - pad, boxLeft + blockW + pad, boxTop + blockH + pad];
         let cost = dist * 1.55 + candidateDirs.indexOf(dir) * 0.85;
 
+        if (anchorInfo?.prefDir && choice === 'auto') {
+          const bcx = (box[0] + box[2]) / 2 - x;
+          const bcy = (box[1] + box[3]) / 2 - y;
+          if (bcx * anchorInfo.prefDir[0] + bcy * anchorInfo.prefDir[1] < 0) cost += 650;
+        }
+
         for (const z of occupiedZones) cost += boxOverlapArea(box, z) * 7.5;
         for (const [p, q] of trackSegments) {
           if (boxHitsSegment(box, p, q)) cost += 420;
@@ -1174,24 +1613,13 @@ function makeMap(P, opts = true) {
 
     occupiedZones.push(best.box);
 
-    // Resolve deferred single-lane tick direction toward placed label
+    // Resolve deferred single- or multi-lane same-side tick direction toward placed label
     const dt = deferredTicks.get(s.id);
     if (dt) {
       const cx = (best.box[0] + best.box[2]) / 2 - dt.x;
       const cy = (best.box[1] + best.box[3]) / 2 - dt.y;
       const sg = cx * dt.n[0] + cy * dt.n[1] < 0 ? -1 : 1;
-      const n = dt.n;
-      const startOff = dt.off + sg * (dt.innerOff || 0);
-      symbolLayer[dt.idx] = symbolLayer[dt.idx].replace(
-        '@@TICK@@',
-        strokeLine(
-          [dt.x + n[0] * startOff, dt.y + n[1] * startOff],
-          [dt.x + n[0] * (dt.off + sg * dt.protrusion), dt.y + n[1] * (dt.off + sg * dt.protrusion)],
-          dt.c,
-          dt.tickW,
-          'stroke-linecap="butt"'
-        )
-      );
+      symbolLayer[dt.idx] = symbolLayer[dt.idx].replace('@@TICK@@', dt.render(sg));
       deferredTicks.delete(s.id);
     }
 
@@ -1199,8 +1627,8 @@ function makeMap(P, opts = true) {
     const textEls = rows.map((rowText, idx) => {
       const by = best.firstBaselineY + idx * lineH;
       const isLast = idx === rows.length - 1;
-      const italicAttr = effKind === 'arrow' || isClosed ? ' font-style="italic"' : '';
-      const fill = effKind === 'arrow' ? '#23496d' : isClosed ? '#52657a' : '#13293d';
+      const italicAttr = effKind === 'arrow' || isClosed || isProposedStation ? ' font-style="italic"' : '';
+      const fill = effKind === 'arrow' ? '#23496d' : isClosed ? '#52657a' : isProposedStation ? '#475b70' : '#13293d';
       if (isClosed) {
         const strikeAttr = ' text-decoration="line-through"';
         const suffix = isLast
@@ -1247,26 +1675,28 @@ function makeMap(P, opts = true) {
   }
 
   for (const dt of deferredTicks.values()) {
-    const n = dt.n;
-    const startOff = dt.off + (dt.innerOff || 0);
-    symbolLayer[dt.idx] = symbolLayer[dt.idx].replace(
-      '@@TICK@@',
-      strokeLine(
-        [dt.x + n[0] * startOff, dt.y + n[1] * startOff],
-        [dt.x + n[0] * (dt.off + dt.protrusion), dt.y + n[1] * (dt.off + dt.protrusion)],
-        dt.c,
-        dt.tickW,
-        'stroke-linecap="butt"'
-      )
-    );
+    symbolLayer[dt.idx] = symbolLayer[dt.idx].replace('@@TICK@@', dt.render(1));
   }
 
-  // Expand raw bounds slightly if any placed labels extended past initial margin
+  // Expand raw bounds slightly if any placed labels or schematic water features extended past initial margin
   for (const z of occupiedZones) {
     rawMinX = Math.min(rawMinX, z[0] - 24 * scale);
     rawMaxX = Math.max(rawMaxX, z[2] + 24 * scale);
     rawMinY = Math.min(rawMinY, z[1] - 24 * scale);
     rawMaxY = Math.max(rawMaxY, z[3] + 24 * scale);
+  }
+  if (options.water && Array.isArray(P.water)) {
+    for (const wf of P.water) {
+      if (!Array.isArray(wf.points)) continue;
+      const padW = ((wf.width || 22) * 0.5 + 24) * scale;
+      for (const pt of wf.points) {
+        if (!Array.isArray(pt) || pt.length < 2) continue;
+        rawMinX = Math.min(rawMinX, pt[0] - padW);
+        rawMaxX = Math.max(rawMaxX, pt[0] + padW);
+        rawMinY = Math.min(rawMinY, pt[1] - padW);
+        rawMaxY = Math.max(rawMaxY, pt[1] + padW);
+      }
+    }
   }
 
   // 5. Boxed 2000s Tube Key / Legend Cartouche & Proportional Sheet Framing
@@ -1281,6 +1711,10 @@ function makeMap(P, opts = true) {
       : A3_ASPECT;
   const activeLineIds = Object.keys(L).filter(lid => activeRoutes.some(r => r.line === lid));
   const hasDoubleLine = activeLineIds.some(lid => lineStyle(lid) === 'double');
+  const hasTripleLine = activeLineIds.some(lid => lineStyle(lid) === 'triple');
+  const hasBrtLine = activeLineIds.some(lid => lineStyle(lid) === 'brt');
+  const hasFreightLine = activeLineIds.some(lid => lineStyle(lid) === 'freight');
+  const hasVisionRoute = activeRoutes.some(r => r.status === 'vision');
   const hasLimitedRoute = activeRoutes.some(r => r.status === 'limited');
   const hasProposalRoute = activeRoutes.some(r => r.status === 'proposal');
   const hasWalkLink = activeLinks.some(l => l[2] === 'walk');
@@ -1290,11 +1724,24 @@ function makeMap(P, opts = true) {
     { kind: 'interchange', label: 'Interchange / linked complex' },
   ];
   if (hasWalkLink) symItems.push({ kind: 'walk', label: 'Out-of-station walk' });
-  if (hasDoubleLine) symItems.push({ kind: 'metro', label: 'Metro / light rail' });
-  if (hasLimitedRoute) symItems.push({ kind: 'limited', label: 'Limited / restricted service' });
-  if (anyDaggerOnMap) symItems.push({ kind: 'dagger', label: 'Restricted station calls' });
+  if (hasDoubleLine) symItems.push({ kind: 'metro', label: P.metroLabel || 'Metro / light rail' });
+  if (hasTripleLine) symItems.push({ kind: 'tramtrain', label: 'Tram-train / street-running' });
+  if (hasBrtLine) symItems.push({ kind: 'brt', label: P.brtLabel || 'Bus Rapid Transit (BRT)' });
+  if (hasFreightLine) symItems.push({ kind: 'freight', label: P.freightLabel || 'Active freight railroad' });
+  if (hasVisionRoute) symItems.push({ kind: 'vision', label: P.visionLabel || '2050 Vision built-out corridor' });
+  if (hasLimitedRoute) {
+    symItems.push({
+      kind: 'limited',
+      label: 'Limited / restricted service',
+      note: P.limitedNote || 'e.g. Sunday only, peak or seasonal',
+      noteColor: '#c8102e',
+    });
+  }
+  if (anyDaggerOnMap) symItems.push({ kind: 'dagger', label: 'Restricted station calls / halt' });
   if (anyClosedOnMap) symItems.push({ kind: 'closed', label: 'Station temporarily closed' });
-  if (hasProposalRoute) symItems.push({ kind: 'proposal', label: 'Indicative proposed corridor' });
+  if (anyProposedStationOnMap) symItems.push({ kind: 'proposedStation', label: 'Proposed / opening station' });
+  if (hasProposalRoute) symItems.push({ kind: 'proposal', label: P.proposalLabel || 'Indicative proposed corridor' });
+  if (hasBoundaries) symItems.push({ kind: 'boundary', label: 'County / authority boundary' });
   if (hasArrow) symItems.push({ kind: 'arrow', label: 'Continues beyond diagram' });
   if (usedBadgesOnMap.has('airport')) symItems.push({ kind: 'airport', label: 'Airport connection' });
   if (usedBadgesOnMap.has('ferry')) symItems.push({ kind: 'ferry', label: 'Ferry connection' });
@@ -1309,19 +1756,35 @@ function makeMap(P, opts = true) {
   const keyPad = 15 * scale;
   const lineFontSz = 12.2 * scale;
   const symFontSz = 11.8 * scale;
+  const noteFontSz = 9.8 * scale;
   const swatchW = 36 * scale;
   const colGutter = 14 * scale;
 
-  // Size legend columns dynamically to content so no labels clip and no horizontal space is wasted
+  // Size legend columns & row heights dynamically so heritage / limited sub-notes never clip or crowd
   const lineColWidths = Array.from({ length: lineCols }, () => 170 * scale);
+  const lineRowHeights = Array.from({ length: lineRows }, () => 20.5 * scale);
   activeLineIds.forEach((lid, idx) => {
     const col = idx % lineCols;
-    const itemW = swatchW + estimateTextWidth(L[lid].name, lineFontSz, false) + colGutter;
+    const row = Math.floor(idx / lineCols);
+    const nameW = estimateTextWidth(L[lid].name, lineFontSz, false);
+    const noteW = L[lid].note ? estimateTextWidth(L[lid].note, noteFontSz, false) : 0;
+    const itemW = swatchW + Math.max(nameW, noteW) + colGutter;
     if (itemW > lineColWidths[col]) lineColWidths[col] = itemW;
+    if (L[lid].note) lineRowHeights[row] = Math.max(lineRowHeights[row], 32.5 * scale);
   });
   const totalLineColsW = lineColWidths.reduce((a, b) => a + b, 0) - colGutter;
+
+  const symRowHeights = Array.from({ length: symRows }, () => 20.5 * scale);
+  symItems.forEach((item, idx) => {
+    const row = Math.floor(idx / symCols);
+    if (item.note) symRowHeights[row] = Math.max(symRowHeights[row], 32.5 * scale);
+  });
   const maxSymW = Math.max(
-    ...symItems.map(item => 35 * scale + estimateTextWidth(item.label, symFontSz, false))
+    ...symItems.map(item => {
+      const labelW = estimateTextWidth(item.label, symFontSz, false);
+      const noteW = item.note ? estimateTextWidth(item.note, noteFontSz, false) : 0;
+      return 35 * scale + Math.max(labelW, noteW);
+    })
   );
   const minTitleW = Math.max(
     estimateTextWidth(P.title, 23 * scale, true),
@@ -1329,9 +1792,10 @@ function makeMap(P, opts = true) {
   );
   const innerKeyW = Math.max(totalLineColsW, maxSymW * symCols + colGutter, minTitleW);
   const keyW = innerKeyW + keyPad * 2;
-  const rowStep = 20.5 * scale;
+  const totalLineH = lineRowHeights.reduce((a, b) => a + b, 0);
+  const totalSymH = symRowHeights.reduce((a, b) => a + b, 0);
   const keyTitleBand = 52 * scale;
-  const keyH = keyTitleBand + 20 * scale + lineRows * rowStep + 22 * scale + symRows * rowStep + keyPad;
+  const keyH = keyTitleBand + 20 * scale + totalLineH + 22 * scale + totalSymH + keyPad;
 
   // Test whether the Key Cartouche fits cleanly inside an open corner of the map (preferring bottom-right, like London Tube)
   let drawW = Math.max(880, rawMaxX - rawMinX);
@@ -1427,37 +1891,69 @@ function makeMap(P, opts = true) {
     accX += lineColWidths[c];
   }
 
+  const lineRowYOffsets = [];
+  let accLY = 0;
+  for (let r = 0; r < lineRows; r++) {
+    lineRowYOffsets.push(accLY);
+    accLY += lineRowHeights[r];
+  }
+
   activeLineIds.forEach((lid, idx) => {
     const col = idx % lineCols;
     const row = Math.floor(idx / lineCols);
     const lx = kx + keyPad + lineColOffsets[col];
-    const ly = cyCursor + (row + 0.72) * rowStep;
+    const ly = cyCursor + lineRowYOffsets[row] + 14.8 * scale;
     const routesForLine = activeRoutes.filter(r => r.line === lid);
     const swatchStatus = routesForLine.every(r => r.status === 'proposal')
       ? 'proposal'
       : routesForLine.every(r => r.status === 'limited')
       ? 'limited'
+      : routesForLine.some(r => r.status === 'limited') && !routesForLine.some(r => r.status === 'open' || r.status === 'vision')
+      ? 'limited'
+      : routesForLine.some(r => r.status === 'vision') && !routesForLine.some(r => (r.status || 'open') === 'open')
+      ? 'vision'
       : 'open';
     const swD = `M${lx.toFixed(1)},${(ly - 4 * scale).toFixed(1)} L${(lx + 29 * scale).toFixed(1)},${(ly - 4 * scale).toFixed(1)}`;
     cartouche.push(
       drawStatusTrack(swD, lineColor(lid), w * 0.86, swatchStatus, '', lineStyle(lid)),
       txt(lx + swatchW, ly, L[lid].name, lineFontSz, false, 'start', '#13293d')
     );
+    if (L[lid].note) {
+      cartouche.push(
+        txt(
+          lx + swatchW,
+          ly + 11.8 * scale,
+          L[lid].note,
+          noteFontSz,
+          false,
+          'start',
+          L[lid].noteColor || '#1d4ed8',
+          ' font-style="italic"'
+        )
+      );
+    }
   });
 
-  cyCursor += lineRows * rowStep + 9 * scale;
+  cyCursor += totalLineH + 9 * scale;
   cartouche.push(
     strokeLine([kx + keyPad, cyCursor], [kx + keyW - keyPad, cyCursor], '#bfd0dc', 1 * scale),
     txt(kx + keyPad, cyCursor + 14 * scale, 'Key to symbols', 12.6 * scale, true, 'start', '#142f4b')
   );
   cyCursor += 18 * scale;
 
+  const symRowYOffsets = [];
+  let accSY = 0;
+  for (let r = 0; r < symRows; r++) {
+    symRowYOffsets.push(accSY);
+    accSY += symRowHeights[r];
+  }
+
   const symColW = innerKeyW / symCols;
   symItems.forEach((item, idx) => {
     const col = idx % symCols;
     const row = Math.floor(idx / symCols);
     const sx = kx + keyPad + col * symColW;
-    const sy = cyCursor + (row + 0.72) * rowStep;
+    const sy = cyCursor + symRowYOffsets[row] + 14.8 * scale;
     const midY = sy - 4.0 * scale;
     let icon = '';
 
@@ -1477,12 +1973,27 @@ function makeMap(P, opts = true) {
     } else if (item.kind === 'metro') {
       const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
       icon = drawStatusTrack(d, '#009a44', w * 0.86, 'open', '', 'double');
+    } else if (item.kind === 'tramtrain') {
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#00a4a7', w * 0.86, 'open', '', 'triple');
+    } else if (item.kind === 'brt') {
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#0ea5e9', w * 0.86, 'open', '', 'brt');
+    } else if (item.kind === 'freight') {
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#64748b', w * 0.86, 'open', '', 'freight');
+    } else if (item.kind === 'vision') {
+      const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
+      icon = drawStatusTrack(d, '#475569', w * 0.86, 'vision', '', 'solid');
     } else if (item.kind === 'limited') {
       const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
       icon = drawStatusTrack(d, '#1d4ed8', w * 0.86, 'limited');
     } else if (item.kind === 'proposal') {
       const d = `M${sx.toFixed(1)},${midY.toFixed(1)} L${(sx + 28 * scale).toFixed(1)},${midY.toFixed(1)}`;
       icon = drawStatusTrack(d, '#64748b', w * 0.86, 'proposal');
+    } else if (item.kind === 'boundary') {
+      const bDash = `${(7.5 * scale).toFixed(1)} ${(3.5 * scale).toFixed(1)} ${(1.8 * scale).toFixed(1)} ${(3.5 * scale).toFixed(1)}`;
+      icon = strokeLine([sx + 1 * scale, midY], [sx + 27 * scale, midY], '#8fa1b3', 1.9 * scale, `stroke-dasharray="${bDash}" stroke-linecap="round"`);
     } else if (item.kind === 'dagger') {
       icon = txt(sx + 14 * scale, sy + 1 * scale, '†', 15.5 * scale, true, 'middle', '#13293d');
     } else if (item.kind === 'closed') {
@@ -1491,6 +2002,13 @@ function makeMap(P, opts = true) {
       icon =
         strokeLine([cx - arm, midY - arm], [cx + arm, midY + arm], '#c8102e', 2.8 * scale, 'stroke-linecap="round"') +
         strokeLine([cx - arm, midY + arm], [cx + arm, midY - arm], '#c8102e', 2.8 * scale, 'stroke-linecap="round"');
+    } else if (item.kind === 'proposedStation') {
+      const cx = sx + 14 * scale;
+      const barY = midY + 1.5 * scale;
+      icon =
+        strokeLine([sx + 2 * scale, barY], [sx + 26 * scale, barY], '#1d4ed8', 4.4 * scale, 'stroke-linecap="butt"') +
+        strokeLine([cx, barY], [cx, barY - 6.8 * scale], '#1d4ed8', 4.6 * scale, 'stroke-linecap="butt"') +
+        strokeLine([cx, barY - 0.8 * scale], [cx, barY - 5.5 * scale], '#ffffff', 2.0 * scale, 'stroke-linecap="butt"');
     } else if (item.kind === 'arrow') {
       icon =
         strokeLine([sx + 2 * scale, midY], [sx + 25 * scale, midY], '#1665ab', 3.2 * scale, 'stroke-linecap="round"') +
@@ -1501,6 +2019,20 @@ function makeMap(P, opts = true) {
     }
 
     cartouche.push(icon, txt(sx + 35 * scale, sy, item.label, symFontSz, false, 'start', '#13293d'));
+    if (item.note) {
+      cartouche.push(
+        txt(
+          sx + 35 * scale,
+          sy + 11.8 * scale,
+          item.note,
+          noteFontSz,
+          false,
+          'start',
+          item.noteColor || '#c8102e',
+          ' font-style="italic"'
+        )
+      );
+    }
   });
 
   // Outer classic sheet border rule (no grid)
@@ -1513,6 +2045,7 @@ function makeMap(P, opts = true) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.title)}">` +
     `<rect width="${W}" height="${H}" fill="#ffffff"/>` +
     `<g id="drawing" transform="translate(${(-rawMinX).toFixed(2)} ${(-rawMinY).toFixed(2)})">` +
+    `${boundaryParts.join('')}` +
     `${waterParts.join('')}` +
     `<g id="routes">${routeParts.join('')}</g>` +
     `${interchangeGroup}` +
