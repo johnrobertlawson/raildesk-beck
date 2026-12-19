@@ -22,6 +22,13 @@ class ProjectTests(unittest.TestCase):
             rebuilt = build(tmp)
         self.assertEqual(project, rebuilt)
 
+    def test_roundtrip_tyne_wear_tees_2050(self):
+        project = load(ROOT / "web/tyne-wear-tees-2050.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            unpack(project, tmp)
+            rebuilt = build(tmp)
+        self.assertEqual(project, rebuilt)
+
     def test_roundtrip_greater_manchester(self):
         project = load(ROOT / "web/greater-manchester.json")
         with tempfile.TemporaryDirectory() as tmp:
@@ -29,8 +36,24 @@ class ProjectTests(unittest.TestCase):
             rebuilt = build(tmp)
         self.assertEqual(project, rebuilt)
 
+    def test_roundtrip_okc_norman(self):
+        for rel in ("web/okc-norman-past.json", "web/okc-norman.json", "web/okc-norman-2060.json"):
+            project = load(ROOT / rel)
+            with tempfile.TemporaryDirectory() as tmp:
+                unpack(project, tmp)
+                rebuilt = build(tmp)
+            self.assertEqual(project, rebuilt)
+
     def test_examples_strictly_octilinear(self):
-        for rel in ("web/strathclyde.json", "web/tyne-wear-tees.json", "web/greater-manchester.json"):
+        for rel in (
+            "web/strathclyde.json",
+            "web/tyne-wear-tees.json",
+            "web/tyne-wear-tees-2050.json",
+            "web/greater-manchester.json",
+            "web/okc-norman-past.json",
+            "web/okc-norman.json",
+            "web/okc-norman-2060.json",
+        ):
             project = load(ROOT / rel)
             stations = project["stations"]
             for route in project["routes"]:
@@ -65,6 +88,7 @@ class ProjectTests(unittest.TestCase):
                     "title": "Coast Study",
                     "orientation": "square",
                     "water": [{"id": "bay", "kind": "river", "width": 20, "points": [[0, 0], [100, 0]]}],
+                    "boundaries": [{"id": "county", "points": [[50, -50], [50, 50]], "labels": [{"text": "NORTH", "x": 20, "y": -20}]}],
                 }),
                 encoding="utf-8",
             )
@@ -78,6 +102,7 @@ class ProjectTests(unittest.TestCase):
             self.assertEqual(project["orientation"], "square")
             self.assertEqual(project["links"], [["c", "d", "walk"]])
             self.assertEqual(len(project["water"]), 1)
+            self.assertEqual(len(project["boundaries"]), 1)
 
             # Verify full roundtrip with badges, limited, and water
             with tempfile.TemporaryDirectory() as tmp2:
