@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "title": "OKC – Norman 2060 Vision",
+  "subtitle": "Sourced regional rail, streetcar, BRT & freight build-out  ·  Tiered by 2060 likelihood  ·  Not to scale",
+  "water": [
+    {
+      "id": "oklahoma-river",
+      "name": "Oklahoma River",
+      "kind": "river",
+      "width": 20,
+      "points": [
+        [
+          80,
+          680
+        ],
+        [
+          305,
+          680
+        ],
+        [
+          460,
+          835
+        ],
+        [
+          765,
+          835
+        ],
+        [
+          765,
+          1075
+        ],
+        [
+          835,
+          1145
+        ],
+        [
+          1860,
+          1145
+        ],
+        [
+          1905,
+          1190
+        ],
+        [
+          2520,
+          1190
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Oklahoma River (North Canadian)",
+          "x": 1685,
+          "y": 1145,
+          "angle": 0,
+          "size": 12
+        },
+        {
+          "text": "North Canadian River",
+          "x": 615,
+          "y": 835,
+          "angle": 0,
+          "size": 11
+        }
+      ]
+    },
+    {
+      "id": "canadian-river",
+      "name": "Canadian River",
+      "kind": "river",
+      "width": 22,
+      "points": [
+        [
+          80,
+          1170
+        ],
+        [
+          390,
+          1170
+        ],
+        [
+          910,
+          1690
+        ],
+        [
+          1700,
+          1690
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Canadian River",
+          "x": 1150,
+          "y": 1690,
+          "angle": 0,
+          "size": 12
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "logan-oklahoma",
+      "points": [
+        [
+          120,
+          165
+        ],
+        [
+          1640,
+          165
+        ],
+        [
+          1820,
+          345
+        ],
+        [
+          2480,
+          345
+        ]
+      ],
+      "labels": [
+        {
+          "text": "LOGAN COUNTY",
+          "x": 1180,
+          "y": 135
+        },
+        {
+          "text": "OKLAHOMA COUNTY",
+          "x": 2085,
+          "y": 310
+        }
+      ]
+    },
+    {
+      "id": "canadian-oklahoma",
+      "points": [
+        [
+          565,
+          165
+        ],
+        [
+          565,
+          1165
+        ],
+        [
+          460,
+          1270
+        ],
+        [
+          460,
+          1410
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CANADIAN COUNTY",
+          "x": 360,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-cleveland",
+      "points": [
+        [
+          600,
+          1300
+        ],
+        [
+          1760,
+          1300
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CLEVELAND COUNTY",
+          "x": 1150,
+          "y": 1525
+        }
+      ]
+    },
+    {
+      "id": "grady-mcclain",
+      "points": [
+        [
+          80,
+          1280
+        ],
+        [
+          460,
+          1280
+        ],
+        [
+          660,
+          1480
+        ],
+        [
+          660,
+          1740
+        ]
+      ],
+      "labels": [
+        {
+          "text": "GRADY COUNTY",
+          "x": 365,
+          "y": 1620
+        },
+        {
+          "text": "McCLAIN COUNTY",
+          "x": 1150,
+          "y": 1755
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-pottawatomie",
+      "points": [
+        [
+          2455,
+          840
+        ],
+        [
+          2455,
+          1220
+        ]
+      ],
+      "labels": [
+        {
+          "text": "POTTAWATOMIE CO.",
+          "x": 2365,
+          "y": 875
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "FRA Corridor ID Program — Heartland Flyer Extension (OKC–Wichita–Newton) & 3x daily DFW",
+      "https://railroads.dot.gov/corridor-ID-program"
+    ],
+    [
+      "FRA Amtrak Daily Long-Distance Service Study (2024–25) — Dallas/Fort Worth–OKC–Tulsa–St. Louis–NYC",
+      "https://fralongdistancerailstudy.org/"
+    ],
+    [
+      "ONE Transit / RTA of Central Oklahoma — North–South Commuter Rail, East/West/Airport Corridors",
+      "https://www.onetransit.org/"
+    ],
+    [
+      "ACOG Central Oklahoma Long-Range Transit Plan (COLRTP) — Fixed Guideway & Streetcar Extensions",
+      "https://www.acogok.org/"
+    ],
+    [
+      "EMBARK OKC Streetcar, RAPID NW BRT & City of OKC MAPS 4 NE–South BRT (2024 LPA)",
+      "https://www.embarkok.com/"
+    ],
+    [
+      "City of Norman — Go Norman Transit Plan (2021) & Dedicated Transit Sales Tax Network",
+      "https://www.normanok.gov/residents-visitors/public-transit"
+    ],
+    [
+      "Oklahoma Department of Transportation (ODOT) Freight & Passenger Rail Plan (Sooner Sub)",
+      "https://oklahoma.gov/odot.html"
+    ],
+    [
+      "Oklahoma Railway Museum — Historic ex-MKT (Katy) Excursion Line, Oakwood Depot",
+      "https://www.oklahomarailwaymuseum.org/"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map & Garbutt pecked-rail extensions",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": "Sourced 2060 Central Oklahoma rail, streetcar, BRT, and freight build-out with minimal wishcasting. Pastel-core 'vision' corridors denote moderate–high likelihood projects in active federal/regional pipelines (FRA Corridor ID Heartland Flyer to Wichita/Newton, ONE Transit N–S Commuter Rail, MAPS 4 NE–South BRT, RTA East/West/Airport BRT, and Innovation District/MAPS 4 Stadium streetcar extensions). Pecked hollow-rail 'proposal' corridors denote sourced lower/conditional likelihood studies (ODOT/FRA Long-Distance OKC–Tulsa Sooner Sub rail and ACOG/RTA Phase 2–3 East/West/Airport rail conversions).",
+  "metroLabel": "OKC Streetcar & vision extensions",
+  "brtLabel": "Bus Rapid Transit (EMBARK / MAPS 4 / RTA)",
+  "freightLabel": "Active freight railroad (muted owner scheme)",
+  "visionLabel": "2060 built-out (moderate–high likelihood)",
+  "proposalLabel": "Sourced study (lower / conditional likelihood)",
+  "limitedNote": "Peak commuter express bus, seasonal heritage or game-day stop",
+  "lineNotes": {
+    "HF": {
+      "note": "Mod–High: Newton/Wichita ext. (FRA Corridor ID)",
+      "noteColor": "#1d4ed8"
+    },
+    "RTA": {
+      "note": "Moderate: 39-mi RTA LPA (Edmond–Moore–Norman)",
+      "noteColor": "#1d4ed8"
+    },
+    "TL": {
+      "note": "Low–Mod: Sooner Sub (ODOT / FRA Long-Dist.)",
+      "noteColor": "#64748b"
+    },
+    "SD": {
+      "note": "Mod: Innovation Dist. & MAPS 4 Stadium ext.",
+      "noteColor": "#1d4ed8"
+    },
+    "RTAE": {
+      "note": "Low–Mod: East, West & Airport rail studies",
+      "noteColor": "#64748b"
+    },
+    "BNS": {
+      "note": "High: Approved 17-mi LPA (Zoo–SW 89th)",
+      "noteColor": "#1d4ed8"
+    },
+    "BE": {
+      "note": "Mod–High: Downtown–Midwest City–Tinker AFB",
+      "noteColor": "#1d4ed8"
+    },
+    "BW": {
+      "note": "Moderate: Downtown–Bethany–Yukon",
+      "noteColor": "#1d4ed8"
+    },
+    "BA": {
+      "note": "Moderate: Downtown–Will Rogers Airport",
+      "noteColor": "#1d4ed8"
+    },
+    "NEX": {
+      "note": "Mon–Fri peak express (ex-Sooner Express)",
+      "noteColor": "#1d4ed8"
+    },
+    "NBRT": {
+      "note": "Mod–High: Go Norman Plan (Westheimer–OU)",
+      "noteColor": "#1d4ed8"
+    },
+    "ORM": {
+      "note": "Heritage: 1st & 3rd Saturdays Apr–Aug & specials",
+      "noteColor": "#1d4ed8"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+ATSF | Santa Fe (AT&SF) · Texas Chief | #b91c1c | open : wichita-and-kansas-city > guthrie > edmond > bend-1480-290 > britton > nowers-yard > okc-santa-fe-depot > flynn-south-okc > moore > bend-1480-1395 > norman > bend-1480-1560 > noble > purcell > pauls-valley-ardmore-and-fort-worth
+ATSF | Santa Fe (AT&SF) · Texas Chief | #b91c1c | proposal : moore > bend-1480-1395 > bend-1440-1435 > nas-norman-north-base
+ATSF | Santa Fe (AT&SF) · Texas Chief | #b91c1c | proposal : norman > bend-1480-1560 > bend-1440-1600 > nattc-south-base
+CRIP | Rock Island (CRI&P) · Rockets | #d97706 | open : enid-and-minneapolis > okarche > el-reno > minco > chickasha > duncan-and-houston
+CRIP | Rock Island (CRI&P) · Rockets | #d97706 | open : el-reno > bend-355-925 > yukon > bethany > bend-695-925 > bend-865-1095 > bend-985-1095 > okc-union-station > harter-yard > del-city > midwest-city > tinker-field > choctaw > harrah > shawnee-and-memphis
+SLSF | Frisco (SL&SF) · Meteor / Will Rogers | #1d4ed8 | open : sapulpa-tulsa-and-st-louis > luther > jones > spencer > bend-1905-820 > del-city > harter-yard > okc-union-station > bend-985-1095 > wheatland > mustang > tuttle > bend-595-1485 > chickasha > bend-135-1540 > lawton-and-snyder
+MKT | Katy (MKT) · OKC – Luther – Cushing | #15803d | open : ne-16th-ex-katy > ne-23rd > oakwood-depot-ne-36th
+MKT | Katy (MKT) · OKC – Luther – Cushing | #15803d | vision : katy-depot-okc > ne-4th-katy-trail > ne-16th-ex-katy
+MKT | Katy (MKT) · OKC – Luther – Cushing | #15803d | vision : oakwood-depot-ne-36th > ne-50th-katy-trail > witcher > arcadia > luther > fallis > cushing-and-parsons
+OCAA | OKC – Ada – Atoka Ry. (OCAA) | #7c3aed | vision : katy-depot-okc > bend-1685-1010 > harter-yard > del-city > midwest-city > bend-2115-1095 > newalla > shawnee-ocaa > ada-and-atoka
+ORY | Oklahoma Railway Co. Interurban | #0284c7 | proposal | double : okc-interurban-terminal > classen-nw-16th > belle-isle > britton-ory > bend-1480-290 > edmond > guthrie
+ORY | Oklahoma Railway Co. Interurban | #0284c7 | proposal | double : okc-interurban-terminal > classen-nw-16th > bend-1190-700 > bend-1095-605 > putnam-city > bethany-ory > lake-overholser > bend-465-605 > yukon-ory > bend-310-760 > el-reno
+ORY | Oklahoma Railway Co. Interurban | #0284c7 | proposal | double : okc-interurban-terminal > capitol-hill-ory > bend-1190-1225 > mishak-ory > bend-1280-1315 > moore > bend-1400-1395 > norman-interurban > ou-campus-interurban
+OCR | Oklahoma Central Ry. (AT&SF) | #9a3412 | proposal : chickasha > bend-360-1485 > tabler > middleberg > bend-595-1720 > blanchard > cole > washington > purcell > byars-ada-and-lehigh

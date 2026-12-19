@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "title": "OKC – Norman Rail, Transit & Freight",
+  "subtitle": "Present network & active proposals (2026)  ·  Freight, Amtrak, Streetcar & BRT  ·  Not to scale",
+  "water": [
+    {
+      "id": "oklahoma-river",
+      "name": "Oklahoma River",
+      "kind": "river",
+      "width": 20,
+      "points": [
+        [
+          80,
+          680
+        ],
+        [
+          305,
+          680
+        ],
+        [
+          460,
+          835
+        ],
+        [
+          765,
+          835
+        ],
+        [
+          765,
+          1075
+        ],
+        [
+          835,
+          1145
+        ],
+        [
+          1860,
+          1145
+        ],
+        [
+          1905,
+          1190
+        ],
+        [
+          2520,
+          1190
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Oklahoma River (North Canadian)",
+          "x": 1685,
+          "y": 1145,
+          "angle": 0,
+          "size": 12
+        },
+        {
+          "text": "North Canadian River",
+          "x": 615,
+          "y": 835,
+          "angle": 0,
+          "size": 11
+        }
+      ]
+    },
+    {
+      "id": "canadian-river",
+      "name": "Canadian River",
+      "kind": "river",
+      "width": 22,
+      "points": [
+        [
+          80,
+          1170
+        ],
+        [
+          390,
+          1170
+        ],
+        [
+          910,
+          1690
+        ],
+        [
+          1700,
+          1690
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Canadian River",
+          "x": 1150,
+          "y": 1690,
+          "angle": 0,
+          "size": 12
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "logan-oklahoma",
+      "points": [
+        [
+          120,
+          165
+        ],
+        [
+          1640,
+          165
+        ],
+        [
+          1820,
+          345
+        ],
+        [
+          2480,
+          345
+        ]
+      ],
+      "labels": [
+        {
+          "text": "LOGAN COUNTY",
+          "x": 1180,
+          "y": 135
+        },
+        {
+          "text": "OKLAHOMA COUNTY",
+          "x": 2085,
+          "y": 310
+        }
+      ]
+    },
+    {
+      "id": "canadian-oklahoma",
+      "points": [
+        [
+          565,
+          165
+        ],
+        [
+          565,
+          1165
+        ],
+        [
+          460,
+          1270
+        ],
+        [
+          460,
+          1410
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CANADIAN COUNTY",
+          "x": 360,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-cleveland",
+      "points": [
+        [
+          600,
+          1300
+        ],
+        [
+          1760,
+          1300
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CLEVELAND COUNTY",
+          "x": 1175,
+          "y": 1525
+        }
+      ]
+    },
+    {
+      "id": "grady-mcclain",
+      "points": [
+        [
+          80,
+          1280
+        ],
+        [
+          460,
+          1280
+        ],
+        [
+          660,
+          1480
+        ],
+        [
+          660,
+          1740
+        ]
+      ],
+      "labels": [
+        {
+          "text": "GRADY COUNTY",
+          "x": 365,
+          "y": 1620
+        },
+        {
+          "text": "McCLAIN COUNTY",
+          "x": 1150,
+          "y": 1755
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-pottawatomie",
+      "points": [
+        [
+          2455,
+          840
+        ],
+        [
+          2455,
+          1220
+        ]
+      ],
+      "labels": [
+        {
+          "text": "POTTAWATOMIE CO.",
+          "x": 2365,
+          "y": 875
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Amtrak Heartland Flyer & FRA Corridor ID Northern Extension (ODOT / KDOT / TxDOT)",
+      "https://www.amtrak.com/heartland-flyer-train"
+    ],
+    [
+      "ONE Transit / RTA of Central Oklahoma — North–South Commuter Rail & East Regional BRT",
+      "https://www.onetransit.org/"
+    ],
+    [
+      "EMBARK OKC Streetcar (22-stop Downtown & Bricktown Loops) and RAPID NW BRT",
+      "https://www.embarkok.com/"
+    ],
+    [
+      "City of Oklahoma City MAPS 4 Northeast–South BRT Locally Preferred Alternative (2024)",
+      "https://www.okc.gov/government/maps-4"
+    ],
+    [
+      "Oklahoma Department of Transportation (ODOT) Official State Railroad Map & Rail Plan",
+      "https://oklahoma.gov/odot.html"
+    ],
+    [
+      "Oklahoma Railway Museum — Historic ex-MKT (Katy) Excursion Line, Oakwood Depot",
+      "https://www.oklahomarailwaymuseum.org/"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map & Garbutt pecked-rail extensions",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": "Present-day Central Oklahoma rail, streetcar, BRT, and freight schematic with active funded or locally-preferred proposals (MAPS 4 NE–South BRT, ONE Transit/RTA North–South Commuter Rail & East BRT, and FRA Corridor ID Heartland Flyer Northern Extension). Downtown OKC is expanded schematically to display all 22 OKC Streetcar stops. Active Class I (BNSF, UP) and short-line (SLWC, AOK) freight railroads appear as equal citizens in a muted mineral palette.",
+  "metroLabel": "OKC Streetcar (22-stop loop)",
+  "brtLabel": "Bus Rapid Transit (EMBARK / MAPS 4 / RTA)",
+  "freightLabel": "Active freight railroad (muted owner scheme)",
+  "proposalLabel": "Active proposal / corridor in design or FRA ID",
+  "limitedNote": "Peak commuter express bus, seasonal heritage or game-day stop",
+  "lineNotes": {
+    "HF": {
+      "note": "Daily OKC–Fort Worth; Wichita ext. in FRA Corridor ID",
+      "noteColor": "#1d4ed8"
+    },
+    "RTA": {
+      "note": "Proposed RTA 39-mi corridor (Edmond–Norman)",
+      "noteColor": "#64748b"
+    },
+    "ORM": {
+      "note": "Heritage: 1st & 3rd Saturdays Apr–Aug & specials",
+      "noteColor": "#1d4ed8"
+    },
+    "BNS": {
+      "note": "Approved LPA (2024); in design",
+      "noteColor": "#64748b"
+    },
+    "BE": {
+      "note": "Proposed Downtown–Midwest City–Tinker AFB",
+      "noteColor": "#64748b"
+    },
+    "NEX": {
+      "note": "Mon–Fri peak express (ex-Sooner Express)",
+      "noteColor": "#1d4ed8"
+    }
+  }
+}

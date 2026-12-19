@@ -1,0 +1,1625 @@
+{
+  "version": 1,
+  "title": "OKC – Norman Rail, Transit & Freight",
+  "subtitle": "Present network & active proposals (2026)  ·  Freight, Amtrak, Streetcar & BRT  ·  Not to scale",
+  "stations": {
+    "wichita-and-newton": {
+      "id": "wichita-and-newton",
+      "name": "Wichita and Newton",
+      "kind": "arrow",
+      "label": "E",
+      "x": 1480,
+      "y": 45
+    },
+    "guthrie": {
+      "id": "guthrie",
+      "name": "Guthrie",
+      "kind": "auto",
+      "label": "E",
+      "x": 1480,
+      "y": 120
+    },
+    "edmond": {
+      "id": "edmond",
+      "name": "Edmond",
+      "kind": "ring",
+      "label": "E",
+      "x": 1480,
+      "y": 215
+    },
+    "edmond-15th-st": {
+      "id": "edmond-15th-st",
+      "name": "Edmond 15th St",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 290
+    },
+    "britton": {
+      "id": "britton",
+      "name": "Britton",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 365
+    },
+    "ne-50th": {
+      "id": "ne-50th",
+      "name": "NE 50th",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 440
+    },
+    "nowers-yard": {
+      "id": "nowers-yard",
+      "name": "Nowers Yard",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 490
+    },
+    "santa-fe-depot": {
+      "id": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "kind": "ring",
+      "label": "NW",
+      "x": 1480,
+      "y": 954
+    },
+    "sw-59th": {
+      "id": "sw-59th",
+      "name": "SW 59th",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 1185
+    },
+    "flynn-yard": {
+      "id": "flynn-yard",
+      "name": "Flynn Yard",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 1295
+    },
+    "moore": {
+      "id": "moore",
+      "name": "Moore",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 1350,
+      "proposed": true
+    },
+    "north-norman": {
+      "id": "north-norman",
+      "name": "North Norman",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 1405
+    },
+    "norman": {
+      "id": "norman",
+      "name": "Norman",
+      "kind": "ring",
+      "label": "W",
+      "x": 1480,
+      "y": 1485
+    },
+    "ou-campus-event": {
+      "id": "ou-campus-event",
+      "name": "OU Campus (Game Day)",
+      "kind": "auto",
+      "label": "W",
+      "x": 1480,
+      "y": 1555,
+      "limited": true
+    },
+    "noble": {
+      "id": "noble",
+      "name": "Noble",
+      "kind": "auto",
+      "label": "E",
+      "x": 1480,
+      "y": 1625
+    },
+    "purcell": {
+      "id": "purcell",
+      "name": "Purcell",
+      "kind": "ring",
+      "label": "E",
+      "x": 1480,
+      "y": 1720
+    },
+    "pauls-valley-ardmore-and-fort-worth": {
+      "id": "pauls-valley-ardmore-and-fort-worth",
+      "name": "Pauls Valley, Ardmore and Fort Worth",
+      "kind": "arrow",
+      "label": "E",
+      "x": 1480,
+      "y": 1790
+    },
+    "enid-and-wichita": {
+      "id": "enid-and-wichita",
+      "name": "Enid and Wichita",
+      "kind": "arrow",
+      "label": "E",
+      "x": 190,
+      "y": 195
+    },
+    "okarche": {
+      "id": "okarche",
+      "name": "Okarche",
+      "kind": "auto",
+      "label": "E",
+      "x": 190,
+      "y": 445
+    },
+    "el-reno": {
+      "id": "el-reno",
+      "name": "El Reno",
+      "kind": "ring",
+      "label": "W",
+      "x": 190,
+      "y": 760
+    },
+    "minco": {
+      "id": "minco",
+      "name": "Minco",
+      "kind": "auto",
+      "label": "W",
+      "x": 190,
+      "y": 1135
+    },
+    "chickasha": {
+      "id": "chickasha",
+      "name": "Chickasha",
+      "kind": "ring",
+      "label": "W",
+      "x": 190,
+      "y": 1485
+    },
+    "duncan-and-fort-worth": {
+      "id": "duncan-and-fort-worth",
+      "name": "Duncan and Fort Worth",
+      "kind": "arrow",
+      "label": "E",
+      "x": 190,
+      "y": 1680
+    },
+    "bend-355-925": {
+      "id": "bend-355-925",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 355,
+      "y": 925
+    },
+    "yukon": {
+      "id": "yukon",
+      "name": "Yukon",
+      "kind": "auto",
+      "label": "N",
+      "x": 465,
+      "y": 925
+    },
+    "bethany": {
+      "id": "bethany",
+      "name": "Bethany",
+      "kind": "auto",
+      "label": "N",
+      "x": 615,
+      "y": 925
+    },
+    "bend-695-925": {
+      "id": "bend-695-925",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 695,
+      "y": 925
+    },
+    "bend-865-1095": {
+      "id": "bend-865-1095",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 865,
+      "y": 1095
+    },
+    "stockyards-union-station": {
+      "id": "stockyards-union-station",
+      "name": "Stockyards / Union Station",
+      "kind": "auto",
+      "label": "N",
+      "x": 905,
+      "y": 1095
+    },
+    "bend-1426-1095": {
+      "id": "bend-1426-1095",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1426,
+      "y": 1095
+    },
+    "harter-yard": {
+      "id": "harter-yard",
+      "name": "Harter Yard",
+      "kind": "ring",
+      "label": "N",
+      "x": 1785,
+      "y": 1095
+    },
+    "sapulpa-and-tulsa": {
+      "id": "sapulpa-and-tulsa",
+      "name": "Sapulpa and Tulsa",
+      "kind": "arrow",
+      "label": "W",
+      "x": 2420,
+      "y": 305
+    },
+    "luther": {
+      "id": "luther",
+      "name": "Luther",
+      "kind": "auto",
+      "label": "NW",
+      "x": 2285,
+      "y": 440
+    },
+    "jones": {
+      "id": "jones",
+      "name": "Jones",
+      "kind": "auto",
+      "label": "NW",
+      "x": 2150,
+      "y": 575
+    },
+    "bend-1895-830": {
+      "id": "bend-1895-830",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1895,
+      "y": 830
+    },
+    "del-city": {
+      "id": "del-city",
+      "name": "Del City",
+      "kind": "ring",
+      "label": "NE",
+      "x": 1895,
+      "y": 1095
+    },
+    "bend-1895-1125": {
+      "id": "bend-1895-1125",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1895,
+      "y": 1125
+    },
+    "bend-1765-1255": {
+      "id": "bend-1765-1255",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1765,
+      "y": 1255
+    },
+    "wheatland": {
+      "id": "wheatland",
+      "name": "Wheatland (Will Rogers Airport)",
+      "kind": "auto",
+      "label": "N",
+      "x": 845,
+      "y": 1255,
+      "badges": [
+        "airport"
+      ]
+    },
+    "bend-825-1255": {
+      "id": "bend-825-1255",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 825,
+      "y": 1255
+    },
+    "mustang": {
+      "id": "mustang",
+      "name": "Mustang",
+      "kind": "auto",
+      "label": "NW",
+      "x": 725,
+      "y": 1355
+    },
+    "tuttle": {
+      "id": "tuttle",
+      "name": "Tuttle",
+      "kind": "auto",
+      "label": "NW",
+      "x": 625,
+      "y": 1455
+    },
+    "bend-595-1485": {
+      "id": "bend-595-1485",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 595,
+      "y": 1485
+    },
+    "bend-135-1540": {
+      "id": "bend-135-1540",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 135,
+      "y": 1540
+    },
+    "lawton-and-snyder": {
+      "id": "lawton-and-snyder",
+      "name": "Lawton and Snyder",
+      "kind": "arrow",
+      "label": "E",
+      "x": 80,
+      "y": 1595
+    },
+    "midwest-city": {
+      "id": "midwest-city",
+      "name": "Midwest City",
+      "kind": "auto",
+      "label": "N",
+      "x": 2045,
+      "y": 1095
+    },
+    "tinker-afb": {
+      "id": "tinker-afb",
+      "name": "Tinker AFB",
+      "kind": "auto",
+      "label": "N",
+      "x": 2190,
+      "y": 1095
+    },
+    "choctaw": {
+      "id": "choctaw",
+      "name": "Choctaw",
+      "kind": "auto",
+      "label": "N",
+      "x": 2315,
+      "y": 1095
+    },
+    "shawnee": {
+      "id": "shawnee",
+      "name": "Shawnee",
+      "kind": "arrow",
+      "label": "N",
+      "x": 2505,
+      "y": 1095
+    },
+    "oakwood-depot": {
+      "id": "oakwood-depot",
+      "name": "Oakwood Depot (Rail Museum)",
+      "kind": "auto",
+      "label": "E",
+      "x": 1805,
+      "y": 540
+    },
+    "ne-23rd-heritage": {
+      "id": "ne-23rd-heritage",
+      "name": "NE 23rd Heritage",
+      "kind": "auto",
+      "label": "E",
+      "x": 1805,
+      "y": 610
+    },
+    "ne-16th-ex-katy": {
+      "id": "ne-16th-ex-katy",
+      "name": "NE 16th (ex-Katy)",
+      "kind": "auto",
+      "label": "E",
+      "x": 1805,
+      "y": 680
+    },
+    "santa-fe-hub": {
+      "id": "santa-fe-hub",
+      "name": "Santa Fe Hub",
+      "kind": "ring",
+      "label": "SW",
+      "x": 1426,
+      "y": 1008
+    },
+    "arena": {
+      "id": "arena",
+      "name": "Arena",
+      "kind": "ring",
+      "label": "S",
+      "x": 1290,
+      "y": 1008
+    },
+    "bend-1225-1008": {
+      "id": "bend-1225-1008",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1225,
+      "y": 1008
+    },
+    "bend-1175-1058": {
+      "id": "bend-1175-1058",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1175,
+      "y": 1058
+    },
+    "scissortail-park": {
+      "id": "scissortail-park",
+      "name": "Scissortail Park",
+      "kind": "auto",
+      "label": "N",
+      "x": 1125,
+      "y": 1058
+    },
+    "bend-1045-1058": {
+      "id": "bend-1045-1058",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1045,
+      "y": 1058
+    },
+    "bend-995-1008": {
+      "id": "bend-995-1008",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 995,
+      "y": 1008
+    },
+    "myriad-gardens": {
+      "id": "myriad-gardens",
+      "name": "Myriad Gardens",
+      "kind": "auto",
+      "label": "E",
+      "x": 995,
+      "y": 945
+    },
+    "library": {
+      "id": "library",
+      "name": "Library",
+      "kind": "auto",
+      "label": "E",
+      "x": 995,
+      "y": 870
+    },
+    "bend-995-795": {
+      "id": "bend-995-795",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 995,
+      "y": 795
+    },
+    "transit-center-south": {
+      "id": "transit-center-south",
+      "name": "",
+      "kind": "ring",
+      "label": "auto",
+      "x": 1045,
+      "y": 795
+    },
+    "federal-courthouse": {
+      "id": "federal-courthouse",
+      "name": "Federal Courthouse",
+      "kind": "auto",
+      "label": "S",
+      "x": 1135,
+      "y": 795
+    },
+    "broadway-avenue": {
+      "id": "broadway-avenue",
+      "name": "Broadway Avenue",
+      "kind": "ring",
+      "label": "S",
+      "x": 1290,
+      "y": 795
+    },
+    "bend-1345-795": {
+      "id": "bend-1345-795",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1345,
+      "y": 795
+    },
+    "automobile-alley": {
+      "id": "automobile-alley",
+      "name": "Automobile Alley",
+      "kind": "auto",
+      "label": "E",
+      "x": 1345,
+      "y": 715
+    },
+    "art-park": {
+      "id": "art-park",
+      "name": "Art Park",
+      "kind": "auto",
+      "label": "E",
+      "x": 1345,
+      "y": 635
+    },
+    "bend-1345-555": {
+      "id": "bend-1345-555",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1345,
+      "y": 555
+    },
+    "north-hudson": {
+      "id": "north-hudson",
+      "name": "North Hudson",
+      "kind": "auto",
+      "label": "N",
+      "x": 1040,
+      "y": 555
+    },
+    "dewey-avenue": {
+      "id": "dewey-avenue",
+      "name": "Dewey Avenue",
+      "kind": "auto",
+      "label": "N",
+      "x": 885,
+      "y": 555
+    },
+    "bend-840-555": {
+      "id": "bend-840-555",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 840,
+      "y": 555
+    },
+    "bend-840-635": {
+      "id": "bend-840-635",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 840,
+      "y": 635
+    },
+    "midtown": {
+      "id": "midtown",
+      "name": "Midtown",
+      "kind": "auto",
+      "label": "S",
+      "x": 955,
+      "y": 635
+    },
+    "nw-10th-street": {
+      "id": "nw-10th-street",
+      "name": "NW 10th Street",
+      "kind": "auto",
+      "label": "NE",
+      "x": 1215,
+      "y": 635
+    },
+    "law-school": {
+      "id": "law-school",
+      "name": "Law School",
+      "kind": "auto",
+      "label": "E",
+      "x": 1215,
+      "y": 692
+    },
+    "memorial-museum": {
+      "id": "memorial-museum",
+      "name": "Memorial Museum",
+      "kind": "auto",
+      "label": "W",
+      "x": 1215,
+      "y": 748
+    },
+    "business-district": {
+      "id": "business-district",
+      "name": "Business District",
+      "kind": "auto",
+      "label": "E",
+      "x": 1215,
+      "y": 850
+    },
+    "century-center": {
+      "id": "century-center",
+      "name": "Century Center",
+      "kind": "ring",
+      "label": "NW",
+      "x": 1215,
+      "y": 898
+    },
+    "bricktown": {
+      "id": "bricktown",
+      "name": "Bricktown",
+      "kind": "auto",
+      "label": "N",
+      "x": 1620,
+      "y": 898
+    },
+    "mickey-mantle": {
+      "id": "mickey-mantle",
+      "name": "Mickey Mantle",
+      "kind": "auto",
+      "label": "N",
+      "x": 1705,
+      "y": 898
+    },
+    "bend-1765-898": {
+      "id": "bend-1765-898",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1765,
+      "y": 898
+    },
+    "east-bricktown": {
+      "id": "east-bricktown",
+      "name": "East Bricktown",
+      "kind": "auto",
+      "label": "E",
+      "x": 1765,
+      "y": 953
+    },
+    "bend-1765-1008": {
+      "id": "bend-1765-1008",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1765,
+      "y": 1008
+    },
+    "ballpark": {
+      "id": "ballpark",
+      "name": "Ballpark",
+      "kind": "auto",
+      "label": "S",
+      "x": 1635,
+      "y": 1008
+    },
+    "bend-1215-998": {
+      "id": "bend-1215-998",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1215,
+      "y": 998
+    },
+    "meridian-expressway": {
+      "id": "meridian-expressway",
+      "name": "Meridian & Expressway",
+      "kind": "auto",
+      "label": "E",
+      "x": 435,
+      "y": 120
+    },
+    "nw-63rd-meridian": {
+      "id": "nw-63rd-meridian",
+      "name": "NW 63rd & Meridian",
+      "kind": "auto",
+      "label": "E",
+      "x": 515,
+      "y": 200
+    },
+    "nw-56th-portland": {
+      "id": "nw-56th-portland",
+      "name": "NW 56th & Portland",
+      "kind": "auto",
+      "label": "E",
+      "x": 595,
+      "y": 280
+    },
+    "penn-square": {
+      "id": "penn-square",
+      "name": "Penn Square",
+      "kind": "auto",
+      "label": "E",
+      "x": 675,
+      "y": 360
+    },
+    "classen-curve": {
+      "id": "classen-curve",
+      "name": "Classen Curve",
+      "kind": "auto",
+      "label": "E",
+      "x": 755,
+      "y": 440
+    },
+    "uptown-23rd": {
+      "id": "uptown-23rd",
+      "name": "Uptown 23rd",
+      "kind": "auto",
+      "label": "W",
+      "x": 755,
+      "y": 525
+    },
+    "classen-nw-13th": {
+      "id": "classen-nw-13th",
+      "name": "Classen & NW 13th",
+      "kind": "auto",
+      "label": "W",
+      "x": 755,
+      "y": 615
+    },
+    "bend-755-755": {
+      "id": "bend-755-755",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 755,
+      "y": 755
+    },
+    "bend-795-755": {
+      "id": "bend-795-755",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 795,
+      "y": 755
+    },
+    "transit-center": {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "kind": "ring",
+      "label": "NW",
+      "x": 1045,
+      "y": 755
+    },
+    "adventure-district-zoo": {
+      "id": "adventure-district-zoo",
+      "name": "Adventure District / Zoo",
+      "kind": "auto",
+      "label": "NW",
+      "x": 1745,
+      "y": 380
+    },
+    "metro-tech": {
+      "id": "metro-tech",
+      "name": "Metro Tech",
+      "kind": "auto",
+      "label": "NW",
+      "x": 1665,
+      "y": 460
+    },
+    "innovation-district": {
+      "id": "innovation-district",
+      "name": "Innovation District",
+      "kind": "ring",
+      "label": "SE",
+      "x": 1575,
+      "y": 550
+    },
+    "bend-1525-600": {
+      "id": "bend-1525-600",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1525,
+      "y": 600
+    },
+    "bend-1525-715": {
+      "id": "bend-1525-715",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1525,
+      "y": 715
+    },
+    "bend-1445-795": {
+      "id": "bend-1445-795",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1445,
+      "y": 795
+    },
+    "bend-930-860": {
+      "id": "bend-930-860",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 930,
+      "y": 860
+    },
+    "bend-930-995": {
+      "id": "bend-930-995",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 930,
+      "y": 995
+    },
+    "bend-1125-1190": {
+      "id": "bend-1125-1190",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1125,
+      "y": 1190
+    },
+    "capitol-hill": {
+      "id": "capitol-hill",
+      "name": "Capitol Hill",
+      "kind": "auto",
+      "label": "E",
+      "x": 1125,
+      "y": 1225
+    },
+    "integris-southwest": {
+      "id": "integris-southwest",
+      "name": "INTEGRIS Southwest",
+      "kind": "auto",
+      "label": "E",
+      "x": 1125,
+      "y": 1320
+    },
+    "occc": {
+      "id": "occc",
+      "name": "OCCC",
+      "kind": "auto",
+      "label": "SE",
+      "x": 1045,
+      "y": 1400
+    },
+    "sw-89th-portland": {
+      "id": "sw-89th-portland",
+      "name": "SW 89th & Portland",
+      "kind": "auto",
+      "label": "SE",
+      "x": 965,
+      "y": 1480
+    },
+    "norman-transit-center": {
+      "id": "norman-transit-center",
+      "name": "Norman Transit Center",
+      "kind": "ring",
+      "label": "S",
+      "x": 1540,
+      "y": 1485
+    },
+    "bend-1540-1445": {
+      "id": "bend-1540-1445",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1540,
+      "y": 1445
+    },
+    "w-main-24th-nw": {
+      "id": "w-main-24th-nw",
+      "name": "W. Main & 24th NW",
+      "kind": "auto",
+      "label": "W",
+      "x": 1315,
+      "y": 1445
+    },
+    "bend-1315-1220": {
+      "id": "bend-1315-1220",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1315,
+      "y": 1220
+    },
+    "bend-1540-1220": {
+      "id": "bend-1540-1220",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1540,
+      "y": 1220
+    },
+    "bend-1540-585": {
+      "id": "bend-1540-585",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1540,
+      "y": 585
+    },
+    "bend-1540-515": {
+      "id": "bend-1540-515",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 1540,
+      "y": 515
+    },
+    "bend-795-515": {
+      "id": "bend-795-515",
+      "name": "",
+      "kind": "via",
+      "label": "auto",
+      "x": 795,
+      "y": 515
+    }
+  },
+  "lines": {
+    "HF": {
+      "name": "Amtrak · Heartland Flyer",
+      "color": "#1d4ed8",
+      "note": "Daily OKC–Fort Worth; Wichita ext. in FRA Corridor ID",
+      "noteColor": "#1d4ed8"
+    },
+    "RTA": {
+      "name": "ONE Transit · N–S Commuter Rail",
+      "color": "#c8102e",
+      "note": "Proposed RTA 39-mi corridor (Edmond–Norman)",
+      "noteColor": "#64748b"
+    },
+    "ORM": {
+      "name": "Oklahoma Railway Museum",
+      "color": "#881337",
+      "note": "Heritage: 1st & 3rd Saturdays Apr–Aug & specials",
+      "noteColor": "#1d4ed8"
+    },
+    "SD": {
+      "name": "OKC Streetcar · Downtown Loop",
+      "color": "#0077c8",
+      "style": "double"
+    },
+    "SB": {
+      "name": "OKC Streetcar · Bricktown Loop",
+      "color": "#009a76",
+      "style": "double"
+    },
+    "BNW": {
+      "name": "EMBARK · RAPID NW BRT",
+      "color": "#0284c7",
+      "style": "brt"
+    },
+    "BNS": {
+      "name": "MAPS 4 · NE–South BRT",
+      "color": "#e85d04",
+      "style": "brt",
+      "note": "Approved LPA (2024); in design",
+      "noteColor": "#64748b"
+    },
+    "BE": {
+      "name": "ONE Transit · East Regional BRT",
+      "color": "#16a34a",
+      "style": "brt",
+      "note": "Proposed Downtown–Midwest City–Tinker AFB",
+      "noteColor": "#64748b"
+    },
+    "NEX": {
+      "name": "EMBARK · Norman Express (Rt 024)",
+      "color": "#c27803",
+      "style": "brt",
+      "note": "Mon–Fri peak express (ex-Sooner Express)",
+      "noteColor": "#1d4ed8"
+    },
+    "BNSF": {
+      "name": "BNSF · Red Rock Sub (Freight)",
+      "color": "#64748b",
+      "style": "freight"
+    },
+    "UP": {
+      "name": "Union Pacific · Duncan & OKC Subs",
+      "color": "#9c8252",
+      "style": "freight"
+    },
+    "SLWC": {
+      "name": "Stillwater Central · Sooner & Chickasha",
+      "color": "#5c7d6e",
+      "style": "freight"
+    },
+    "AOK": {
+      "name": "Arkansas–Oklahoma · Choctaw Line",
+      "color": "#8c6d73",
+      "style": "freight"
+    }
+  },
+  "routes": [
+    {
+      "line": "BNSF",
+      "stops": [
+        "wichita-and-newton",
+        "guthrie",
+        "edmond",
+        "edmond-15th-st",
+        "britton",
+        "ne-50th",
+        "nowers-yard",
+        "santa-fe-depot",
+        "sw-59th",
+        "flynn-yard",
+        "moore",
+        "north-norman",
+        "norman",
+        "ou-campus-event",
+        "noble",
+        "purcell",
+        "pauls-valley-ardmore-and-fort-worth"
+      ],
+      "skip": [
+        "guthrie",
+        "edmond",
+        "edmond-15th-st",
+        "britton",
+        "ne-50th",
+        "santa-fe-depot",
+        "sw-59th",
+        "moore",
+        "north-norman",
+        "norman",
+        "ou-campus-event",
+        "purcell"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "HF",
+      "stops": [
+        "santa-fe-depot",
+        "sw-59th",
+        "flynn-yard",
+        "moore",
+        "north-norman",
+        "norman",
+        "ou-campus-event",
+        "noble",
+        "purcell",
+        "pauls-valley-ardmore-and-fort-worth"
+      ],
+      "skip": [
+        "sw-59th",
+        "flynn-yard",
+        "moore",
+        "north-norman",
+        "ou-campus-event",
+        "noble"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "HF",
+      "stops": [
+        "wichita-and-newton",
+        "guthrie",
+        "edmond",
+        "edmond-15th-st",
+        "britton",
+        "ne-50th",
+        "nowers-yard",
+        "santa-fe-depot"
+      ],
+      "skip": [
+        "edmond-15th-st",
+        "britton",
+        "ne-50th",
+        "nowers-yard"
+      ],
+      "status": "proposal"
+    },
+    {
+      "line": "RTA",
+      "stops": [
+        "edmond",
+        "edmond-15th-st",
+        "britton",
+        "ne-50th",
+        "nowers-yard",
+        "santa-fe-depot",
+        "sw-59th",
+        "flynn-yard",
+        "moore",
+        "north-norman",
+        "norman",
+        "ou-campus-event"
+      ],
+      "skip": [
+        "nowers-yard",
+        "flynn-yard"
+      ],
+      "status": "proposal"
+    },
+    {
+      "line": "UP",
+      "stops": [
+        "enid-and-wichita",
+        "okarche",
+        "el-reno",
+        "minco",
+        "chickasha",
+        "duncan-and-fort-worth"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "UP",
+      "stops": [
+        "el-reno",
+        "bend-355-925",
+        "yukon",
+        "bethany",
+        "bend-695-925",
+        "bend-865-1095",
+        "stockyards-union-station",
+        "bend-1426-1095",
+        "harter-yard"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "SLWC",
+      "stops": [
+        "sapulpa-and-tulsa",
+        "luther",
+        "jones",
+        "bend-1895-830",
+        "del-city",
+        "bend-1895-1125",
+        "bend-1765-1255",
+        "wheatland",
+        "bend-825-1255",
+        "mustang",
+        "tuttle",
+        "bend-595-1485",
+        "chickasha",
+        "bend-135-1540",
+        "lawton-and-snyder"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "AOK",
+      "stops": [
+        "harter-yard",
+        "del-city",
+        "midwest-city",
+        "tinker-afb",
+        "choctaw",
+        "shawnee"
+      ],
+      "skip": [
+        "midwest-city",
+        "tinker-afb"
+      ],
+      "status": "open"
+    },
+    {
+      "line": "ORM",
+      "stops": [
+        "oakwood-depot",
+        "ne-23rd-heritage",
+        "ne-16th-ex-katy"
+      ],
+      "skip": [],
+      "status": "limited"
+    },
+    {
+      "line": "SD",
+      "stops": [
+        "santa-fe-hub",
+        "arena",
+        "bend-1225-1008",
+        "bend-1175-1058",
+        "scissortail-park",
+        "bend-1045-1058",
+        "bend-995-1008",
+        "myriad-gardens",
+        "library",
+        "bend-995-795",
+        "transit-center-south",
+        "federal-courthouse",
+        "broadway-avenue",
+        "bend-1345-795",
+        "automobile-alley",
+        "art-park",
+        "bend-1345-555",
+        "north-hudson",
+        "dewey-avenue",
+        "bend-840-555",
+        "bend-840-635",
+        "midtown",
+        "nw-10th-street",
+        "law-school",
+        "memorial-museum",
+        "business-district",
+        "century-center",
+        "bricktown",
+        "mickey-mantle",
+        "bend-1765-898",
+        "east-bricktown",
+        "bend-1765-1008",
+        "ballpark",
+        "santa-fe-hub"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "SB",
+      "stops": [
+        "century-center",
+        "bricktown",
+        "mickey-mantle",
+        "bend-1765-898",
+        "east-bricktown",
+        "bend-1765-1008",
+        "ballpark",
+        "santa-fe-hub",
+        "arena",
+        "bend-1225-1008",
+        "bend-1215-998",
+        "century-center"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "BNW",
+      "stops": [
+        "meridian-expressway",
+        "nw-63rd-meridian",
+        "nw-56th-portland",
+        "penn-square",
+        "classen-curve",
+        "uptown-23rd",
+        "classen-nw-13th",
+        "bend-755-755",
+        "bend-795-755",
+        "transit-center"
+      ],
+      "skip": [],
+      "status": "open"
+    },
+    {
+      "line": "BNS",
+      "stops": [
+        "adventure-district-zoo",
+        "metro-tech",
+        "innovation-district",
+        "bend-1525-600",
+        "bend-1525-715",
+        "bend-1445-795",
+        "bend-1345-795",
+        "broadway-avenue",
+        "federal-courthouse",
+        "transit-center-south",
+        "bend-995-795",
+        "bend-930-860",
+        "bend-930-995",
+        "bend-1125-1190",
+        "capitol-hill",
+        "integris-southwest",
+        "occc",
+        "sw-89th-portland"
+      ],
+      "skip": [
+        "federal-courthouse"
+      ],
+      "status": "proposal"
+    },
+    {
+      "line": "BE",
+      "stops": [
+        "santa-fe-hub",
+        "bend-1426-1095",
+        "harter-yard",
+        "del-city",
+        "midwest-city",
+        "tinker-afb"
+      ],
+      "skip": [],
+      "status": "proposal"
+    },
+    {
+      "line": "NEX",
+      "stops": [
+        "norman-transit-center",
+        "bend-1540-1445",
+        "w-main-24th-nw",
+        "bend-1315-1220",
+        "bend-1540-1220",
+        "bend-1540-585",
+        "innovation-district",
+        "bend-1540-515",
+        "bend-795-515",
+        "bend-795-755",
+        "transit-center"
+      ],
+      "skip": [],
+      "status": "limited"
+    }
+  ],
+  "links": [
+    [
+      "santa-fe-depot",
+      "santa-fe-hub",
+      "internal"
+    ],
+    [
+      "transit-center",
+      "transit-center-south",
+      "internal"
+    ],
+    [
+      "norman",
+      "norman-transit-center",
+      "walk"
+    ]
+  ],
+  "water": [
+    {
+      "id": "oklahoma-river",
+      "name": "Oklahoma River",
+      "kind": "river",
+      "width": 20,
+      "points": [
+        [
+          80,
+          680
+        ],
+        [
+          305,
+          680
+        ],
+        [
+          460,
+          835
+        ],
+        [
+          765,
+          835
+        ],
+        [
+          765,
+          1075
+        ],
+        [
+          835,
+          1145
+        ],
+        [
+          1860,
+          1145
+        ],
+        [
+          1905,
+          1190
+        ],
+        [
+          2520,
+          1190
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Oklahoma River (North Canadian)",
+          "x": 1685,
+          "y": 1145,
+          "angle": 0,
+          "size": 12
+        },
+        {
+          "text": "North Canadian River",
+          "x": 615,
+          "y": 835,
+          "angle": 0,
+          "size": 11
+        }
+      ]
+    },
+    {
+      "id": "canadian-river",
+      "name": "Canadian River",
+      "kind": "river",
+      "width": 22,
+      "points": [
+        [
+          80,
+          1170
+        ],
+        [
+          390,
+          1170
+        ],
+        [
+          910,
+          1690
+        ],
+        [
+          1700,
+          1690
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Canadian River",
+          "x": 1150,
+          "y": 1690,
+          "angle": 0,
+          "size": 12
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "logan-oklahoma",
+      "points": [
+        [
+          120,
+          165
+        ],
+        [
+          1640,
+          165
+        ],
+        [
+          1820,
+          345
+        ],
+        [
+          2480,
+          345
+        ]
+      ],
+      "labels": [
+        {
+          "text": "LOGAN COUNTY",
+          "x": 1180,
+          "y": 135
+        },
+        {
+          "text": "OKLAHOMA COUNTY",
+          "x": 2085,
+          "y": 310
+        }
+      ]
+    },
+    {
+      "id": "canadian-oklahoma",
+      "points": [
+        [
+          565,
+          165
+        ],
+        [
+          565,
+          1165
+        ],
+        [
+          460,
+          1270
+        ],
+        [
+          460,
+          1410
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CANADIAN COUNTY",
+          "x": 360,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-cleveland",
+      "points": [
+        [
+          600,
+          1300
+        ],
+        [
+          1760,
+          1300
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CLEVELAND COUNTY",
+          "x": 1175,
+          "y": 1525
+        }
+      ]
+    },
+    {
+      "id": "grady-mcclain",
+      "points": [
+        [
+          80,
+          1280
+        ],
+        [
+          460,
+          1280
+        ],
+        [
+          660,
+          1480
+        ],
+        [
+          660,
+          1740
+        ]
+      ],
+      "labels": [
+        {
+          "text": "GRADY COUNTY",
+          "x": 365,
+          "y": 1620
+        },
+        {
+          "text": "McCLAIN COUNTY",
+          "x": 1150,
+          "y": 1755
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-pottawatomie",
+      "points": [
+        [
+          2455,
+          840
+        ],
+        [
+          2455,
+          1220
+        ]
+      ],
+      "labels": [
+        {
+          "text": "POTTAWATOMIE CO.",
+          "x": 2365,
+          "y": 875
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Amtrak Heartland Flyer & FRA Corridor ID Northern Extension (ODOT / KDOT / TxDOT)",
+      "https://www.amtrak.com/heartland-flyer-train"
+    ],
+    [
+      "ONE Transit / RTA of Central Oklahoma — North–South Commuter Rail & East Regional BRT",
+      "https://www.onetransit.org/"
+    ],
+    [
+      "EMBARK OKC Streetcar (22-stop Downtown & Bricktown Loops) and RAPID NW BRT",
+      "https://www.embarkok.com/"
+    ],
+    [
+      "City of Oklahoma City MAPS 4 Northeast–South BRT Locally Preferred Alternative (2024)",
+      "https://www.okc.gov/government/maps-4"
+    ],
+    [
+      "Oklahoma Department of Transportation (ODOT) Official State Railroad Map & Rail Plan",
+      "https://oklahoma.gov/odot.html"
+    ],
+    [
+      "Oklahoma Railway Museum — Historic ex-MKT (Katy) Excursion Line, Oakwood Depot",
+      "https://www.oklahomarailwaymuseum.org/"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map & Garbutt pecked-rail extensions",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": "Present-day Central Oklahoma rail, streetcar, BRT, and freight schematic with active funded or locally-preferred proposals (MAPS 4 NE–South BRT, ONE Transit/RTA North–South Commuter Rail & East BRT, and FRA Corridor ID Heartland Flyer Northern Extension). Downtown OKC is expanded schematically to display all 22 OKC Streetcar stops. Active Class I (BNSF, UP) and short-line (SLWC, AOK) freight railroads appear as equal citizens in a muted mineral palette.",
+  "metroLabel": "OKC Streetcar (22-stop loop)",
+  "brtLabel": "Bus Rapid Transit (EMBARK / MAPS 4 / RTA)",
+  "freightLabel": "Active freight railroad (muted owner scheme)",
+  "proposalLabel": "Active proposal / corridor in design or FRA ID",
+  "limitedNote": "Peak commuter express bus, seasonal heritage or game-day stop"
+}

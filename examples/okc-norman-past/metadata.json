@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "title": "OKC – Norman Historic Rail & Interurban",
+  "subtitle": "Golden-age network (1920s–1985)  ·  Tiered by surviving physical trace today  ·  Not to scale",
+  "water": [
+    {
+      "id": "oklahoma-river",
+      "name": "Oklahoma River",
+      "kind": "river",
+      "width": 20,
+      "points": [
+        [
+          80,
+          680
+        ],
+        [
+          305,
+          680
+        ],
+        [
+          460,
+          835
+        ],
+        [
+          765,
+          835
+        ],
+        [
+          765,
+          1075
+        ],
+        [
+          835,
+          1145
+        ],
+        [
+          1860,
+          1145
+        ],
+        [
+          1905,
+          1190
+        ],
+        [
+          2520,
+          1190
+        ]
+      ],
+      "labels": [
+        {
+          "text": "North Canadian (Oklahoma) River",
+          "x": 1335,
+          "y": 1145,
+          "angle": 0,
+          "size": 12
+        },
+        {
+          "text": "North Canadian River",
+          "x": 615,
+          "y": 835,
+          "angle": 0,
+          "size": 11
+        }
+      ]
+    },
+    {
+      "id": "canadian-river",
+      "name": "Canadian River",
+      "kind": "river",
+      "width": 22,
+      "points": [
+        [
+          80,
+          1170
+        ],
+        [
+          390,
+          1170
+        ],
+        [
+          885,
+          1665
+        ],
+        [
+          1680,
+          1665
+        ]
+      ],
+      "labels": [
+        {
+          "text": "Canadian River",
+          "x": 1130,
+          "y": 1665,
+          "angle": 0,
+          "size": 12
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "logan-oklahoma",
+      "points": [
+        [
+          120,
+          165
+        ],
+        [
+          1640,
+          165
+        ],
+        [
+          1820,
+          345
+        ],
+        [
+          2480,
+          345
+        ]
+      ],
+      "labels": [
+        {
+          "text": "LOGAN COUNTY",
+          "x": 1180,
+          "y": 135
+        },
+        {
+          "text": "OKLAHOMA COUNTY",
+          "x": 2020,
+          "y": 230
+        }
+      ]
+    },
+    {
+      "id": "canadian-oklahoma",
+      "points": [
+        [
+          565,
+          165
+        ],
+        [
+          565,
+          1165
+        ],
+        [
+          460,
+          1270
+        ],
+        [
+          460,
+          1410
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CANADIAN COUNTY",
+          "x": 360,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-cleveland",
+      "points": [
+        [
+          600,
+          1300
+        ],
+        [
+          1760,
+          1300
+        ]
+      ],
+      "labels": [
+        {
+          "text": "CLEVELAND COUNTY",
+          "x": 1030,
+          "y": 1525
+        }
+      ]
+    },
+    {
+      "id": "grady-mcclain",
+      "points": [
+        [
+          80,
+          1280
+        ],
+        [
+          460,
+          1280
+        ],
+        [
+          660,
+          1480
+        ],
+        [
+          660,
+          1740
+        ]
+      ],
+      "labels": [
+        {
+          "text": "GRADY COUNTY",
+          "x": 310,
+          "y": 1620
+        },
+        {
+          "text": "McCLAIN COUNTY",
+          "x": 1150,
+          "y": 1775
+        }
+      ]
+    },
+    {
+      "id": "oklahoma-pottawatomie",
+      "points": [
+        [
+          2455,
+          840
+        ],
+        [
+          2455,
+          1220
+        ]
+      ],
+      "labels": [
+        {
+          "text": "POTTAWATOMIE CO.",
+          "x": 2365,
+          "y": 875
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Oklahoma Historical Society — Atchison, Topeka & Santa Fe, Rock Island, Frisco, Katy & Oklahoma Central Ry.",
+      "https://www.okhistory.org/"
+    ],
+    [
+      "Oklahoma Railway Company (ORy) Electric Interurban Network (1904–1947) — Norman, El Reno & Guthrie Lines",
+      "https://en.wikipedia.org/wiki/Oklahoma_Railway_Company"
+    ],
+    [
+      "Oklahoma Railway Museum & OKC Katy Trail — Surviving ex-MKT (Katy) Steel & Public Rail-Trail ROW",
+      "https://www.oklahomarailwaymuseum.org/"
+    ],
+    [
+      "AbandonedRails.com — Oklahoma City, Ada & Atoka (OCAA, 1985) and Oklahoma Central Railway (1940s)",
+      "https://www.abandonedrails.com/"
+    ],
+    [
+      "Oklahoma Department of Transportation (ODOT) Historic & Active Railroad Maps",
+      "https://oklahoma.gov/odot.html"
+    ],
+    [
+      "Design touchstone: February 2000 London Underground pocket map & Garbutt pecked-rail motif",
+      "https://foi.tfl.gov.uk/FOI-3352-2425/Pocket%20Tube%20Map%20-%20February%202000.pdf"
+    ]
+  ],
+  "notes": "Tiered Hybrid historic schematic of Central Oklahoma's golden-age railroads and electric interurbans, using the exact same schematic frame as the Present and 2060 Vision maps. Solid lines denote Tier 1 historic corridors whose steel rails remain live today (Santa Fe, Rock Island, Frisco, and the 3-mile MKT Oklahoma Railway Museum track); pastel-cored lines denote Tier 2 late-20th-century abandonments with intact public trail ROW or visible earthworks (OKC Katy Trail, MKT Witcher–Arcadia–Luther, and OCAA abandoned 1985); pecked hollow rails denote Tier 3 1940s erased alignments included for regional history (Oklahoma Railway Co. electric interurbans [closed 1946–47] and the Oklahoma Central Railway Purcell–Blanchard–Chickasha [abandoned 1940s]).",
+  "metroLabel": "Electric interurban (Oklahoma Railway Co.)",
+  "visionLabel": "Tier 2 · Intact trail ROW or visible 1970s–85 grade",
+  "proposalLabel": "Tier 3 · 1940s abandoned / erased alignment",
+  "lineNotes": {
+    "ATSF": {
+      "note": "Tier 1: Live steel today (BNSF / Amtrak)",
+      "noteColor": "#15803d"
+    },
+    "CRIP": {
+      "note": "Tier 1: Live steel today (UP & AOK)",
+      "noteColor": "#15803d"
+    },
+    "SLSF": {
+      "note": "Tier 1: Live steel today (SLWC)",
+      "noteColor": "#15803d"
+    },
+    "MKT": {
+      "note": "Tier 1–2: Live museum rail + Katy Trail / grade",
+      "noteColor": "#1d4ed8"
+    },
+    "OCAA": {
+      "note": "Tier 2: Abandoned 1985; visible grade & Ada trail",
+      "noteColor": "#1d4ed8"
+    },
+    "ORY": {
+      "note": "Tier 3: Electric interurban closed 1946–47 (erased)",
+      "noteColor": "#64748b"
+    },
+    "OCR": {
+      "note": "Tier 3: Purcell–Chickasha abandoned 1940s (erased)",
+      "noteColor": "#64748b"
+    }
+  }
+}
